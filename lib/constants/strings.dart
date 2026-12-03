@@ -7,5 +7,5 @@ class AppStrings {
     defaultValue: 'https://zap.ar',
   );
 
-  static const String appName = 'Koel';
+  static const String appName = 'Zapar';
 }

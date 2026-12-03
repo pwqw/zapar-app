@@ -90,7 +90,7 @@ class _MiniPlayerState extends State<MiniPlayer> with StreamSubscriber {
         child: FrostedGlassBackground(
           sigma: 20.0,
           child: Container(
-            color: Color.fromRGBO(25, 0, 64, .5),
+            color: AppColors.overlay,
             child: Column(
               mainAxisSize: MainAxisSize.max,
               children: [
@@ -353,7 +353,7 @@ class _MiniPlayerProgressBarState extends State<MiniPlayerProgressBar>
       color: Colors.white12,
       child: FractionallySizedBox(
         widthFactor: progress,
-        child: Container(color: Colors.white),
+        child: Container(color: AppColors.highlight),
       ),
     );
   }

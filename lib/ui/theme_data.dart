@@ -2,26 +2,60 @@ import 'package:app/constants/constants.dart';
 import 'package:app/utils/full_width_slider_track_shape.dart';
 import 'package:app/utils/platform_compat.dart';
 import 'package:figma_squircle/figma_squircle.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 ThemeData themeData(BuildContext context) {
   return ThemeData(
     splashColor: AppColors.highlightAccent,
+    scaffoldBackgroundColor: AppColors.background,
+    colorScheme: const ColorScheme.dark(
+      primary: AppColors.highlight,
+      onPrimary: AppColors.onHighlight,
+      secondary: AppColors.highlightAccent,
+      onSecondary: AppColors.white,
+      error: AppColors.danger,
+      onError: AppColors.white,
+      surface: AppColors.background,
+      onSurface: AppColors.text,
+      outline: AppColors.outline,
+    ),
+    appBarTheme: const AppBarThemeData(
+      backgroundColor: Colors.transparent,
+      foregroundColor: AppColors.text,
+      elevation: 0,
+      scrolledUnderElevation: 0,
+      shadowColor: Colors.transparent,
+      surfaceTintColor: Colors.transparent,
+      centerTitle: false,
+      systemOverlayStyle: SystemUiOverlayStyle.light,
+    ),
+    snackBarTheme: const SnackBarThemeData(
+      backgroundColor: AppColors.surfaceHigh,
+      contentTextStyle: TextStyle(color: AppColors.text),
+      actionTextColor: AppColors.highlight,
+      behavior: SnackBarBehavior.floating,
+    ),
+    cupertinoOverrideTheme: const CupertinoThemeData(
+      brightness: Brightness.dark,
+      primaryColor: AppColors.highlight,
+      barBackgroundColor: AppColors.background,
+      scaffoldBackgroundColor: AppColors.background,
+    ),
     dividerTheme: const DividerThemeData(
       color: Colors.white12,
       space: 0,
       thickness: .5,
     ),
-    tabBarTheme: TabBarThemeData(
-      labelColor: Colors.white,
+    tabBarTheme: const TabBarThemeData(
+      labelColor: AppColors.text,
       unselectedLabelColor: Colors.white54,
       indicatorColor: AppColors.highlight,
       dividerColor: Colors.white12,
     ),
-    scaffoldBackgroundColor: Colors.transparent,
-    colorScheme: ColorScheme.dark(surface: AppColors.background),
     bottomSheetTheme: BottomSheetThemeData(
-      backgroundColor: AppColors.black.withOpacity(.3),
+      backgroundColor: AppColors.surface,
       shape: isIOSPlatform
           ? SmoothRectangleBorder(
               borderRadius: SmoothBorderRadius(
@@ -36,17 +70,17 @@ ThemeData themeData(BuildContext context) {
     popupMenuTheme: PopupMenuThemeData(
       shadowColor: Colors.transparent,
       elevation: 0,
-      color: const Color(0xFF1B0047),
+      color: AppColors.surface,
       shape: SmoothRectangleBorder(
         borderRadius: SmoothBorderRadius(cornerRadius: 8, cornerSmoothing: .5),
       ),
     ),
     sliderTheme: SliderThemeData(
-      activeTrackColor: Colors.white70,
+      activeTrackColor: AppColors.highlight,
       inactiveTrackColor: Colors.white30,
-      thumbColor: Colors.white,
+      thumbColor: AppColors.highlight,
       trackHeight: 3,
-      overlayColor: Colors.white30,
+      overlayColor: AppColors.highlight.withValues(alpha: .2),
       trackShape: FullWidthSliderTrackShape(),
       thumbShape: const RoundSliderThumbShape(enabledThumbRadius: 8),
     ),
@@ -90,7 +124,7 @@ ThemeData themeData(BuildContext context) {
           bodyMedium: const TextStyle(
             fontWeight: FontWeight.w400,
             fontSize: 14,
-            color: Colors.white24,
+            color: AppColors.muted,
           ),
           bodySmall: const TextStyle(fontWeight: FontWeight.w400, fontSize: 12),
           labelLarge: const TextStyle(
@@ -117,7 +151,7 @@ ThemeData themeData(BuildContext context) {
           const TextStyle(fontSize: 16.0, fontWeight: FontWeight.w500),
         ),
         backgroundColor: WidgetStateProperty.all(AppColors.highlight),
-        foregroundColor: WidgetStateProperty.all(AppColors.white),
+        foregroundColor: WidgetStateProperty.all(AppColors.onHighlight),
         overlayColor: WidgetStateProperty.all(AppColors.highlightAccent),
         elevation: WidgetStateProperty.all(0),
         padding: WidgetStateProperty.all(AppDimensions.inputPadding),
@@ -128,7 +162,7 @@ ThemeData themeData(BuildContext context) {
     outlinedButtonTheme: OutlinedButtonThemeData(
       style: OutlinedButton.styleFrom(
         foregroundColor: AppColors.text,
-        side: const BorderSide(color: Colors.white54),
+        side: const BorderSide(color: AppColors.outline),
         textStyle: const TextStyle(fontSize: 16.0, fontWeight: FontWeight.w500),
         shape: RoundedRectangleBorder(
           borderRadius: AppDimensions.inputBorderRadius,
@@ -137,25 +171,25 @@ ThemeData themeData(BuildContext context) {
       ),
     ),
     inputDecorationTheme: Theme.of(context).inputDecorationTheme.copyWith(
-      labelStyle: const TextStyle(color: Colors.white70),
-      hintStyle: const TextStyle(color: Colors.white24),
+      labelStyle: const TextStyle(color: AppColors.text),
+      hintStyle: const TextStyle(color: AppColors.muted),
       contentPadding: AppDimensions.inputPadding,
       enabledBorder: OutlineInputBorder(
         borderSide: const BorderSide(color: Colors.transparent),
         borderRadius: AppDimensions.inputBorderRadius,
       ),
-      fillColor: Colors.white12,
+      fillColor: AppColors.surface,
       filled: true,
       focusedBorder: OutlineInputBorder(
-        borderSide: const BorderSide(color: Colors.white24),
+        borderSide: const BorderSide(color: AppColors.highlightAccent),
         borderRadius: AppDimensions.inputBorderRadius,
       ),
       errorBorder: OutlineInputBorder(
-        borderSide: const BorderSide(color: Colors.red),
+        borderSide: const BorderSide(color: AppColors.danger),
         borderRadius: AppDimensions.inputBorderRadius,
       ),
       focusedErrorBorder: OutlineInputBorder(
-        borderSide: const BorderSide(color: Colors.red),
+        borderSide: const BorderSide(color: AppColors.danger),
         borderRadius: AppDimensions.inputBorderRadius,
       ),
     ),

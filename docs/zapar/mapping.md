@@ -14,7 +14,7 @@ area, and where an upstream conflict belongs.
 |---|---|---|---|
 | 0 | `base/zapar` | Identity, platform seams, web dev, CI, guards, docs, archive. | `00-base.md` |
 | 1 | `feat/logging` | `LogService`, redaction, log screen and the 5-tap entry. | layer page |
-| 2 | `feat/branding` | Name, palette, icons, splash, notification channel, PWA, login look. | layer page |
+| 2 | `feat/branding` | Name, palette, icons, splash, notification channel, PWA, login look. | `02-branding.md` |
 | 3 | `feat/legal-consent` | Consent provider, blocking dialog/screen, 403 handling, legal links. | layer page |
 | 4 | `feat/anonymous-sessions` | Anonymous entry, locale name, expiry, restrictions, upgrade to login. | layer page |
 | 5 | `feat/google-sso` | `google_sign_in`, token exchange, consent screen, avatar, errors. | layer page |
@@ -26,8 +26,8 @@ area, and where an upstream conflict belongs.
 | 11 | `feat/screenshots` | `integration_test/`, journeys, matrix, artifacts. | layer page |
 | 12 | `feat/trust-safety` | Report sheet, explicit label/filter, moderation state. | layer page |
 
-Layer pages live in `docs/zapar/features/` and are added with their layer. The folder has the base and
-logging pages; each later layer adds `NN-<slug>.md`.
+Layer pages live in `docs/zapar/features/` and are added with their layer. The folder has the base,
+logging and branding pages; each later layer adds `NN-<slug>.md`.
 
 ## 2. Platform files
 

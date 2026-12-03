@@ -133,7 +133,7 @@ class _PlayableListHeaderState extends State<PlayableListHeader>
                         height: 48,
                         child: DecoratedBox(
                           decoration: BoxDecoration(
-                            color: Color.fromRGBO(25, 0, 64, .5),
+                            color: AppColors.overlay,
                             borderRadius: BorderRadius.circular(100),
                           ),
                           child: t < 0.3
@@ -212,7 +212,7 @@ class _PlayableListHeaderState extends State<PlayableListHeader>
                               height: 48,
                               child: CupertinoButton(
                                 padding: EdgeInsets.zero,
-                                color: Color.fromRGBO(25, 0, 64, .5),
+                                color: AppColors.overlay,
                                 borderRadius: BorderRadius.circular(100),
                                 onPressed: _searching ? null : onPlayPressed,
                                 child: Row(
@@ -242,7 +242,7 @@ class _PlayableListHeaderState extends State<PlayableListHeader>
                               height: 48,
                               child: CupertinoButton(
                                 padding: EdgeInsets.zero,
-                                color: Color.fromRGBO(25, 0, 64, .5),
+                                color: AppColors.overlay,
                                 borderRadius: BorderRadius.circular(100),
                                 onPressed: _searching ? null : onShufflePressed,
                                 child: Row(

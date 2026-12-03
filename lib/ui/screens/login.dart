@@ -6,6 +6,7 @@ import 'package:app/ui/screens/screens.dart';
 import 'package:app/ui/widgets/qr_login_button.dart';
 import 'package:app/ui/widgets/widgets.dart';
 import 'package:app/utils/preferences.dart' as preferences;
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
@@ -35,6 +36,7 @@ class _LoginScreenState extends State<LoginScreen> with StreamSubscriber {
   void initState() {
     super.initState();
     _auth = context.read();
+    context.read<BrandingProvider>().load();
 
     // Try looking for stored values in local storage
     setState(() {
@@ -91,6 +93,31 @@ class _LoginScreenState extends State<LoginScreen> with StreamSubscriber {
 
     _logoTapCount = 0;
     Navigator.of(context).pushNamed(LogScreen.routeName);
+  }
+
+  Widget _logo(BrandingProvider branding) {
+    final fallback = Image.asset(
+      'assets/images/logo.png',
+      width: 160,
+      height: 160,
+      fit: BoxFit.contain,
+    );
+    final logoUrl = branding.logoUrl;
+
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTap: _onLogoTap,
+      child: logoUrl == null
+          ? fallback
+          : CachedNetworkImage(
+              imageUrl: logoUrl,
+              width: 160,
+              height: 160,
+              fit: BoxFit.contain,
+              placeholder: (_, __) => fallback,
+              errorWidget: (_, __, ___) => fallback,
+            ),
+    );
   }
 
   Future<void> attemptLogin() async {
@@ -187,6 +214,8 @@ class _LoginScreenState extends State<LoginScreen> with StreamSubscriber {
 
   @override
   Widget build(BuildContext context) {
+    final branding = context.watch<BrandingProvider>();
+
     String? requireValue(value) =>
         value == null || value.isEmpty ? 'This field is required' : null;
 
@@ -203,11 +232,18 @@ class _LoginScreenState extends State<LoginScreen> with StreamSubscriber {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: <Widget>[
                   ...[
-                    GestureDetector(
-                      behavior: HitTestBehavior.opaque,
-                      onTap: _onLogoTap,
-                      child: Image.asset('assets/images/logo.png', width: 160),
+                    _logo(branding),
+                    Text(
+                      branding.displayName,
+                      textAlign: TextAlign.center,
+                      style: Theme.of(context).textTheme.headlineSmall,
                     ),
+                    if (branding.description != null)
+                      Text(
+                        branding.description!,
+                        textAlign: TextAlign.center,
+                        style: const TextStyle(color: AppColors.muted),
+                      ),
                     TextFormField(
                       keyboardType: TextInputType.url,
                       autocorrect: false,
@@ -216,7 +252,7 @@ class _LoginScreenState extends State<LoginScreen> with StreamSubscriber {
                       onSaved: (value) => _host = value ?? '',
                       decoration: InputDecoration(
                         labelText: 'Host',
-                        hintText: 'https://www.koel.music',
+                        hintText: 'https://zap.ar',
                       ),
                       controller: TextEditingController(text: _host),
                       validator: requireValue,
@@ -229,7 +265,7 @@ class _LoginScreenState extends State<LoginScreen> with StreamSubscriber {
                       onSaved: (value) => _email = value ?? '',
                       decoration: InputDecoration(
                         labelText: 'Email',
-                        hintText: 'you@koel.music',
+                        hintText: 'you@zap.ar',
                       ),
                       controller: TextEditingController(text: _email),
                       validator: requireValue,
@@ -260,7 +296,7 @@ class _LoginScreenState extends State<LoginScreen> with StreamSubscriber {
                       child: ElevatedButton(
                         child: _authenticating
                             ? const SpinKitThreeBounce(
-                                color: Colors.white,
+                                color: AppColors.onHighlight,
                                 size: 16,
                               )
                             : const Text('Log In'),
