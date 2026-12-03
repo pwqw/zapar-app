@@ -1,5 +1,6 @@
 export 'album.dart';
 export 'artist.dart';
+export 'branding_identity.dart';
 export 'episode.dart';
 export 'genre.dart';
 export 'interaction.dart';

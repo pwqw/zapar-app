@@ -5,6 +5,7 @@ import 'package:provider/single_child_widget.dart';
 List<SingleChildWidget> buildKoelSingleChildProviders() {
   return [
     Provider(create: (_) => AuthProvider()),
+    ChangeNotifierProvider(create: (_) => BrandingProvider()),
     ChangeNotifierProvider(create: (_) => ArtistProvider()),
     ChangeNotifierProvider(create: (context) => PlayableProvider()),
     Provider(create: (_) => MediaInfoProvider()),

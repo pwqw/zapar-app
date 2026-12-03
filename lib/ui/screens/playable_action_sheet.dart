@@ -1,4 +1,5 @@
 import 'package:app/app_state.dart';
+import 'package:app/constants/constants.dart';
 import 'package:app/enums.dart';
 import 'package:app/main.dart';
 import 'package:app/models/models.dart';
@@ -303,7 +304,7 @@ class _CloudMinusIcon extends StatelessWidget {
               alignment: Alignment.center,
               decoration: const BoxDecoration(
                 shape: BoxShape.circle,
-                color: CupertinoColors.systemRed,
+                color: AppColors.danger,
               ),
               child: Icon(
                 CupertinoIcons.minus,
@@ -338,7 +339,7 @@ class PlayableActionButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final destructiveColor = CupertinoColors.systemRed.resolveFrom(context);
+    const destructiveColor = AppColors.danger;
     final Color? labelColor = !enabled
         ? Colors.white30
         : destructive

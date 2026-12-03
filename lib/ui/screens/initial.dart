@@ -20,6 +20,7 @@ class _InitialScreenState extends State<InitialScreen> with StreamSubscriber {
   @override
   void initState() {
     super.initState();
+    context.read<BrandingProvider>().load();
 
     Connectivity().checkConnectivity().then((value) {
       if (value == ConnectivityResult.none) {
