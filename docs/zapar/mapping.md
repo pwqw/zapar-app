@@ -19,7 +19,7 @@ area, and where an upstream conflict belongs.
 | 4 | `feat/anonymous-sessions` | Anonymous entry, locale name, expiry, restrictions, upgrade to login. | `04-anonymous-sessions.md` |
 | 5 | `feat/google-sso` | `google_sign_in`, token exchange, consent screen, avatar, errors. | `05-google-sso.md` |
 | 6 | `feat/roles-visibility` | Role/ability mapping, visibility, verified badge, downloads, Plus hiding. | `06-roles-visibility.md` |
-| 7 | `feat/my-songs` | My-songs entry, cursor list, summary, queue, empty/error states. | layer page |
+| 7 | `feat/my-songs` | My-songs entry, cursor list, summary, queue, empty/error states. | `07-my-songs.md` |
 | 8 | `feat/welcome-message` | Welcome fetch, body/variables render, safe links, cache. | layer page |
 | 9 | `feat/radio-direct` | Radio URL, stream origins, now-playing, buffering/error. | layer page |
 | 10 | `feat/i18n-coverage` | ARB audit, ES/EN, dates/numbers, errors, language selector. | layer page |
@@ -27,8 +27,8 @@ area, and where an upstream conflict belongs.
 | 12 | `feat/trust-safety` | Report sheet, explicit label/filter, moderation state. | layer page |
 
 Layer pages live in `docs/zapar/features/` and are added with their layer. The folder has the base,
-logging, branding, consent, anonymous-session, Google Sign-In and roles/visibility pages; each later
-layer adds `NN-<slug>.md`.
+logging, branding, consent, anonymous-session, Google Sign-In, roles/visibility and my-songs pages;
+each later layer adds `NN-<slug>.md`.
 
 ## 2. Platform files
 

@@ -207,5 +207,69 @@
   "visibilityUpdateFailed": "Couldn't update visibility. Please try again.",
   "@visibilityUpdateFailed": {
     "description": "Error shown when publishing or privatizing a song fails."
+  },
+  "mySongsTitle": "My songs",
+  "@mySongsTitle": {
+    "description": "Title of the screen that lists the songs owned by the signed-in artist or manager."
+  },
+  "mySongsEmpty": "You haven't uploaded any songs yet.",
+  "@mySongsEmpty": {
+    "description": "Empty state of the my-songs screen."
+  },
+  "mySongsEmptyCta": "Go to Library",
+  "@mySongsEmptyCta": {
+    "description": "Button that leaves the my-songs screen and returns to the library."
+  },
+  "mySongsError": "We couldn't load your songs.",
+  "@mySongsError": {
+    "description": "Error state of the my-songs screen when the first page fails."
+  },
+  "mySongsRetry": "Retry",
+  "@mySongsRetry": {
+    "description": "Button that retries the failed my-songs request."
+  },
+  "mySongsPlayAll": "Play all",
+  "@mySongsPlayAll": {
+    "description": "Action that replaces the playback queue with every song and starts playing."
+  },
+  "mySongsQueueAll": "Queue all",
+  "@mySongsQueueAll": {
+    "description": "Action that fills the playback queue with every song without starting playback."
+  },
+  "mySongsSummary": "{count, plural, =1{1 song · {duration}} other{{count} songs · {duration}}}",
+  "@mySongsSummary": {
+    "description": "Header summary of the my-songs screen: the number of songs and their total duration.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "mySongsDuration": "{hours, plural, =0{{minutes} min} =1{1 h {minutes} min} other{{hours} h {minutes} min}}",
+  "@mySongsDuration": {
+    "description": "Total listening duration of the my-songs list, split into hours and minutes.",
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "mySongsDenied": "This section is only available to accounts that manage songs.",
+  "@mySongsDenied": {
+    "description": "Defensive state shown when the account cannot manage songs or is anonymous."
+  },
+  "mySongsQueueError": "We couldn't build the playback queue. Please try again.",
+  "@mySongsQueueError": {
+    "description": "Error shown when building the my-songs playback queue fails."
+  },
+  "mySongsLoadingMore": "Loading more songs…",
+  "@mySongsLoadingMore": {
+    "description": "Footer shown while the next my-songs page is loading."
   }
 }

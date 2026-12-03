@@ -24,6 +24,7 @@ export 'initial.dart';
 export 'library.dart';
 export 'log_screen.dart';
 export 'login.dart';
+export 'my_songs.dart';
 export 'two_factor_challenge.dart';
 export 'main.dart';
 export 'no_connection.dart';
