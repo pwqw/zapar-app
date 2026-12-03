@@ -4,10 +4,31 @@ import 'package:app/app_state.dart';
 import 'package:app/constants/constants.dart';
 import 'package:app/mixins/stream_subscriber.dart';
 import 'package:app/models/models.dart';
+import 'package:app/services/google_sign_in_service.dart';
 import 'package:app/utils/api_request.dart';
 import 'package:app/utils/preferences.dart' as preferences;
+import 'package:flutter/foundation.dart';
 
 class AuthProvider with StreamSubscriber {
+  GoogleSignInService _googleSignInService;
+
+  AuthProvider({GoogleSignInService? googleSignInService})
+    : _googleSignInService = googleSignInService ?? GoogleSignInService() {
+    subscribe(
+      userLoggedOutStream.listen((_) {
+        preferences.apiToken = null;
+        preferences.audioToken = null;
+        AppState.clear();
+      }),
+    );
+  }
+
+  GoogleSignInService get googleSignInService => _googleSignInService;
+
+  @visibleForTesting
+  void setGoogleSignInServiceForTesting(GoogleSignInService service) =>
+      _googleSignInService = service;
+
   User? _authUser;
 
   User get authUser => _authUser!;
@@ -21,16 +42,6 @@ class AuthProvider with StreamSubscriber {
 
   static final _userLoggedOut = StreamController<void>.broadcast();
   static final userLoggedOutStream = _userLoggedOut.stream;
-
-  AuthProvider() {
-    subscribe(
-      userLoggedOutStream.listen((_) {
-        preferences.apiToken = null;
-        preferences.audioToken = null;
-        AppState.clear();
-      }),
-    );
-  }
 
   /// Returns a [TwoFactorChallenge] when the server requires a second factor,
   /// or `null` when the credentials alone completed the login.
@@ -105,6 +116,63 @@ class AuthProvider with StreamSubscriber {
     await tryGetAuthUser();
   }
 
+  /// Posts the ID token from Google. The endpoint is public, so the request
+  /// never carries a stale bearer. The caller reads the profile exactly once.
+  Future<GoogleSignInResult> signInWithGoogle({required String idToken}) async {
+    final response = await post(
+      'me/google',
+      data: {'id_token': idToken},
+      authenticated: false,
+    );
+
+    return _handleGoogleResponse(response, idToken);
+  }
+
+  Future<GoogleSignInResult> completeGoogleConsent({
+    required String idToken,
+    required bool terms,
+    required bool privacy,
+  }) async {
+    final response = await post(
+      'me/google/consent',
+      data: {'id_token': idToken, 'terms': terms, 'privacy': privacy},
+      authenticated: false,
+    );
+
+    return _handleGoogleResponse(response, idToken);
+  }
+
+  GoogleSignInResult _handleGoogleResponse(Object? response, String idToken) {
+    final data = response is Map
+        ? Map<String, dynamic>.from(response)
+        : const <String, dynamic>{};
+
+    if (data['two_factor'] == true) {
+      return GoogleSignInTwoFactor(
+        challenge: TwoFactorChallenge(loginToken: data['login_token']),
+      );
+    }
+
+    if (data['requires_consent'] == true) {
+      return GoogleSignInConsentRequired(
+        idToken: idToken,
+        ssoUser: SsoUser.fromJson(data['sso_user']),
+        legalUrls: LegalUrls.fromJson(data['legal_urls']),
+      );
+    }
+
+    _storeCompositeToken(data);
+    return const GoogleSignInSuccess(requiresProfileFetch: true);
+  }
+
+  Future<void> signOutGoogle() async {
+    try {
+      await _googleSignInService.signOut();
+    } catch (_) {}
+
+    clearSession();
+  }
+
   void _storeCompositeToken(dynamic response) {
     preferences.apiToken = response['token'];
     preferences.audioToken = response['audio-token'];
@@ -145,4 +213,32 @@ class TwoFactorChallenge {
   final String loginToken;
 
   const TwoFactorChallenge({required this.loginToken});
+}
+
+sealed class GoogleSignInResult {
+  const GoogleSignInResult();
+}
+
+class GoogleSignInSuccess extends GoogleSignInResult {
+  final bool requiresProfileFetch;
+
+  const GoogleSignInSuccess({required this.requiresProfileFetch});
+}
+
+class GoogleSignInTwoFactor extends GoogleSignInResult {
+  final TwoFactorChallenge challenge;
+
+  const GoogleSignInTwoFactor({required this.challenge});
+}
+
+class GoogleSignInConsentRequired extends GoogleSignInResult {
+  final String idToken;
+  final SsoUser ssoUser;
+  final LegalUrls legalUrls;
+
+  const GoogleSignInConsentRequired({
+    required this.idToken,
+    required this.ssoUser,
+    required this.legalUrls,
+  });
 }

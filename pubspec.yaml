@@ -57,6 +57,7 @@ dependencies:
       ref: 8d84d3706f53594d40a47c15b49cf19f41d075be
   timeago: ^3.6.1
   url_launcher: ^6.3.0
+  google_sign_in: ^7.2.0
 
   collection: any
   faker: any

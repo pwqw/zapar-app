@@ -10,8 +10,8 @@ it are merged and its backend item (if any) is available.
 
 ## 1. Status
 
-Status as of 2026-12-03, in this checkout (`main` = the anonymous-sessions layer, anchored at
-`feat/anonymous-sessions`):
+Status as of 2026-12-03, in this checkout (`main` = the Google Sign-In layer, anchored at
+`feat/google-sso`):
 
 | Item | Repo | Status |
 |---|---|---|
@@ -21,8 +21,9 @@ Status as of 2026-12-03, in this checkout (`main` = the anonymous-sessions layer
 | Layer 2 `feat/branding` | `app` | Done: Zapar name, palette, icons, splash, PWA and the branding provider. |
 | Layer 3 `feat/legal-consent` | `app` | Done: consent provider, blocking screen, boot gate and 403 mutation gate. |
 | Layer 4 `feat/anonymous-sessions` | `app` | Done: anonymous provider path, session expiry handler and read-only restrictions. |
-| Layers 5–12 | `app` | Pending. |
-| C1 Google mobile SSO | `web` | Pending. |
+| Layer 5 `feat/google-sso` | `app` | Done: Android Google Sign-In, public token exchange, first-time consent and 2FA branch. |
+| Layers 6–12 | `app` | Pending. |
+| C1 Google mobile SSO | `web` | Done: `POST /api/me/google` and `/consent` in `web main` @ `88e0cf300`. |
 | C2 Age 13+ | `web` | **Discarded.** No age verification, no `web` rewrite; the app uses `{terms, privacy}` only. |
 | C3 Reports | `web` | Release 2 / post-release. |
 | C4 Explicit content | `web` | Release 2 / post-release. |
@@ -64,7 +65,7 @@ stays out of the release; the human decides the deployment.
 | 2 | `feat/branding` | Complete Zapar identity on every surface | Base | Branding endpoint | Done |
 | 3 | `feat/legal-consent` | Accept terms/privacy and block mutations until accepted | Base, l10n seam | Consent endpoints | Done |
 | 4 | `feat/anonymous-sessions` | Listen without an account, with limits | 3 | Anonymous endpoint | Done |
-| 5 | `feat/google-sso` | Google Sign-In on Android with consent | 3, C1 | **C1** | Pending, blocked by C1 |
+| 5 | `feat/google-sso` | Google Sign-In on Android with consent | 3, C1 | **C1** | Done |
 | 6 | `feat/roles-visibility` | Respect roles, privacy, verification and downloads | 3, 4 | Existing fields | Pending |
 | 7 | `feat/my-songs` | Artists and managers find their own songs | 6 | Existing endpoints | Pending |
 | 8 | `feat/welcome-message` | Configurable greeting on login | 2, 3 | Existing endpoint | Pending |
@@ -96,7 +97,7 @@ shared file it touches. `layers.json` and `layers.upstream.json` are updated in 
 
 | Item | Capability | `web` layer | Priority | Status |
 |---|---|---|---|---|
-| C1 | Google mobile SSO (`POST /api/me/google`, `/consent`) | New `feat/google-mobile-sso` at the tip | Critical for layer 5 | Pending |
+| C1 | Google mobile SSO (`POST /api/me/google`, `/consent`) | New `feat/google-mobile-sso` at the tip | Critical for layer 5 | Done: `web main` @ `88e0cf300` |
 | C2 | Age 13+ in consent | None: no `web` rewrite | Discarded | **Discarded** |
 | C3 | Content reports | New layer at the tip | Release 2 | Deferred |
 | C4 | Explicit content flag and filter | New layer at the tip | Release 2 | Deferred |
