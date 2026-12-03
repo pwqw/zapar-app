@@ -22,6 +22,11 @@ ApiLogSink? apiLogSink;
 /// been accepted. The handler opens the consent gate; it never logs the body.
 void Function()? onConsentRequired;
 
+/// Called when the server reports that an account-less session expired. The
+/// handler clears the local session and returns to login; it never logs the
+/// response body.
+void Function()? onAnonymousSessionExpired;
+
 /// The HTTP client used by [request] and the per-method helpers below.
 /// Production code uses a single shared [Http.Client]. Tests can swap
 /// in their own client (typically a `MockClient` from
@@ -117,6 +122,10 @@ Future<dynamic> request(
     _notifyConsentRequired(response.body);
   }
 
+  if (response.statusCode == 401) {
+    _notifyAnonymousSessionExpired(response.body);
+  }
+
   throw HttpResponseException.fromResponse(response);
 }
 
@@ -128,6 +137,17 @@ void _notifyConsentRequired(String body) {
     }
   } catch (_) {
     // A non-JSON 403 is an ordinary authorization failure.
+  }
+}
+
+void _notifyAnonymousSessionExpired(String body) {
+  try {
+    final decoded = json.decode(body);
+    if (decoded is Map && decoded['code'] == 'anonymous_session_expired') {
+      onAnonymousSessionExpired?.call();
+    }
+  } catch (_) {
+    // A non-JSON 401 is an ordinary authentication failure.
   }
 }
 

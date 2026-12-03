@@ -1,11 +1,11 @@
 ---
-description: The backend contract the app consumes - endpoints, request and response fields, /api/data flags and the C1 Google pending item, based on web main 8b25f4ce1.
+description: The backend contract the app consumes - endpoints, request and response fields, /api/data flags and the Google mobile SSO endpoints, based on web main 88e0cf300.
 ---
 
 # API contract
 
 This page records what the app may consume. The snapshot is `web main` at
-`8b25f4ce1fdbfc5b02ed85bf24d4384438181b3a`. It is a base, not a live pin: reread the current `web`
+`88e0cf30029fd005e4a757bcbf0f5ee4a3cc3178`. It is a base, not a live pin: reread the current `web`
 tree before implementing a layer and update this page with the new SHA and the exact fields.
 
 ## 1. Versioning and gating
@@ -52,9 +52,12 @@ assume an unlisted field; read it from a real response and record it here.
 
 ```text
 { terms, privacy, locale }
--> 200 { token, user }
+-> 200 { token, audio-token }
+-> 404 when the anonymous flag is off
 ```
 
+- The body has no `user`: the app reads the profile from `GET /api/me` after storing the composite
+  token, and never fabricates the session fields locally.
 - The localized display name is the server's (`strange being` / `extraño ser`); the app does not
   invent it.
 - An expired session returns `401 { code: "anonymous_session_expired" }`. The app returns to login and
@@ -144,31 +147,72 @@ general song list to fake ownership.
 no upsell, no purchase button and no “upgrade” prompt. Plus capabilities that the server exposes to the
 account are used normally; the app never sells them.
 
-## 12. Google Sign-In — PENDING C1
+## 12. Google Sign-In — available in `web main` @ `88e0cf300`
 
-The mobile SSO contract does **not** exist in the `web main` snapshot. It is backend item C1; the app
-must not call the old `/api/me/google` shape from a predecessor branch. The target contract, once C1 is
-merged:
+The endpoints exist in the snapshot (`feat/google-mobile-sso`). Neither route carries `auth`
+middleware: the ID token is the credential. Both are throttled at `10` requests per minute, both sit
+behind `#[RequiresPlus]` (a Community license answers `404` before any verification) and both count as
+session establishment paths for an anonymous token.
+
+**`POST /api/me/google`**
+
+| Item | Value |
+|---|---|
+| Request | `{ id_token }` |
+| Validation | `id_token` required, string, max `4096`; a failure is the standard `422 { message, errors: { id_token: [...] } }` |
 
 ```text
-POST /api/me/google
-  { id_token }
-  -> 200 { token, audio-token }
-  -> 200 { requires_consent: true,
-           sso_user: { provider, id, email, name, avatar },
-           legal_urls: { terms_url, privacy_url } }
-  -> 401 invalid_token | email_unverified
-  -> 429 lockout
-
-POST /api/me/google/consent
-  { id_token, terms, privacy }
-  -> 200 { token, audio-token }
-  -> 422 validation
+200 known identity  { token, audio-token }
+200 two factors     { two_factor: true, login_token }
+200 new identity    { requires_consent: true,
+                      sso_user: { provider, id, email, name, avatar },
+                      legal_urls: { terms_url, privacy_url } }
+401                 { message, code }   code: invalid_token | email_unverified
+422                 { message, code }   code: consent_unavailable
+429                 Too Many Attempts.
 ```
 
-`age` is not part of the payload. The app sends `id_token`; it does not send an `access_token`. The
-`serverClientId` must match `GOOGLE_SERVER_CLIENT_ID` in the app and `GOOGLE_MOBILE_CLIENT_ID` in
-`web`.
+- The login body is exactly `{ token, audio-token }`; there is no `user` in it. Read the profile from
+  `/api/me` or the bootstrap payload after storing the token.
+- `two_factor: true` comes with `login_token` and no token. The app opens the existing 2FA screen and
+  posts `login_token` to `/api/me/two-factor-challenge`; this endpoint never bypasses 2FA.
+- A new identity returns `requires_consent: true`, the `sso_user` (`provider` is `Google`) and
+  `legal_urls`, and writes no `users` row. The URL values can be `null` and are relative paths
+  (`/terms`, `/privacy`); resolve them against the host and never hardcode them.
+- `401 invalid_token` covers signature, issuer, audience, expiry and a missing `sub` or `email`.
+  `401 email_unverified` means the token has no verified address. `422 consent_unavailable` means the
+  server has no legal configuration, so a first-time identity cannot consent yet.
+- The route itself never answers `403`. The global consent gate can still answer
+  `403 { code: "consent_required" }` when the request arrives with a bearer token whose account has a
+  pending acceptance; sign-in is called without a session, so the app should not send a stale token.
+
+**`POST /api/me/google/consent`**
+
+| Item | Value |
+|---|---|
+| Request | `{ id_token, terms, privacy }` |
+| Validation | The same `id_token`; `terms` and `privacy` must be accepted (`true`, `1`, `"1"`, `"yes"` or `"on"`); a failure is the standard `422` validation shape |
+
+```text
+200 { token, audio-token } | { two_factor: true, login_token }
+401 { message, code }   code: invalid_token | email_unverified
+422 { message, code }   code: consent_unavailable
+429 Too Many Attempts.
+```
+
+- The server re-verifies the token, creates or links the account and records the two acceptances
+  (`TERMS`, `PRIVACY`, source `GOOGLE`) in one transaction. The app sends no identity fields.
+- The success body has the same two shapes as login, including the 2FA challenge.
+
+**Client notes**
+
+- Android gets the ID token with `google_sign_in` 7.x and `serverClientId`; there is no Firebase.
+  `serverClientId` must match `GOOGLE_SERVER_CLIENT_ID` in the app build and `GOOGLE_MOBILE_CLIENT_ID`
+  in `web`.
+- The backend validates the token against Google's JWKS (cached for an hour), issuer, audience,
+  expiry (60 s leeway), `sub`, `email` and `email_verified`.
+- `age` is not part of any payload, and the old `/api/me/google` shape from a predecessor branch is
+  not this contract. The app sends `id_token`; it never sends an `access_token`.
 
 ## 13. Trust and safety — not available
 

@@ -10,8 +10,8 @@ it are merged and its backend item (if any) is available.
 
 ## 1. Status
 
-Status as of 2026-12-03, in this checkout (`main` = `6eebd32`, the branding layer; layer 3 is
-implemented in the working tree and is the next commit):
+Status as of 2026-12-03, in this checkout (`main` = the anonymous-sessions layer, anchored at
+`feat/anonymous-sessions`):
 
 | Item | Repo | Status |
 |---|---|---|
@@ -20,7 +20,8 @@ implemented in the working tree and is the next commit):
 | Layer 1 `feat/logging` | `app` | Done: `LogService`, redaction, API/audio hooks and the log screen. |
 | Layer 2 `feat/branding` | `app` | Done: Zapar name, palette, icons, splash, PWA and the branding provider. |
 | Layer 3 `feat/legal-consent` | `app` | Done: consent provider, blocking screen, boot gate and 403 mutation gate. |
-| Layers 4–12 | `app` | Pending. |
+| Layer 4 `feat/anonymous-sessions` | `app` | Done: anonymous provider path, session expiry handler and read-only restrictions. |
+| Layers 5–12 | `app` | Pending. |
 | C1 Google mobile SSO | `web` | Pending. |
 | C2 Age 13+ | `web` | **Discarded.** No age verification, no `web` rewrite; the app uses `{terms, privacy}` only. |
 | C3 Reports | `web` | Release 2 / post-release. |
@@ -62,7 +63,7 @@ stays out of the release; the human decides the deployment.
 | 1 | `feat/logging` | Capture API/audio errors and diagnose in the app | Base | None | Done |
 | 2 | `feat/branding` | Complete Zapar identity on every surface | Base | Branding endpoint | Done |
 | 3 | `feat/legal-consent` | Accept terms/privacy and block mutations until accepted | Base, l10n seam | Consent endpoints | Done |
-| 4 | `feat/anonymous-sessions` | Listen without an account, with limits | 3 | Anonymous endpoint | Pending |
+| 4 | `feat/anonymous-sessions` | Listen without an account, with limits | 3 | Anonymous endpoint | Done |
 | 5 | `feat/google-sso` | Google Sign-In on Android with consent | 3, C1 | **C1** | Pending, blocked by C1 |
 | 6 | `feat/roles-visibility` | Respect roles, privacy, verification and downloads | 3, 4 | Existing fields | Pending |
 | 7 | `feat/my-songs` | Artists and managers find their own songs | 6 | Existing endpoints | Pending |

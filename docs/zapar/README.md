@@ -50,6 +50,7 @@ backend. `versionName` stays `2.2.10`; rebuilds increment `Y`.
 | [`features/01-logging.md`](features/01-logging.md) | The diagnostic log: redaction, API and audio hooks, log screen and five-tap entry. |
 | [`features/02-branding.md`](features/02-branding.md) | The Zapar name, palette, launcher/splash assets, PWA identity and branding provider. |
 | [`features/03-legal-consent.md`](features/03-legal-consent.md) | Terms/privacy acceptance, legal links from the API and the 403 mutation gate. |
+| [`features/04-anonymous-sessions.md`](features/04-anonymous-sessions.md) | Account-less listening, the consent dialog, global session expiry and the read-only restrictions. |
 | [`workflow.md`](workflow.md) | Layer model, anchors, where a change enters, rebuild, upstream sync and release. |
 | [`delivery.md`](delivery.md) | The ordered backlog of the app layers and the backend items C1–C6, with dependencies and gates. |
 | [`cross-repo.md`](cross-repo.md) | How to work in `../web`: access, rules, backups, gates, push and return. |
