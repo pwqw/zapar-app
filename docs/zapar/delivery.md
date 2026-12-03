@@ -70,7 +70,7 @@ stays out of the release; the human decides the deployment.
 | 5 | `feat/google-sso` | Google Sign-In on Android with consent | 3, C1 | **C1** | Done |
 | 6 | `feat/roles-visibility` | Respect roles, privacy, verification and downloads | 3, 4 | Existing fields | Done |
 | 7 | `feat/my-songs` | Artists and managers find their own songs | 6 | Existing endpoints | Done |
-| 8 | `feat/welcome-message` | Configurable greeting on login | 2, 3 | Existing endpoint | Pending |
+| 8 | `feat/welcome-message` | Configurable greeting on login | 2, 3 | Existing endpoint | Done |
 | 9 | `feat/radio-direct` | Play radio directly from its host | Base | Existing fields | Pending |
 | 10 | `feat/i18n-coverage` | Full ES/EN coverage | 1–9 | None | Pending |
 | 11 | `feat/screenshots` | Repeatable visual verification in CI | 1–10 | None | Pending |

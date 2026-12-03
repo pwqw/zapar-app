@@ -15,3 +15,4 @@ export 'podcast.dart';
 export 'radio_station.dart';
 export 'song.dart';
 export 'user.dart';
+export 'welcome_message.dart';
