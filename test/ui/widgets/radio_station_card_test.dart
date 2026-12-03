@@ -69,6 +69,27 @@ void main() {
     );
   });
 
+  testWidgets('marks a public station', (WidgetTester tester) async {
+    final station = RadioStation(
+      id: 'public',
+      name: 'Open FM',
+      url: 'https://stream.example.com/live',
+      isPublic: true,
+    );
+
+    await tester.pumpAppWidget(RadioStationCard(station: station));
+
+    expect(find.text('Public'), findsOneWidget);
+  });
+
+  testWidgets('does not mark a private station', (WidgetTester tester) async {
+    final station = RadioStation.fake(name: 'Private FM');
+
+    await tester.pumpAppWidget(RadioStationCard(station: station));
+
+    expect(find.text('Public'), findsNothing);
+  });
+
   testWidgets('calls onTap when tapped', (WidgetTester tester) async {
     var tapped = false;
     final station = RadioStation.fake(name: 'Tap FM');

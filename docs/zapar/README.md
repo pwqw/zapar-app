@@ -54,6 +54,8 @@ backend. `versionName` stays `2.2.10`; rebuilds increment `Y`.
 | [`features/05-google-sso.md`](features/05-google-sso.md) | Android Google Sign-In, the public token exchange, first-time consent and the 2FA branch. |
 | [`features/06-roles-visibility.md`](features/06-roles-visibility.md) | Role abilities, per-resource permissions, song visibility, verified badge and download gating. |
 | [`features/07-my-songs.md`](features/07-my-songs.md) | The my-songs entry, cursor list, summary header, queue actions and empty/error/denied states. |
+| [`features/08-welcome-message.md`](features/08-welcome-message.md) | The server-owned login greeting: fetch, variables, safe links and per-process cache. |
+| [`features/09-radio-direct.md`](features/09-radio-direct.md) | Direct radio playback, now-playing polling, publishing permissions and the public label. |
 | [`workflow.md`](workflow.md) | Layer model, anchors, where a change enters, rebuild, upstream sync and release. |
 | [`delivery.md`](delivery.md) | The ordered backlog of the app layers and the backend items C1–C6, with dependencies and gates. |
 | [`cross-repo.md`](cross-repo.md) | How to work in `../web`: access, rules, backups, gates, push and return. |
