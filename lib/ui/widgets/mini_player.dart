@@ -1,5 +1,6 @@
 import 'package:app/constants/constants.dart';
 import 'package:app/enums.dart';
+import 'package:app/l10n/generated/app_localizations.dart';
 import 'package:app/main.dart';
 import 'package:app/mixins/stream_subscriber.dart';
 import 'package:app/models/models.dart';
@@ -166,9 +167,12 @@ class _MiniPlayerState extends State<MiniPlayer> with StreamSubscriber {
                       style: const TextStyle(fontWeight: FontWeight.w600),
                     ),
                     if (radioPlayer.loading)
-                      const Text(
-                        'Connecting…',
-                        style: TextStyle(fontSize: 12, color: Colors.white54),
+                      Text(
+                        AppLocalizations.of(context).radioConnecting,
+                        style: const TextStyle(
+                          fontSize: 12,
+                          color: Colors.white54,
+                        ),
                       )
                     else if (radioPlayer.streamTitle != null)
                       Text(
@@ -257,7 +261,9 @@ class _MiniPlayerState extends State<MiniPlayer> with StreamSubscriber {
                         child: Icon(
                           CupertinoIcons.exclamationmark_triangle_fill,
                           key: MiniPlayer.playbackErrorIconKey,
-                          semanticLabel: "Couldn't play this song",
+                          semanticLabel: AppLocalizations.of(
+                            context,
+                          ).miniPlayerError,
                           color: AppColors.white,
                           size: 16,
                         ),

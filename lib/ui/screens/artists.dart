@@ -1,12 +1,12 @@
 import 'package:app/app_state.dart';
 import 'package:app/constants/constants.dart';
+import 'package:app/l10n/generated/app_localizations.dart';
 import 'package:app/models/models.dart';
 import 'package:app/providers/providers.dart';
 import 'package:app/router.dart';
 import 'package:app/ui/placeholders/artists_screen_placeholder.dart';
 import 'package:app/ui/screens/artist_action_sheet.dart';
 import 'package:app/ui/widgets/widgets.dart';
-import 'package:app/values/values.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -112,7 +112,9 @@ class _ArtistsScreenState extends State<ArtistsScreen> {
                           CupertinoSliverNavigationBar(
                             backgroundColor:
                                 AppColors.staticScreenHeaderBackground,
-                            largeTitle: const LargeTitle(text: 'Artists'),
+                            largeTitle: LargeTitle(
+                              text: AppLocalizations.of(context).libraryArtists,
+                            ),
                             trailing: Transform.scale(
                               scale: 0.8,
                               alignment: Alignment.centerRight,

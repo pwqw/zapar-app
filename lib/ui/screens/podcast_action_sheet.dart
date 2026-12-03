@@ -1,3 +1,4 @@
+import 'package:app/l10n/generated/app_localizations.dart';
 import 'package:app/main.dart';
 import 'package:app/models/models.dart';
 import 'package:app/providers/providers.dart';
@@ -58,7 +59,9 @@ class _PodcastActionSheetState extends State<PodcastActionSheet> {
       icon: succeeded
           ? CupertinoIcons.arrow_clockwise
           : CupertinoIcons.exclamationmark_triangle,
-      caption: succeeded ? 'Feed refreshed' : 'Refresh failed',
+      caption: succeeded
+          ? AppLocalizations.of(rootContext).podcastFeedRefreshed
+          : AppLocalizations.of(rootContext).podcastRefreshFailed,
     );
   }
 
@@ -66,12 +69,13 @@ class _PodcastActionSheetState extends State<PodcastActionSheet> {
   Widget build(BuildContext context) {
     final podcast = widget.podcast;
     final podcastProvider = context.read<PodcastProvider>();
+    final l10n = AppLocalizations.of(context);
     // Favoriting non-song entities only landed in koel 7.11.0.
     final showFavorite = Feature.favoriteEntities.isSupported();
     // Continue if there's a known last-played episode for this podcast,
     // otherwise start from the top.
     final hasInProgress = podcast.state.currentEpisodeId != null;
-    final playLabel = hasInProgress ? 'Continue' : 'Play All';
+    final playLabel = hasInProgress ? l10n.podcastContinue : l10n.commonPlayAll;
 
     return FrostedGlassBackground(
       sigma: 40.0,
@@ -151,8 +155,8 @@ class _PodcastActionSheetState extends State<PodcastActionSheet> {
                         if (showFavorite) ...[
                           PlayableQuickAction(
                             label: podcast.favorite
-                                ? 'Undo Favorite'
-                                : 'Favorite',
+                                ? l10n.commonUndoFavorite
+                                : l10n.commonFavorite,
                             icon: Icon(
                               podcast.favorite
                                   ? CupertinoIcons.star_fill
@@ -216,7 +220,7 @@ class _PodcastActionSheetState extends State<PodcastActionSheet> {
                         ),
                         const PlayableQuickActionDivider(),
                         PlayableQuickAction(
-                          label: 'Shuffle',
+                          label: l10n.commonShuffle,
                           icon: const Icon(CupertinoIcons.shuffle),
                           enabled: !_refreshing,
                           onTap: () async {
@@ -258,7 +262,9 @@ class _PodcastActionSheetState extends State<PodcastActionSheet> {
                       ),
                       minLeadingWidth: 16,
                       title: Text(
-                        _refreshing ? 'Refreshing…' : 'Refresh',
+                        _refreshing
+                            ? l10n.podcastRefreshing
+                            : l10n.podcastRefresh,
                         style: _refreshing
                             ? const TextStyle(color: Colors.white54)
                             : null,
@@ -267,7 +273,7 @@ class _PodcastActionSheetState extends State<PodcastActionSheet> {
                     ),
                     const Divider(indent: 16, endIndent: 16),
                     PlayableActionButton(
-                      text: 'Unsubscribe',
+                      text: l10n.podcastUnsubscribe,
                       destructive: true,
                       enabled: !_refreshing,
                       icon: const Icon(CupertinoIcons.minus_circle),

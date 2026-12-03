@@ -66,7 +66,7 @@
         "docs/zapar/features/00-base.md"
       ],
       "requires": [],
-      "note": "Crea la identidad, las costuras de plataforma, el build web de desarrollo, CI/CD, guards y el corpus de docs. Es la \u00fanica excepci\u00f3n declarada a la regla de dependencias: toca archivos de todas las \u00e1reas y no es un producto ejecutable por s\u00ed sola."
+      "note": "Crea la identidad, las costuras de plataforma, el build web de desarrollo, CI/CD, guards y el corpus de docs. Es la única excepción declarada a la regla de dependencias: toca archivos de todas las áreas y no es un producto ejecutable por sí sola."
     },
     {
       "index": 1,
@@ -81,7 +81,7 @@
         "audio-engine",
         "l10n"
       ],
-      "note": "Buffer de logs redactado, integraci\u00f3n con API/audio y pantalla accesible por 5 taps en el logo del login."
+      "note": "Buffer de logs redactado, integración con API/audio y pantalla accesible por 5 taps en el logo del login."
     },
     {
       "index": 2,
@@ -95,7 +95,7 @@
         "theme-tokens",
         "l10n"
       ],
-      "note": "Identidad Zapar: nombre, paleta, tema, iconos, splash, PWA, canal y branding p\u00fablico con fallback local."
+      "note": "Identidad Zapar: nombre, paleta, tema, iconos, splash, PWA, canal y branding público con fallback local."
     },
     {
       "index": 3,
@@ -110,7 +110,7 @@
         "l10n",
         "router"
       ],
-      "note": "Gate de consentimiento terms/privacy al bootear y en 403 consent_required, pantalla bloqueante con links legales y aceptaci\u00f3n sin relogin."
+      "note": "Gate de consentimiento terms/privacy al bootear y en 403 consent_required, pantalla bloqueante con links legales y aceptación sin relogin."
     },
     {
       "index": 4,
@@ -125,7 +125,7 @@
         "audio-engine",
         "l10n"
       ],
-      "note": "Escucha sin cuenta con consentimiento terms/privacy, nombre localizado por el servidor, expiraci\u00f3n global de sesi\u00f3n y restricciones de solo lectura."
+      "note": "Escucha sin cuenta con consentimiento terms/privacy, nombre localizado por el servidor, expiración global de sesión y restricciones de solo lectura."
     },
     {
       "index": 5,
@@ -140,7 +140,7 @@
         "l10n",
         "platform-compat"
       ],
-      "note": "Google Sign-In solo en Android con el ID token como credencial: servicio memoizado sobre el plugin, intercambio p\u00fablico sin bearer, consentimiento de primera vez con avatares y links legales resueltos contra el host, y rama de two-factor reutilizando la pantalla existente."
+      "note": "Google Sign-In solo en Android con el ID token como credencial: servicio memoizado sobre el plugin, intercambio público sin bearer, consentimiento de primera vez con avatares y links legales resueltos contra el host, y rama de two-factor reutilizando la pantalla existente."
     },
     {
       "index": 6,
@@ -154,7 +154,7 @@
         "app-providers",
         "l10n"
       ],
-      "note": "Mapea rol y abilities del perfil, respeta la visibilidad de cada recurso, publica y privatiza canciones sin recargar, marca la cuenta verificada y corta las descargas cuando la instalaci\u00f3n o la sesi\u00f3n an\u00f3nima no las permiten; nunca vende Plus."
+      "note": "Mapea rol y abilities del perfil, respeta la visibilidad de cada recurso, publica y privatiza canciones sin recargar, marca la cuenta verificada y corta las descargas cuando la instalación o la sesión anónima no las permiten; nunca vende Plus."
     },
     {
       "index": 7,
@@ -170,7 +170,7 @@
         "l10n",
         "router"
       ],
-      "note": "Entrada \u00abMis canciones\u00bb solo para cuentas con la ability manage songs y sesi\u00f3n no an\u00f3nima, lista paginada por cursor contra /api/my-songs, encabezado con el resumen del servidor, cola completa y estados de carga, vac\u00edo, error y denegado; no crea endpoints ni deriva la propiedad en el cliente."
+      "note": "Entrada «Mis canciones» solo para cuentas con la ability manage songs y sesión no anónima, lista paginada por cursor contra /api/my-songs, encabezado con el resumen del servidor, cola completa y estados de carga, vacío, error y denegado; no crea endpoints ni deriva la propiedad en el cliente."
     },
     {
       "index": 8,
@@ -185,7 +185,7 @@
         "l10n",
         "theme-tokens"
       ],
-      "note": "Saludo configurable en el login: fetch p\u00fablico sin token, sustituci\u00f3n de las variables declaradas con escape, links externos y de sitio validados tambi\u00e9n al abrir, y cach\u00e9 por proceso; un mensaje vac\u00edo o una falla no deja hueco ni bloquea el formulario."
+      "note": "Saludo configurable en el login: fetch público sin token, sustitución de las variables declaradas con escape, links externos y de sitio validados también al abrir, y caché por proceso; un mensaje vacío o una falla no deja hueco ni bloquea el formulario."
     },
     {
       "index": 9,
@@ -199,7 +199,20 @@
         "audio-engine",
         "l10n"
       ],
-      "note": "Reproduce la emisora directo desde station.url, sin proxy ni token; sondea now-playing cada 15 s, tolera respuestas nulas sin cortar el audio y publica o marca las emisoras seg\u00fan permisos y verificaci\u00f3n, con copy ES/EN."
+      "note": "Reproduce la emisora directo desde station.url, sin proxy ni token; sondea now-playing cada 15 s, tolera respuestas nulas sin cortar el audio y publica o marca las emisoras según permisos y verificación, con copy ES/EN."
+    },
+    {
+      "index": 10,
+      "ref": "feat/i18n-coverage",
+      "state": "delivered",
+      "pages": [
+        "docs/zapar/features/10-i18n-coverage.md"
+      ],
+      "requires": [
+        "app-providers",
+        "l10n"
+      ],
+      "note": "Cobertura completa ES/EN: 200 claves nuevas con descripción y placeholders, selector de idioma persistido en login y perfil, fechas y tiempos relativos según el locale activo, y caída real a inglés para cualquier idioma no soportado."
     }
   ]
 }

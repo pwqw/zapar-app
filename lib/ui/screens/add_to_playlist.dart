@@ -1,4 +1,5 @@
 import 'package:app/constants/constants.dart';
+import 'package:app/l10n/generated/app_localizations.dart';
 import 'package:app/models/models.dart';
 import 'package:app/providers/providers.dart';
 import 'package:app/router.dart';
@@ -20,6 +21,7 @@ class AddToPlaylistScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final playable = ModalRoute.of(context)!.settings.arguments as Playable;
+    final l10n = AppLocalizations.of(context);
 
     return Scaffold(
       body: GradientDecoratedContainer(
@@ -52,8 +54,8 @@ class AddToPlaylistScreen extends StatelessWidget {
                           showOverlay(
                             context,
                             icon: CupertinoIcons.text_badge_plus,
-                            caption: 'Added',
-                            message: 'Item added to playlist.',
+                            caption: l10n.commonAdded,
+                            message: l10n.addToPlaylistAdded,
                           );
                         },
                       );
@@ -65,7 +67,7 @@ class AddToPlaylistScreen extends StatelessWidget {
             },
             child: CupertinoSliverNavigationBar(
               backgroundColor: AppColors.staticScreenHeaderBackground,
-              largeTitle: const LargeTitle(text: 'Add to a Playlist'),
+              largeTitle: LargeTitle(text: l10n.addToPlaylistTitle),
               trailing: IconButton(
                 onPressed: () => router.showCreatePlaylistSheet(context),
                 icon: const Icon(CupertinoIcons.add_circled),

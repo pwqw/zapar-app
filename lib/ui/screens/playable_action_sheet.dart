@@ -153,8 +153,8 @@ class _PlayableActionSheetState extends State<PlayableActionSheet> {
                         if (!isAnonymous) ...[
                           PlayableQuickAction(
                             label: playable.liked
-                                ? 'Undo Favorite'
-                                : 'Favorite',
+                                ? l10n.commonUndoFavorite
+                                : l10n.commonFavorite,
                             icon: Icon(
                               playable.liked
                                   ? CupertinoIcons.star_fill
@@ -169,7 +169,7 @@ class _PlayableActionSheetState extends State<PlayableActionSheet> {
                           const PlayableQuickActionDivider(),
                         ],
                         PlayableQuickAction(
-                          label: 'Details',
+                          label: l10n.commonDetails,
                           icon: const Icon(CupertinoIcons.text_quote),
                           onTap: () {
                             Navigator.pop(context);
@@ -179,7 +179,9 @@ class _PlayableActionSheetState extends State<PlayableActionSheet> {
                         if (allowsDownload) ...[
                           const PlayableQuickActionDivider(),
                           PlayableQuickAction(
-                            label: _downloaded ? 'Remove' : 'Download',
+                            label: _downloaded
+                                ? l10n.commonRemove
+                                : l10n.commonDownload,
                             icon: _downloaded
                                 ? const _CloudMinusIcon()
                                 : const Icon(CupertinoIcons.cloud_download),
@@ -207,7 +209,7 @@ class _PlayableActionSheetState extends State<PlayableActionSheet> {
                   children: <Widget>[
                     if (!isCurrent)
                       PlayableActionButton(
-                        text: 'Play Next',
+                        text: l10n.commonPlayNext,
                         icon: const Icon(
                           CupertinoIcons.arrow_right_circle_fill,
                           color: Colors.white30,
@@ -217,14 +219,14 @@ class _PlayableActionSheetState extends State<PlayableActionSheet> {
                           showOverlay(
                             context,
                             icon: CupertinoIcons.arrow_right_circle_fill,
-                            caption: 'Queued',
-                            message: 'To be played next.',
+                            caption: l10n.commonQueued,
+                            message: l10n.commonQueuedNext,
                           );
                         },
                       ),
                     if (!isCurrent)
                       PlayableActionButton(
-                        text: 'Play Last',
+                        text: l10n.commonPlayLast,
                         icon: const Icon(
                           CupertinoIcons.arrow_down_right_circle_fill,
                           color: Colors.white30,
@@ -234,14 +236,14 @@ class _PlayableActionSheetState extends State<PlayableActionSheet> {
                           showOverlay(
                             context,
                             icon: CupertinoIcons.arrow_down_right_circle_fill,
-                            caption: 'Queued',
-                            message: 'Queued to bottom.',
+                            caption: l10n.commonQueued,
+                            message: l10n.commonQueuedBottom,
                           );
                         },
                       ),
                     if (_queued)
                       PlayableActionButton(
-                        text: 'Remove from Queue',
+                        text: l10n.actionRemoveFromQueue,
                         icon: const Icon(
                           CupertinoIcons.text_badge_minus,
                           color: Colors.white30,
@@ -251,8 +253,8 @@ class _PlayableActionSheetState extends State<PlayableActionSheet> {
                           showOverlay(
                             context,
                             icon: CupertinoIcons.text_badge_minus,
-                            caption: 'Removed',
-                            message: 'Removed from queue.',
+                            caption: l10n.actionRemoved,
+                            message: l10n.actionRemovedFromQueue,
                           );
                         },
                       ),
@@ -279,7 +281,7 @@ class _PlayableActionSheetState extends State<PlayableActionSheet> {
                     if (playable is Song)
                       PlayableActionButton(
                         enabled: !inOfflineMode,
-                        text: 'Go to Album',
+                        text: l10n.actionGoToAlbum,
                         icon: const Icon(
                           CupertinoIcons.music_albums_fill,
                           color: Colors.white30,
@@ -296,7 +298,7 @@ class _PlayableActionSheetState extends State<PlayableActionSheet> {
                     if (playable is Episode)
                       PlayableActionButton(
                         enabled: !inOfflineMode,
-                        text: 'Go to Podcast',
+                        text: l10n.actionGoToPodcast,
                         icon: const Icon(
                           LucideIcons.podcast,
                           color: Colors.white30,
@@ -313,7 +315,7 @@ class _PlayableActionSheetState extends State<PlayableActionSheet> {
                     if (playable is Song)
                       PlayableActionButton(
                         enabled: !inOfflineMode,
-                        text: 'Go to Artist',
+                        text: l10n.actionGoToArtist,
                         icon: const Icon(
                           CupertinoIcons.music_mic,
                           color: Colors.white30,
@@ -331,7 +333,7 @@ class _PlayableActionSheetState extends State<PlayableActionSheet> {
                       const Divider(indent: 16, endIndent: 16),
                       PlayableActionButton(
                         enabled: !inOfflineMode,
-                        text: 'Add to a Playlist…',
+                        text: l10n.actionAddToPlaylist,
                         icon: const Icon(
                           CupertinoIcons.text_badge_plus,
                           color: Colors.white30,

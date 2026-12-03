@@ -1,6 +1,7 @@
 import 'dart:math';
 
 import 'package:app/constants/constants.dart';
+import 'package:app/l10n/generated/app_localizations.dart';
 import 'package:app/models/models.dart';
 import 'package:app/providers/providers.dart';
 import 'package:app/ui/placeholders/placeholders.dart';
@@ -136,6 +137,7 @@ class _HomeScreenState extends State<HomeScreen> {
         if (_errored) return OopsBox(onRetry: fetchData);
 
         final op = overviewProvider;
+        final l10n = AppLocalizations.of(context);
 
         // Grant the hero animation to only the first card per entity, so the
         // same album/artist appearing in several blocks doesn't produce
@@ -150,7 +152,7 @@ class _HomeScreenState extends State<HomeScreen> {
             _HomeBlock(
               'recently-added-albums',
               _albumBlock(
-                'Latest Albums',
+                l10n.homeLatestAlbums,
                 op.recentlyAddedAlbums,
                 seenAlbumIds,
               ),
@@ -158,33 +160,41 @@ class _HomeScreenState extends State<HomeScreen> {
           if (op.similarSongs.isNotEmpty)
             _HomeBlock(
               'similar-songs',
-              _songBlock('You Might Also Like', op.similarSongs),
+              _songBlock(l10n.homeYouMightAlsoLike, op.similarSongs),
             ),
           if (op.mostPlayedAlbums.isNotEmpty)
             _HomeBlock(
               'most-played-albums',
-              _albumBlock('Top Albums', op.mostPlayedAlbums, seenAlbumIds),
+              _albumBlock(
+                l10n.homeTopAlbums,
+                op.mostPlayedAlbums,
+                seenAlbumIds,
+              ),
             ),
           if (op.mostPlayedSongs.isNotEmpty)
             _HomeBlock(
               'most-played-songs',
-              _songBlock('Most Played', op.mostPlayedSongs),
+              _songBlock(l10n.homeMostPlayed, op.mostPlayedSongs),
             ),
           if (op.mostPlayedArtists.isNotEmpty)
             _HomeBlock(
               'most-played-artists',
-              _artistBlock('Top Artists', op.mostPlayedArtists, seenArtistIds),
+              _artistBlock(
+                l10n.homeTopArtists,
+                op.mostPlayedArtists,
+                seenArtistIds,
+              ),
             ),
           if (op.recentlyAddedSongs.isNotEmpty)
             _HomeBlock(
               'recently-added-songs',
-              _songBlock('New Songs', op.recentlyAddedSongs),
+              _songBlock(l10n.homeNewSongs, op.recentlyAddedSongs),
             ),
           if (op.recentlyAddedArtists.isNotEmpty)
             _HomeBlock(
               'recently-added-artists',
               _artistBlock(
-                'New Artists',
+                l10n.homeNewArtists,
                 op.recentlyAddedArtists,
                 seenArtistIds,
               ),
@@ -192,22 +202,26 @@ class _HomeScreenState extends State<HomeScreen> {
           if (op.leastPlayedSongs.isNotEmpty)
             _HomeBlock(
               'least-played-songs',
-              _songBlock('Hidden Gems', op.leastPlayedSongs),
+              _songBlock(l10n.homeHiddenGems, op.leastPlayedSongs),
             ),
           if (op.randomSongs.isNotEmpty)
             _HomeBlock(
               'random-songs',
-              _songBlock('Random Songs', op.randomSongs),
+              _songBlock(l10n.homeRandomSongs, op.randomSongs),
             ),
           if (op.randomAlbums.isNotEmpty)
             _HomeBlock(
               'random-albums',
-              _albumBlock('Random Albums', op.randomAlbums, seenAlbumIds),
+              _albumBlock(l10n.homeRandomAlbums, op.randomAlbums, seenAlbumIds),
             ),
           if (op.randomArtists.isNotEmpty)
             _HomeBlock(
               'random-artists',
-              _artistBlock('Random Artists', op.randomArtists, seenArtistIds),
+              _artistBlock(
+                l10n.homeRandomArtists,
+                op.randomArtists,
+                seenArtistIds,
+              ),
             ),
         ];
 
@@ -244,7 +258,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         CupertinoSliverNavigationBar(
                           backgroundColor:
                               AppColors.staticScreenHeaderBackground,
-                          largeTitle: const LargeTitle(text: 'Home'),
+                          largeTitle: LargeTitle(text: l10n.tabHome),
                           trailing: Row(
                             mainAxisSize: MainAxisSize.min,
                             children: [
@@ -336,14 +350,14 @@ class EmptyHomeScreen extends StatelessWidget {
               color: AppColors.white,
             ),
             const SizedBox(height: 16),
-            const Text(
-              'No activities… yet',
-              style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
+            Text(
+              AppLocalizations.of(context).homeEmptyTitle,
+              style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
             ),
             const SizedBox(height: 8),
-            const Text(
-              'Pull down to refresh this screen.',
-              style: TextStyle(fontSize: 14),
+            Text(
+              AppLocalizations.of(context).homeEmptyHint,
+              style: const TextStyle(fontSize: 14),
             ),
           ],
         ),

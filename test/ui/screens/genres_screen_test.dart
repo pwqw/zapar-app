@@ -1,3 +1,4 @@
+import 'package:app/l10n/generated/app_localizations.dart';
 import 'package:app/models/genre.dart';
 import 'package:app/providers/genre_provider.dart';
 import 'package:app/ui/screens/genres.dart';
@@ -20,7 +21,11 @@ void main() {
   Widget buildTestApp() {
     return ChangeNotifierProvider<GenreProvider>.value(
       value: genreProviderMock,
-      child: const MaterialApp(home: GenresScreen()),
+      child: MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: const GenresScreen(),
+      ),
     );
   }
 

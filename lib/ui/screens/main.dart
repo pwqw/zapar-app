@@ -1,6 +1,7 @@
 import 'package:app/app_state.dart';
 import 'package:app/constants/constants.dart';
 import 'package:app/enums.dart';
+import 'package:app/l10n/generated/app_localizations.dart';
 import 'package:app/main.dart';
 import 'package:app/mixins/stream_subscriber.dart';
 import 'package:app/models/models.dart';
@@ -88,6 +89,7 @@ class _MainScreenState extends State<MainScreen> with StreamSubscriber {
           artist: item?.artist,
           title: item?.title,
         ),
+        locale: context.read<LocaleProvider>().languageTag,
       );
     }
 
@@ -208,6 +210,8 @@ class _MainScreenState extends State<MainScreen> with StreamSubscriber {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+
     return Scaffold(
       body: _isOffline
           ? Stack(
@@ -247,12 +251,15 @@ class _MainScreenState extends State<MainScreen> with StreamSubscriber {
                     border: Border(top: Divider.createBorderSide(context)),
                     items: <BottomNavigationBarItem>[
                       tabBarItem(
-                        title: 'Home',
+                        title: l10n.tabHome,
                         icon: CupertinoIcons.house_fill,
                       ),
-                      tabBarItem(title: 'Search', icon: CupertinoIcons.search),
                       tabBarItem(
-                        title: 'Library',
+                        title: l10n.tabSearch,
+                        icon: CupertinoIcons.search,
+                      ),
+                      tabBarItem(
+                        title: l10n.tabLibrary,
                         icon: CupertinoIcons.music_albums_fill,
                       ),
                     ],
@@ -301,7 +308,8 @@ class _ConnectivityInfoBoxState extends State<ConnectivityInfoBox>
 
   @override
   Widget build(BuildContext context) {
-    var padding = EdgeInsets.only(top: 16, bottom: isIOSPlatform ? 32 : 16);
+    final l10n = AppLocalizations.of(context);
+    final padding = EdgeInsets.only(top: 16, bottom: isIOSPlatform ? 32 : 16);
 
     return FrostedGlassBackground(
       child: Container(
@@ -319,9 +327,9 @@ class _ConnectivityInfoBoxState extends State<ConnectivityInfoBox>
                       color: Colors.white54,
                       size: 20,
                     ),
-                    const Text(
-                      'No internet connection',
-                      style: TextStyle(color: Colors.white54),
+                    Text(
+                      l10n.connectivityOffline,
+                      style: const TextStyle(color: Colors.white54),
                     ),
                   ],
                 ),
@@ -345,9 +353,12 @@ class _ConnectivityInfoBoxState extends State<ConnectivityInfoBox>
                     color: AppColors.white,
                     size: 20,
                   ),
-                  label: const Text(
-                    'Connection restored! Tap to refresh.',
-                    style: TextStyle(color: AppColors.white, fontSize: 14.0),
+                  label: Text(
+                    l10n.connectivityRestored,
+                    style: const TextStyle(
+                      color: AppColors.white,
+                      fontSize: 14.0,
+                    ),
                   ),
                 ),
               ),

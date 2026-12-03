@@ -91,8 +91,8 @@ class RadioStationActionSheet extends StatelessWidget {
                         if (showFavorite) ...[
                           PlayableQuickAction(
                             label: station.favorite
-                                ? 'Undo Favorite'
-                                : 'Favorite',
+                                ? l10n.commonUndoFavorite
+                                : l10n.commonFavorite,
                             icon: Icon(
                               station.favorite
                                   ? CupertinoIcons.star_fill
@@ -123,7 +123,9 @@ class RadioStationActionSheet extends StatelessWidget {
                                 (radioPlayer.playing || radioPlayer.loading);
 
                             return PlayableQuickAction(
-                              label: isStopButton ? 'Stop' : 'Play',
+                              label: isStopButton
+                                  ? l10n.commonStop
+                                  : l10n.commonPlay,
                               icon: Icon(
                                 isStopButton
                                     ? CupertinoIcons.stop_fill
@@ -165,7 +167,7 @@ class RadioStationActionSheet extends StatelessWidget {
                   children: <Widget>[
                     if (station.canEdit)
                       PlayableActionButton(
-                        text: 'Edit…',
+                        text: l10n.actionEdit,
                         icon: const Icon(
                           CupertinoIcons.pencil,
                           color: Colors.white30,
@@ -180,7 +182,7 @@ class RadioStationActionSheet extends StatelessWidget {
                       if (station.canEdit)
                         const Divider(indent: 16, endIndent: 16),
                       PlayableActionButton(
-                        text: 'Delete',
+                        text: l10n.commonDelete,
                         destructive: true,
                         icon: const Icon(CupertinoIcons.trash),
                         onTap: () async {

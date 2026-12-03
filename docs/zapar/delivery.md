@@ -10,8 +10,8 @@ it are merged and its backend item (if any) is available.
 
 ## 1. Status
 
-Status as of 2026-12-03, in this checkout (`main` = the my-songs layer, anchored at
-`feat/my-songs`):
+Status as of 2026-12-03, in this checkout (`main` = the i18n layer, anchored at
+`feat/i18n-coverage`):
 
 | Item | Repo | Status |
 |---|---|---|
@@ -24,7 +24,10 @@ Status as of 2026-12-03, in this checkout (`main` = the my-songs layer, anchored
 | Layer 5 `feat/google-sso` | `app` | Done: Android Google Sign-In, public token exchange, first-time consent and 2FA branch. |
 | Layer 6 `feat/roles-visibility` | `app` | Done: role abilities, resource permissions, song visibility, verified badge and download gating. |
 | Layer 7 `feat/my-songs` | `app` | Done: my-songs entry, cursor list, summary header, queue and empty/error/denied states. |
-| Layers 8–12 | `app` | Pending. |
+| Layer 8 `feat/welcome-message` | `app` | Done: login greeting, variables, safe links and per-process cache. |
+| Layer 9 `feat/radio-direct` | `app` | Done: direct stream URL, now-playing polling and publish permissions. |
+| Layer 10 `feat/i18n-coverage` | `app` | Done: complete ES/EN, locale provider, language selector, regional dates and English fallback. |
+| Layers 11–12 | `app` | Pending. |
 | C1 Google mobile SSO | `web` | Done: `POST /api/me/google` and `/consent` in `web main` @ `88e0cf300`. |
 | C2 Age 13+ | `web` | **Discarded.** No age verification, no `web` rewrite; the app uses `{terms, privacy}` only. |
 | C3 Reports | `web` | Release 2 / post-release. |
@@ -72,7 +75,7 @@ stays out of the release; the human decides the deployment.
 | 7 | `feat/my-songs` | Artists and managers find their own songs | 6 | Existing endpoints | Done |
 | 8 | `feat/welcome-message` | Configurable greeting on login | 2, 3 | Existing endpoint | Done |
 | 9 | `feat/radio-direct` | Play radio directly from its host | Base | Existing fields | Done |
-| 10 | `feat/i18n-coverage` | Full ES/EN coverage | 1–9 | None | Pending |
+| 10 | `feat/i18n-coverage` | Full ES/EN coverage | 1–9 | None | Done |
 | 11 | `feat/screenshots` | Repeatable visual verification in CI | 1–10 | None | Pending |
 | 12 | `feat/trust-safety` | Report, label explicit content, show moderation | 1–11, C3–C5 | **C3–C5** | Release 2 |
 

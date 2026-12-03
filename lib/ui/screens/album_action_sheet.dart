@@ -1,3 +1,4 @@
+import 'package:app/l10n/generated/app_localizations.dart';
 import 'package:app/main.dart';
 import 'package:app/models/models.dart';
 import 'package:app/providers/providers.dart';
@@ -29,6 +30,7 @@ class _AlbumActionSheetState extends State<AlbumActionSheet> {
   Widget build(BuildContext context) {
     final album = widget.album;
     final albumProvider = context.read<AlbumProvider>();
+    final l10n = AppLocalizations.of(context);
     // Show a "Go to Artist" row only when there's a meaningful artist
     // to navigate to (i.e., not Unknown / Various).
     final showGoToArtist =
@@ -98,8 +100,8 @@ class _AlbumActionSheetState extends State<AlbumActionSheet> {
                         if (showFavorite) ...[
                           PlayableQuickAction(
                             label: album.favorite
-                                ? 'Undo Favorite'
-                                : 'Favorite',
+                                ? l10n.commonUndoFavorite
+                                : l10n.commonFavorite,
                             icon: Icon(
                               album.favorite
                                   ? CupertinoIcons.star_fill
@@ -122,7 +124,7 @@ class _AlbumActionSheetState extends State<AlbumActionSheet> {
                           const PlayableQuickActionDivider(),
                         ],
                         PlayableQuickAction(
-                          label: 'Play All',
+                          label: l10n.commonPlayAll,
                           icon: const Icon(CupertinoIcons.play_fill),
                           onTap: () async {
                             Navigator.pop(context);
@@ -133,7 +135,7 @@ class _AlbumActionSheetState extends State<AlbumActionSheet> {
                         ),
                         const PlayableQuickActionDivider(),
                         PlayableQuickAction(
-                          label: 'Shuffle All',
+                          label: l10n.commonShuffleAll,
                           icon: const Icon(CupertinoIcons.shuffle),
                           onTap: () async {
                             Navigator.pop(context);
@@ -155,7 +157,7 @@ class _AlbumActionSheetState extends State<AlbumActionSheet> {
                   shrinkWrap: true,
                   children: <Widget>[
                     PlayableActionButton(
-                      text: 'Play Next',
+                      text: l10n.commonPlayNext,
                       icon: const Icon(
                         CupertinoIcons.arrow_right_circle_fill,
                         color: Colors.white30,
@@ -174,13 +176,13 @@ class _AlbumActionSheetState extends State<AlbumActionSheet> {
                         showOverlay(
                           context,
                           icon: CupertinoIcons.arrow_right_circle_fill,
-                          caption: 'Queued',
-                          message: 'To be played next.',
+                          caption: l10n.commonQueued,
+                          message: l10n.commonQueuedNext,
                         );
                       },
                     ),
                     PlayableActionButton(
-                      text: 'Play Last',
+                      text: l10n.commonPlayLast,
                       icon: const Icon(
                         CupertinoIcons.arrow_down_right_circle_fill,
                         color: Colors.white30,
@@ -194,15 +196,15 @@ class _AlbumActionSheetState extends State<AlbumActionSheet> {
                         showOverlay(
                           context,
                           icon: CupertinoIcons.arrow_down_right_circle_fill,
-                          caption: 'Queued',
-                          message: 'Queued to bottom.',
+                          caption: l10n.commonQueued,
+                          message: l10n.commonQueuedBottom,
                         );
                       },
                     ),
                     if (showGoToArtist) ...[
                       const Divider(indent: 16, endIndent: 16),
                       PlayableActionButton(
-                        text: 'Go to Artist',
+                        text: l10n.actionGoToArtist,
                         icon: const Icon(
                           CupertinoIcons.music_mic,
                           color: Colors.white30,
@@ -220,7 +222,7 @@ class _AlbumActionSheetState extends State<AlbumActionSheet> {
                     if (album.canEdit) ...[
                       const Divider(indent: 16, endIndent: 16),
                       PlayableActionButton(
-                        text: 'Edit…',
+                        text: l10n.actionEdit,
                         icon: const Icon(
                           CupertinoIcons.pencil,
                           color: Colors.white30,

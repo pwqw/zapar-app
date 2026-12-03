@@ -44,6 +44,8 @@ Future<void> main() async {
   };
 
   final authProvider = AuthProvider();
+  final localeProvider = LocaleProvider();
+  await localeProvider.load();
 
   // One return to login per expiry. Reset when a new session starts so a
   // later anonymous session can expire once more.
@@ -76,6 +78,7 @@ Future<void> main() async {
       providers: buildKoelSingleChildProviders(
         authProvider: authProvider,
         consentProvider: consentProvider,
+        localeProvider: localeProvider,
       ),
       child: const App(),
     ),
