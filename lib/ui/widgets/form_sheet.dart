@@ -113,7 +113,9 @@ class _FormSheetState extends State<_FormSheet> {
                         child: Text(
                           'Cancel',
                           style: TextStyle(
-                            color: _submitting ? Colors.white24 : Colors.white54,
+                            color: _submitting
+                                ? Colors.white24
+                                : Colors.white54,
                           ),
                         ),
                       ),
@@ -124,7 +126,8 @@ class _FormSheetState extends State<_FormSheet> {
                         padding: const EdgeInsets.symmetric(vertical: 14),
                         color: Colors.white12,
                         borderRadius: BorderRadius.circular(8),
-                        onPressed: _submitting ||
+                        onPressed:
+                            _submitting ||
                                 (widget.canSubmit != null &&
                                     !widget.canSubmit!())
                             ? null
@@ -227,8 +230,10 @@ class _FormTextFieldState extends State<FormTextField> {
         floatingLabelBehavior: FloatingLabelBehavior.always,
         filled: true,
         fillColor: CupertinoColors.tertiarySystemFill,
-        contentPadding:
-            const EdgeInsets.symmetric(horizontal: 12, vertical: 14),
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: 12,
+          vertical: 14,
+        ),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(8),
           borderSide: BorderSide.none,

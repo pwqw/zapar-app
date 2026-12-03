@@ -1,91 +1,159 @@
 import 'package:app/audio_handler.dart';
+import 'package:app/constants/colors.dart';
 import 'package:app/models/radio_station.dart';
 import 'package:app/providers/radio_player_provider.dart';
+import 'package:app/providers/radio_station_provider.dart';
+import 'package:app/ui/screens/radio_stations.dart';
 import 'package:audio_service/audio_service.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mockito/mockito.dart';
+import 'package:provider/provider.dart';
 
-void main() {
-  group('RadioStationsScreen highlighting', () {
-    test('station is identified as playing when IDs match', () {
-      final station = RadioStation.fake(id: 'station-1');
-      final currentStation = RadioStation.fake(id: 'station-1');
+import '../../extensions/widget_tester_extension.dart';
 
-      expect(currentStation.id == station.id, isTrue);
-    });
+class _FakeRadioStationProvider extends RadioStationProvider {
+  _FakeRadioStationProvider(this._stations);
 
-    test('station is not highlighted when a different station is playing', () {
-      final station = RadioStation.fake(id: 'station-1');
-      final currentStation = RadioStation.fake(id: 'station-2');
+  final List<RadioStation> _stations;
 
-      expect(currentStation.id == station.id, isFalse);
-    });
+  @override
+  List<RadioStation> get stations => List.of(_stations);
 
-    test('station is not highlighted when no station is playing', () {
-      final station = RadioStation.fake(id: 'station-1');
-      RadioStation? currentStation;
+  @override
+  Future<void> fetchAll() async {}
+}
 
-      expect(currentStation?.id == station.id, isFalse);
-    });
-
-    test('highlighting updates when current station changes', () {
-      final station1 = RadioStation.fake(id: 'station-1');
-      final station2 = RadioStation.fake(id: 'station-2');
-      RadioStation? currentStation;
-
-      // Initially no station playing
-      expect(currentStation?.id == station1.id, isFalse);
-      expect(currentStation?.id == station2.id, isFalse);
-
-      // Start playing station 1
-      currentStation = station1;
-      expect(currentStation.id == station1.id, isTrue);
-      expect(currentStation.id == station2.id, isFalse);
-
-      // Switch to station 2
-      currentStation = station2;
-      expect(currentStation.id == station1.id, isFalse);
-      expect(currentStation.id == station2.id, isTrue);
-
-      // Stop playback
-      currentStation = null;
-      expect(currentStation?.id == station1.id, isFalse);
-      expect(currentStation?.id == station2.id, isFalse);
-    });
+class _FakeRadioPlayerProvider extends Mock implements RadioPlayerProvider {
+  _FakeRadioPlayerProvider({
+    this.currentStation,
+    this.playing = false,
+    this.loading = false,
   });
 
-  group('RadioStationsScreen thumbnail overlay logic', () {
-    test('shows animation when playing', () {
-      final isPlaying = true;
-      final loading = false;
-      final playing = true;
+  @override
+  RadioStation? currentStation;
 
-      expect(isPlaying, isTrue);
-      expect(loading || playing, isTrue);
-    });
+  @override
+  bool playing;
 
-    test('shows animation when loading', () {
-      final isPlaying = true;
-      final loading = true;
-      final playing = false;
+  @override
+  bool loading;
+}
 
-      expect(isPlaying, isTrue);
-      expect(loading || playing, isTrue);
-    });
+final _activeOverlayColor = const Color(0xFF410928).withValues(alpha: .7);
 
-    test('shows only overlay with no animation when paused', () {
-      final isPlaying = true;
-      final loading = false;
-      final playing = false;
+const _animationAsset = 'assets/images/loading-animation.gif';
 
-      expect(isPlaying, isTrue);
-      expect(loading || playing, isFalse);
-    });
+void main() {
+  Future<void> pumpStations(
+    WidgetTester tester, {
+    required RadioStation? current,
+    bool playing = false,
+    bool loading = false,
+    List<RadioStation>? stations,
+  }) async {
+    final player = _FakeRadioPlayerProvider(
+      currentStation: current,
+      playing: playing,
+      loading: loading,
+    );
 
-    test('no overlay when station is not active', () {
-      final isPlaying = false;
+    await tester.pumpAppWidget(
+      MultiProvider(
+        providers: [
+          ChangeNotifierProvider<RadioStationProvider>.value(
+            value: _FakeRadioStationProvider(
+              stations ?? [RadioStation.fake(id: 'station-1', name: 'Jazz FM')],
+            ),
+          ),
+          ChangeNotifierProvider<RadioPlayerProvider>.value(value: player),
+        ],
+        child: const RadioStationsScreen(),
+      ),
+    );
+    await tester.pump();
+  }
 
-      expect(isPlaying, isFalse);
-    });
+  Text titleOf(WidgetTester tester, String name) =>
+      tester.widget<Text>(find.text(name));
+
+  Icon trailingIcon(WidgetTester tester) => tester.widget<Icon>(
+    find.byWidgetPredicate((widget) => widget is Icon && widget.size == 16),
+  );
+
+  Finder overlayFinder() => find.byWidgetPredicate(
+    (widget) => widget is Container && widget.color == _activeOverlayColor,
+  );
+
+  Finder animationFinder() => find.byWidgetPredicate(
+    (widget) =>
+        widget is Image &&
+        widget.image is AssetImage &&
+        (widget.image as AssetImage).assetName == _animationAsset,
+  );
+
+  testWidgets('highlights the station that is playing', (tester) async {
+    final station = RadioStation.fake(id: 'station-1', name: 'Jazz FM');
+
+    await pumpStations(tester, current: station, playing: true);
+
+    expect(titleOf(tester, 'Jazz FM').style?.color, AppColors.highlight);
+    expect(trailingIcon(tester).color, AppColors.highlight);
+  });
+
+  testWidgets('only the station on air is highlighted', (tester) async {
+    await pumpStations(
+      tester,
+      current: RadioStation.fake(id: 'station-2', name: 'Rock FM'),
+      playing: true,
+      stations: [
+        RadioStation.fake(id: 'station-1', name: 'Jazz FM'),
+        RadioStation.fake(id: 'station-2', name: 'Rock FM'),
+      ],
+    );
+
+    expect(titleOf(tester, 'Jazz FM').style, isNull);
+    expect(titleOf(tester, 'Rock FM').style?.color, AppColors.highlight);
+  });
+
+  testWidgets('does not highlight anything when no station is on air', (
+    tester,
+  ) async {
+    await pumpStations(tester, current: null);
+
+    expect(titleOf(tester, 'Jazz FM').style, isNull);
+    expect(trailingIcon(tester).color, Colors.white38);
+    expect(overlayFinder(), findsNothing);
+  });
+
+  testWidgets('dims the thumbnail while the stream loads', (tester) async {
+    final station = RadioStation.fake(id: 'station-1', name: 'Jazz FM');
+
+    await pumpStations(tester, current: station, loading: true);
+
+    expect(overlayFinder(), findsOneWidget);
+    expect(animationFinder(), findsOneWidget);
+  });
+
+  testWidgets('shows the animation while the stream plays', (tester) async {
+    final station = RadioStation.fake(id: 'station-1', name: 'Jazz FM');
+
+    await pumpStations(tester, current: station, playing: true);
+
+    expect(overlayFinder(), findsOneWidget);
+    expect(animationFinder(), findsOneWidget);
+  });
+
+  testWidgets('keeps only the overlay when the stream is paused', (
+    tester,
+  ) async {
+    final station = RadioStation.fake(id: 'station-1', name: 'Jazz FM');
+
+    await pumpStations(tester, current: station);
+
+    expect(overlayFinder(), findsOneWidget);
+    expect(animationFinder(), findsNothing);
   });
 
   group('Radio media session integration', () {
@@ -155,33 +223,37 @@ void main() {
       expect(mediaItem.artist, 'Jazz FM');
     });
 
-    test('mediaItemForStation with null streamTitle falls back to station name',
-        () {
-      final station = RadioStation.fake(id: 'station-1', name: 'Jazz FM');
-      final mediaItem = RadioPlayerProvider.mediaItemForStation(
-        station,
-        streamTitle: null,
-      );
+    test(
+      'mediaItemForStation with null streamTitle falls back to station name',
+      () {
+        final station = RadioStation.fake(id: 'station-1', name: 'Jazz FM');
+        final mediaItem = RadioPlayerProvider.mediaItemForStation(
+          station,
+          streamTitle: null,
+        );
 
-      expect(mediaItem.title, 'Jazz FM');
-      expect(mediaItem.artist, 'Radio');
-    });
+        expect(mediaItem.title, 'Jazz FM');
+        expect(mediaItem.artist, 'Radio');
+      },
+    );
 
-    test('mediaItemForStation preserves station ID and art with streamTitle',
-        () {
-      final station = RadioStation(
-        id: 'station-1',
-        name: 'Jazz FM',
-        url: 'https://stream.example.com/live',
-        logo: 'https://example.com/logo.png',
-      );
-      final mediaItem = RadioPlayerProvider.mediaItemForStation(
-        station,
-        streamTitle: 'Now Playing Track',
-      );
+    test(
+      'mediaItemForStation preserves station ID and art with streamTitle',
+      () {
+        final station = RadioStation(
+          id: 'station-1',
+          name: 'Jazz FM',
+          url: 'https://stream.example.com/live',
+          logo: 'https://example.com/logo.png',
+        );
+        final mediaItem = RadioPlayerProvider.mediaItemForStation(
+          station,
+          streamTitle: 'Now Playing Track',
+        );
 
-      expect(mediaItem.id, 'radio-station-1');
-      expect(mediaItem.artUri, Uri.parse('https://example.com/logo.png'));
-    });
+        expect(mediaItem.id, 'radio-station-1');
+        expect(mediaItem.artUri, Uri.parse('https://example.com/logo.png'));
+      },
+    );
   });
 }

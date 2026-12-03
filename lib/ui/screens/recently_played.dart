@@ -99,7 +99,8 @@ class _RecentlyPlayedScreenState extends State<RecentlyPlayedScreen> {
                 AppBar(
                   headingText: 'Recently Played',
                   backgroundImage: backgroundImageFromPlayables(
-                      provider.playables),
+                    provider.playables,
+                  ),
                 ),
                 SliverToBoxAdapter(
                   child: PlayableListHeader(

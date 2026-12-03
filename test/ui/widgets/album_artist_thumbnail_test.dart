@@ -12,9 +12,7 @@ void main() {
     testWidgets('uses ClipOval for artists', (tester) async {
       final artist = Artist.fake(name: 'Test Artist');
 
-      await tester.pumpAppWidget(
-        AlbumArtistThumbnail.sm(entity: artist),
-      );
+      await tester.pumpAppWidget(AlbumArtistThumbnail.sm(entity: artist));
 
       expect(find.byType(ClipOval), findsOneWidget);
       expect(find.byType(ClipSmoothRect), findsNothing);
@@ -23,9 +21,7 @@ void main() {
     testWidgets('uses ClipSmoothRect for albums', (tester) async {
       final album = Album.fake(name: 'Test Album');
 
-      await tester.pumpAppWidget(
-        AlbumArtistThumbnail.sm(entity: album),
-      );
+      await tester.pumpAppWidget(AlbumArtistThumbnail.sm(entity: album));
 
       expect(find.byType(ClipSmoothRect), findsOneWidget);
       expect(find.byType(ClipOval), findsNothing);

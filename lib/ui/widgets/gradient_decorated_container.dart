@@ -4,9 +4,11 @@ class GradientDecoratedContainer extends StatelessWidget {
   final Widget child;
   final EdgeInsets? padding;
 
-  const GradientDecoratedContainer(
-      {Key? key, this.child = const SizedBox.expand(), this.padding})
-      : super(key: key);
+  const GradientDecoratedContainer({
+    Key? key,
+    this.child = const SizedBox.expand(),
+    this.padding,
+  }) : super(key: key);
 
   @override
   Widget build(BuildContext context) {

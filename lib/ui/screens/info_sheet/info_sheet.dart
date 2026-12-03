@@ -1,11 +1,10 @@
-import 'dart:io';
-
 import 'package:app/constants/constants.dart';
 import 'package:app/models/models.dart';
 import 'package:app/ui/screens/info_sheet/album_info_pane.dart';
 import 'package:app/ui/screens/info_sheet/artist_info_pane.dart';
 import 'package:app/ui/screens/info_sheet/lyrics_pane.dart';
 import 'package:app/ui/widgets/widgets.dart' hide AppBar;
+import 'package:app/utils/platform_compat.dart';
 import 'package:fading_edge_scrollview/fading_edge_scrollview.dart';
 import 'package:figma_squircle/figma_squircle.dart';
 import 'package:flutter/material.dart';
@@ -17,7 +16,7 @@ class InfoSheet extends StatefulWidget {
   final ScrollController scroller;
 
   const InfoSheet({Key? key, required this.playable, required this.scroller})
-      : super(key: key);
+    : super(key: key);
 
   @override
   _InfoSheetState createState() => _InfoSheetState();
@@ -64,10 +63,12 @@ class _InfoSheetState extends State<InfoSheet> {
             body: TabBarView(
               children: [
                 if (widget.playable is Song)
-                  wrapTabPane(LyricsPane(
-                    song: widget.playable as Song,
-                    parentScrollController: widget.scroller,
-                  )),
+                  wrapTabPane(
+                    LyricsPane(
+                      song: widget.playable as Song,
+                      parentScrollController: widget.scroller,
+                    ),
+                  ),
                 if (widget.playable is Song)
                   wrapTabPane(ArtistInfoPane(song: widget.playable as Song)),
                 if (widget.playable is Song)
@@ -92,34 +93,35 @@ class InfoHtml extends StatelessWidget {
   final Style? style;
 
   const InfoHtml({Key? key, required this.content, this.style})
-      : super(key: key);
+    : super(key: key);
 
   @override
   Widget build(BuildContext context) {
     return SelectionArea(
       child: Html(
-          data: '<div>$content</div>',
-          style: {
-            'body': Style().copyWith(
-              padding: HtmlPaddings.zero,
-              margin: Margins.zero,
-            ),
-            'a': Style().copyWith(
-              textDecoration: TextDecoration.none,
-              color: Colors.blueAccent,
-            ),
-            'div': (style ?? Style()).copyWith(
-              fontSize: FontSize.large,
-              lineHeight: LineHeight.number(1.4),
-            ),
-          },
-          onLinkTap: (url, _, __) async {
-            try {
-              await launchUrl(Uri.parse(url!));
-            } catch (e) {
-              print('Error launching URL: $e');
-            }
-          }),
+        data: '<div>$content</div>',
+        style: {
+          'body': Style().copyWith(
+            padding: HtmlPaddings.zero,
+            margin: Margins.zero,
+          ),
+          'a': Style().copyWith(
+            textDecoration: TextDecoration.none,
+            color: Colors.blueAccent,
+          ),
+          'div': (style ?? Style()).copyWith(
+            fontSize: FontSize.large,
+            lineHeight: LineHeight.number(1.4),
+          ),
+        },
+        onLinkTap: (url, _, __) async {
+          try {
+            await launchUrl(Uri.parse(url!));
+          } catch (e) {
+            debugPrint('Error launching URL: $e');
+          }
+        },
+      ),
     );
   }
 }
@@ -138,11 +140,8 @@ Future<void> showInfoSheet(BuildContext context, {required Playable playable}) {
         snapAnimationDuration: const Duration(milliseconds: 100),
         builder: (BuildContext context, ScrollController scrollController) {
           return ClipSmoothRect(
-            radius: Platform.isIOS
-                ? SmoothBorderRadius(
-                    cornerRadius: 32,
-                    cornerSmoothing: .5,
-                  )
+            radius: isIOSPlatform
+                ? SmoothBorderRadius(cornerRadius: 32, cornerSmoothing: .5)
                 : SmoothBorderRadius.zero,
             child: InfoSheet(playable: playable, scroller: scrollController),
           );

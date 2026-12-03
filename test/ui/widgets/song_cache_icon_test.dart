@@ -24,16 +24,19 @@ void main() {
     song = Song.fake();
 
     cacheCleared = BehaviorSubject();
-    when(downloadMock.downloadsClearedStream)
-        .thenAnswer((_) => cacheCleared.stream);
+    when(
+      downloadMock.downloadsClearedStream,
+    ).thenAnswer((_) => cacheCleared.stream);
 
     playableDownloaded = BehaviorSubject();
-    when(downloadMock.playableDownloadedStream)
-        .thenAnswer((_) => playableDownloaded.stream);
+    when(
+      downloadMock.playableDownloadedStream,
+    ).thenAnswer((_) => playableDownloaded.stream);
 
     downloadRemoved = BehaviorSubject();
-    when(downloadMock.downloadRemovedStream)
-        .thenAnswer((_) => downloadRemoved.stream);
+    when(
+      downloadMock.downloadRemovedStream,
+    ).thenAnswer((_) => downloadRemoved.stream);
   });
 
   Future<void> _mount(WidgetTester tester) async {
@@ -61,25 +64,23 @@ void main() {
     }
   }
 
-  testWidgets(
-    'renders a download button if song is not cached',
-    (WidgetTester tester) async {
-      when(downloadMock.has(playable: song)).thenReturn(false);
+  testWidgets('renders a download button if song is not cached', (
+    WidgetTester tester,
+  ) async {
+    when(downloadMock.has(playable: song)).thenReturn(false);
 
-      await _mount(tester);
-      _assertCacheStatus(hasCache: false);
-    },
-  );
+    await _mount(tester);
+    _assertCacheStatus(hasCache: false);
+  });
 
-  testWidgets(
-    'renders a "downloaded" indicator if song is cached',
-    (WidgetTester tester) async {
-      when(downloadMock.has(playable: song)).thenReturn(true);
+  testWidgets('renders a "downloaded" indicator if song is cached', (
+    WidgetTester tester,
+  ) async {
+    when(downloadMock.has(playable: song)).thenReturn(true);
 
-      await _mount(tester);
-      _assertCacheStatus(hasCache: true);
-    },
-  );
+    await _mount(tester);
+    _assertCacheStatus(hasCache: true);
+  });
 
   testWidgets('re-renders when cache is cleared', (WidgetTester tester) async {
     when(downloadMock.has(playable: song)).thenReturn(true);
@@ -105,18 +106,17 @@ void main() {
     _assertCacheStatus(hasCache: true);
   });
 
-  testWidgets(
-    're-renders when song cache is removed',
-    (WidgetTester tester) async {
-      when(downloadMock.has(playable: song)).thenReturn(true);
+  testWidgets('re-renders when song cache is removed', (
+    WidgetTester tester,
+  ) async {
+    when(downloadMock.has(playable: song)).thenReturn(true);
 
-      await _mount(tester);
-      _assertCacheStatus(hasCache: true);
+    await _mount(tester);
+    _assertCacheStatus(hasCache: true);
 
-      when(downloadMock.has(playable: song)).thenReturn(false);
-      downloadRemoved.add(song);
-      await tester.pumpAndSettle();
-      _assertCacheStatus(hasCache: false);
-    },
-  );
+    when(downloadMock.has(playable: song)).thenReturn(false);
+    downloadRemoved.add(song);
+    await tester.pumpAndSettle();
+    _assertCacheStatus(hasCache: false);
+  });
 }

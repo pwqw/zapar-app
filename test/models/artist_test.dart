@@ -18,11 +18,7 @@ void main() {
     });
 
     test('handles null image', () {
-      final json = {
-        'id': 1,
-        'name': 'Unknown',
-        'image': null,
-      };
+      final json = {'id': 1, 'name': 'Unknown', 'image': null};
 
       final artist = Artist.fromJson(json);
       expect(artist.imageUrl, isNull);
@@ -40,11 +36,7 @@ void main() {
     });
 
     test('defaults canEdit to false when permissions is absent', () {
-      final json = {
-        'id': 1,
-        'name': 'Old Server',
-        'image': null,
-      };
+      final json = {'id': 1, 'name': 'Old Server', 'image': null};
 
       expect(Artist.fromJson(json).canEdit, isFalse);
     });
@@ -61,12 +53,7 @@ void main() {
     });
 
     test('parses favorite from JSON', () {
-      final json = {
-        'id': 1,
-        'name': 'Loved',
-        'image': null,
-        'favorite': true,
-      };
+      final json = {'id': 1, 'name': 'Loved', 'image': null, 'favorite': true};
 
       expect(Artist.fromJson(json).favorite, isTrue);
     });

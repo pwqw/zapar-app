@@ -40,26 +40,22 @@ void main() {
     test('offers Search, Favorites and Downloaded without a recent track', () {
       final items = KoelQuickActions.shortcutItems();
 
-      expect(
-        items.map((item) => item.type),
-        [
-          KoelQuickActions.search,
-          KoelQuickActions.playFavorites,
-          KoelQuickActions.playDownloaded,
-        ],
-      );
-      expect(
-        items.map((item) => item.icon),
-        [
-          'quick_action_search',
-          'quick_action_favorites',
-          'quick_action_download',
-        ],
-      );
+      expect(items.map((item) => item.type), [
+        KoelQuickActions.search,
+        KoelQuickActions.playFavorites,
+        KoelQuickActions.playDownloaded,
+      ]);
+      expect(items.map((item) => item.icon), [
+        'quick_action_search',
+        'quick_action_favorites',
+        'quick_action_download',
+      ]);
     });
 
     test('adds Play Most Recent with a subtitle when a track is known', () {
-      final items = KoelQuickActions.shortcutItems(recentSubtitle: 'Skid Row - 18 and Life');
+      final items = KoelQuickActions.shortcutItems(
+        recentSubtitle: 'Skid Row - 18 and Life',
+      );
 
       expect(items, hasLength(4));
       expect(items.last.type, KoelQuickActions.playRecent);
@@ -71,14 +67,19 @@ void main() {
   group('recentSubtitle', () {
     test('joins artist and title', () {
       expect(
-        KoelQuickActions.recentSubtitle(artist: 'Skid Row', title: '18 and Life'),
+        KoelQuickActions.recentSubtitle(
+          artist: 'Skid Row',
+          title: '18 and Life',
+        ),
         'Skid Row - 18 and Life',
       );
     });
 
     test('falls back to the title when there is no artist', () {
-      expect(KoelQuickActions.recentSubtitle(artist: '', title: 'Untitled'),
-          'Untitled');
+      expect(
+        KoelQuickActions.recentSubtitle(artist: '', title: 'Untitled'),
+        'Untitled',
+      );
       expect(KoelQuickActions.recentSubtitle(title: 'Untitled'), 'Untitled');
     });
 

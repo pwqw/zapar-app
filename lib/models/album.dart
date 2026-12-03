@@ -98,7 +98,7 @@ class Album {
       ..cover = remote.cover
       ..name = remote.name
       ..year = remote.year
-      ..playCount = remote.playCount ?? 0
+      ..playCount = remote.playCount
       ..canEdit = remote.canEdit
       ..favorite = remote.favorite;
 

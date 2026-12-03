@@ -4,10 +4,7 @@ import 'package:flutter/cupertino.dart';
 class CirclePlaceholder extends StatelessWidget {
   final double size;
 
-  const CirclePlaceholder({
-    Key? key,
-    this.size = 32,
-  }) : super(key: key);
+  const CirclePlaceholder({Key? key, this.size = 32}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {

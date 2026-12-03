@@ -1,0 +1,15 @@
+{
+  "@@locale": "en",
+  "tabHome": "Home",
+  "@tabHome": {
+    "description": "Bottom navigation label for the home tab."
+  },
+  "tabSearch": "Search",
+  "@tabSearch": {
+    "description": "Bottom navigation label for the search tab."
+  },
+  "tabLibrary": "Library",
+  "@tabLibrary": {
+    "description": "Bottom navigation label for the library tab."
+  }
+}

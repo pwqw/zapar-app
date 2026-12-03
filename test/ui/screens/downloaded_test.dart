@@ -28,10 +28,12 @@ void main() {
 
   setUp(() {
     audioHandlerMock = MockKoelAudioHandler();
-    when(audioHandlerMock.playbackState)
-        .thenAnswer((_) => BehaviorSubject.seeded(PlaybackState()));
-    when(audioHandlerMock.mediaItem)
-        .thenAnswer((_) => BehaviorSubject<MediaItem?>.seeded(null));
+    when(
+      audioHandlerMock.playbackState,
+    ).thenAnswer((_) => BehaviorSubject.seeded(PlaybackState()));
+    when(
+      audioHandlerMock.mediaItem,
+    ).thenAnswer((_) => BehaviorSubject<MediaItem?>.seeded(null));
     app.audioHandler = audioHandlerMock;
 
     downloadRemoved = StreamController<Playable>.broadcast();
@@ -39,12 +41,15 @@ void main() {
     playableDownloaded = StreamController<Download>.broadcast();
 
     downloadProviderMock = MockDownloadProvider();
-    when(downloadProviderMock.downloadRemovedStream)
-        .thenAnswer((_) => downloadRemoved.stream);
-    when(downloadProviderMock.downloadsClearedStream)
-        .thenAnswer((_) => downloadsCleared.stream);
-    when(downloadProviderMock.playableDownloadedStream)
-        .thenAnswer((_) => playableDownloaded.stream);
+    when(
+      downloadProviderMock.downloadRemovedStream,
+    ).thenAnswer((_) => downloadRemoved.stream);
+    when(
+      downloadProviderMock.downloadsClearedStream,
+    ).thenAnswer((_) => downloadsCleared.stream);
+    when(
+      downloadProviderMock.playableDownloadedStream,
+    ).thenAnswer((_) => playableDownloaded.stream);
     when(downloadProviderMock.playables).thenAnswer((_) => downloads);
   });
 

@@ -3,8 +3,7 @@ import 'package:flutter/material.dart';
 class NowPlayingPageRoute<T> extends PageRoute<T> {
   final WidgetBuilder builder;
 
-  NowPlayingPageRoute({required this.builder})
-      : super(fullscreenDialog: true);
+  NowPlayingPageRoute({required this.builder}) : super(fullscreenDialog: true);
 
   @override
   Color? get barrierColor => null;
@@ -40,18 +39,15 @@ class NowPlayingPageRoute<T> extends PageRoute<T> {
     Animation<double> secondaryAnimation,
     Widget child,
   ) {
-    final offsetAnimation = Tween<Offset>(
-      begin: const Offset(0, 1),
-      end: Offset.zero,
-    ).animate(CurvedAnimation(
-      parent: animation,
-      curve: Curves.easeOutCubic,
-      reverseCurve: Curves.easeInCubic,
-    ));
+    final offsetAnimation =
+        Tween<Offset>(begin: const Offset(0, 1), end: Offset.zero).animate(
+          CurvedAnimation(
+            parent: animation,
+            curve: Curves.easeOutCubic,
+            reverseCurve: Curves.easeInCubic,
+          ),
+        );
 
-    return SlideTransition(
-      position: offsetAnimation,
-      child: child,
-    );
+    return SlideTransition(position: offsetAnimation, child: child);
   }
 }

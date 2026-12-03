@@ -29,8 +29,9 @@ void main() {
     expect(find.text('The best jazz station'), findsOneWidget);
   });
 
-  testWidgets('does not render description when absent',
-      (WidgetTester tester) async {
+  testWidgets('does not render description when absent', (
+    WidgetTester tester,
+  ) async {
     final station = RadioStation.fake(name: 'Rock Radio');
 
     await tester.pumpAppWidget(RadioStationCard(station: station));
@@ -39,8 +40,9 @@ void main() {
     expect(find.byType(CachedNetworkImage), findsNothing);
   });
 
-  testWidgets('uses CachedNetworkImage when logo is present',
-      (WidgetTester tester) async {
+  testWidgets('uses CachedNetworkImage when logo is present', (
+    WidgetTester tester,
+  ) async {
     final station = RadioStation(
       id: 'station-1',
       name: 'Logo FM',

@@ -25,9 +25,6 @@ class LargeTitle extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Text(
-      text,
-      style: const TextStyle(color: Colors.white),
-    );
+    return Text(text, style: const TextStyle(color: Colors.white));
   }
 }

@@ -12,7 +12,7 @@ class SliverPlayableList extends StatelessWidget {
   final Function(Playable playable)? onDismissed;
   final double rightPadding;
 
-  SliverPlayableList({
+  const SliverPlayableList({
     Key? key,
     required this.playables,
     this.listContext = PlayableListContext.other,
@@ -26,8 +26,7 @@ class SliverPlayableList extends StatelessWidget {
     return SliverPadding(
       padding: EdgeInsets.only(right: rightPadding),
       sliver: SliverList(
-      delegate: SliverChildBuilderDelegate(
-        (_, int index) {
+        delegate: SliverChildBuilderDelegate((_, int index) {
           final canDismiss = onDismissed != null;
 
           return Dismissible(
@@ -75,9 +74,8 @@ class SliverPlayableList extends StatelessWidget {
               listContext: listContext,
             ),
           );
-        },
-        childCount: playables.length,
+        }, childCount: playables.length),
       ),
-    ));
+    );
   }
 }

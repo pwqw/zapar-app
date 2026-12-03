@@ -9,8 +9,9 @@ Future<void> showEditPlaylistDialog(
   required Playlist playlist,
 }) async {
   final nameController = TextEditingController(text: playlist.name);
-  final descController =
-      TextEditingController(text: playlist.description ?? '');
+  final descController = TextEditingController(
+    text: playlist.description ?? '',
+  );
   final playlistProvider = context.read<PlaylistProvider>();
   final folderProvider = context.read<PlaylistFolderProvider>();
   final folders = folderProvider.folders;
@@ -67,9 +68,10 @@ Future<void> showEditPlaylistDialog(
               items: [null, ...folders.map((f) => f.id)],
               labelBuilder: (id) {
                 if (id == null) return 'No folder';
-                final folder = folders
-                    .cast<dynamic>()
-                    .firstWhere((f) => f.id == id, orElse: () => null);
+                final folder = folders.cast<dynamic>().firstWhere(
+                  (f) => f.id == id,
+                  orElse: () => null,
+                );
                 return folder?.name ?? 'No folder';
               },
               placeholder: 'No folder',

@@ -72,47 +72,42 @@ void main() {
   });
 
   group('ArtistProvider rename → PlayableProvider', () {
-    test(
-      'songs whose artist matches get artistName updated',
-      (() async {
-        CapturingClient()..willReturn(json: {'name': 'New Artist'})..install();
+    test('songs whose artist matches get artistName updated', (() async {
+      CapturingClient()
+        ..willReturn(json: {'name': 'New Artist'})
+        ..install();
 
-        final artist = Artist.fake(id: 'ar-1')..name = 'Old';
-        final unrelatedArtist = Artist.fake();
-        final song = Song.fake(artist: artist);
-        final unrelated = Song.fake(artist: unrelatedArtist);
-        _seedPlayables([song, unrelated]);
+      final artist = Artist.fake(id: 'ar-1')..name = 'Old';
+      final unrelatedArtist = Artist.fake();
+      final song = Song.fake(artist: artist);
+      final unrelated = Song.fake(artist: unrelatedArtist);
+      _seedPlayables([song, unrelated]);
 
-        await ArtistProvider().update(artist, name: 'New Artist');
-        await _flushMicrotasks();
+      await ArtistProvider().update(artist, name: 'New Artist');
+      await _flushMicrotasks();
 
-        expect(song.artistName, 'New Artist');
-        expect(unrelated.artistName, isNot('New Artist'));
-        expect(song.albumArtistName, 'New Artist');
-      }),
-    );
+      expect(song.artistName, 'New Artist');
+      expect(unrelated.artistName, isNot('New Artist'));
+      expect(song.albumArtistName, 'New Artist');
+    }));
 
-    test(
-      'songs where albumArtistId matches but artistId does not get '
-      'only albumArtistName updated',
-      (() async {
-        CapturingClient()..willReturn(json: {'name': 'Renamed AA'})..install();
+    test('songs where albumArtistId matches but artistId does not get '
+        'only albumArtistName updated', (() async {
+      CapturingClient()
+        ..willReturn(json: {'name': 'Renamed AA'})
+        ..install();
 
-        final albumArtist = Artist.fake(id: 'aa-1')..name = 'Old AA';
-        final featuredArtist = Artist.fake(id: 'ft-1')..name = 'Featured';
-        final song = Song.fake(
-          artist: featuredArtist,
-          albumArtist: albumArtist,
-        );
-        _seedPlayables([song]);
+      final albumArtist = Artist.fake(id: 'aa-1')..name = 'Old AA';
+      final featuredArtist = Artist.fake(id: 'ft-1')..name = 'Featured';
+      final song = Song.fake(artist: featuredArtist, albumArtist: albumArtist);
+      _seedPlayables([song]);
 
-        await ArtistProvider().update(albumArtist, name: 'Renamed AA');
-        await _flushMicrotasks();
+      await ArtistProvider().update(albumArtist, name: 'Renamed AA');
+      await _flushMicrotasks();
 
-        expect(song.albumArtistName, 'Renamed AA');
-        expect(song.artistName, 'Featured');
-      }),
-    );
+      expect(song.albumArtistName, 'Renamed AA');
+      expect(song.artistName, 'Featured');
+    }));
   });
 
   group('ArtistProvider rename → AlbumProvider', () {

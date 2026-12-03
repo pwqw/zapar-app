@@ -21,8 +21,8 @@ class DownloadSyncProvider with ChangeNotifier {
   DownloadSyncProvider({
     required DownloadProvider downloadProvider,
     required PlayableProvider playableProvider,
-  })  : _downloadProvider = downloadProvider,
-        _playableProvider = playableProvider;
+  }) : _downloadProvider = downloadProvider,
+       _playableProvider = playableProvider;
 
   void scheduleSync() {
     _timer?.cancel();
@@ -112,5 +112,6 @@ class DownloadSyncProvider with ChangeNotifier {
 
   void dispose() {
     _timer?.cancel();
+    super.dispose();
   }
 }

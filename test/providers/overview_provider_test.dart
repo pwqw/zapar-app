@@ -17,21 +17,21 @@ void main() {
       List.generate(count, (_) => Song.fake().toJson());
 
   List<Map<String, dynamic>> albums(int count) => List.generate(count, (_) {
-        final id = 'album-${_seq++}';
-        return {
-          'id': id,
-          'name': 'Album $id',
-          'cover': null,
-          'artist_id': 'artist-$id',
-          'artist_name': 'Artist $id',
-          'year': null,
-        };
-      });
+    final id = 'album-${_seq++}';
+    return {
+      'id': id,
+      'name': 'Album $id',
+      'cover': null,
+      'artist_id': 'artist-$id',
+      'artist_name': 'Artist $id',
+      'year': null,
+    };
+  });
 
   List<Map<String, dynamic>> artists(int count) => List.generate(count, (_) {
-        final id = 'artist-${_seq++}';
-        return {'id': id, 'name': 'Artist $id', 'image': null};
-      });
+    final id = 'artist-${_seq++}';
+    return {'id': id, 'name': 'Artist $id', 'image': null};
+  });
 
   setUpAll(() async => await initApiTestEnvironment());
 
@@ -42,8 +42,9 @@ void main() {
       playableProvider: playableProvider,
       albumProvider: AlbumProvider(),
       artistProvider: ArtistProvider(),
-      recentlyPlayedProvider:
-          RecentlyPlayedProvider(playableProvider: playableProvider),
+      recentlyPlayedProvider: RecentlyPlayedProvider(
+        playableProvider: playableProvider,
+      ),
     );
     client = CapturingClient();
     client.install();
@@ -53,20 +54,22 @@ void main() {
   tearDown(tearDownApiTest);
 
   test('refresh populates every overview section', () async {
-    client.willReturn(json: {
-      'most_played_songs': songs(3),
-      'recently_added_songs': songs(2),
-      'recently_played_songs': songs(4),
-      'least_played_songs': songs(1),
-      'random_songs': songs(5),
-      'similar_songs': songs(6),
-      'most_played_albums': albums(3),
-      'recently_added_albums': albums(2),
-      'random_albums': albums(4),
-      'most_played_artists': artists(3),
-      'recently_added_artists': artists(2),
-      'random_artists': artists(4),
-    });
+    client.willReturn(
+      json: {
+        'most_played_songs': songs(3),
+        'recently_added_songs': songs(2),
+        'recently_played_songs': songs(4),
+        'least_played_songs': songs(1),
+        'random_songs': songs(5),
+        'similar_songs': songs(6),
+        'most_played_albums': albums(3),
+        'recently_added_albums': albums(2),
+        'random_albums': albums(4),
+        'most_played_artists': artists(3),
+        'recently_added_artists': artists(2),
+        'random_artists': artists(4),
+      },
+    );
 
     await overview.refresh();
 
@@ -85,12 +88,14 @@ void main() {
   });
 
   test('refresh leaves sections empty when an older API omits them', () async {
-    client.willReturn(json: {
-      'most_played_songs': songs(2),
-      'recently_played_songs': songs(1),
-      'most_played_albums': albums(2),
-      'most_played_artists': artists(2),
-    });
+    client.willReturn(
+      json: {
+        'most_played_songs': songs(2),
+        'recently_played_songs': songs(1),
+        'most_played_albums': albums(2),
+        'most_played_artists': artists(2),
+      },
+    );
 
     await overview.refresh();
 

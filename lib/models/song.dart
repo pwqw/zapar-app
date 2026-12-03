@@ -83,10 +83,7 @@ class Song extends Playable<Song> {
           ? await AppImages.getDefaultArtUri()
           : Uri.parse(albumCoverUrl),
       genre: genre,
-      extras: {
-        'sourceUrl': sourceUrl,
-        'type': 'song',
-      },
+      extras: {'sourceUrl': sourceUrl, 'type': 'song'},
     );
   }
 
@@ -202,32 +199,25 @@ class Song extends Playable<Song> {
     albumArtist ??= artist;
 
     return Song(
-      id: id ?? Uuid().v4(),
-      title: title ?? faker.lorem.sentence(),
-      lyrics: lyrics ?? faker.lorem.sentences(10).join(),
-      length: faker.randomGenerator.integer(300, min: 60),
-      track: faker.randomGenerator.integer(20),
-      createdAt: faker.date.dateTime(),
-      artistId: artist.id,
-      albumId: album.id,
-      albumArtistId: albumArtist.id,
-      artistName: artist.name,
-      albumName: album.name,
-      albumArtistName: albumArtist.name,
-      albumCoverUrl: album.cover,
-      disc: disc ?? faker.randomGenerator.integer(3),
-      year: year ?? faker.randomGenerator.integer(2020, min: 1950),
-      genre: genre ??
-          faker.randomGenerator.element(
-            [
-              'Rock',
-              'Pop',
-              'Jazz',
-              '',
-            ],
-          ),
-      liked: liked ?? faker.randomGenerator.boolean(),
-    )
+        id: id ?? Uuid().v4(),
+        title: title ?? faker.lorem.sentence(),
+        lyrics: lyrics ?? faker.lorem.sentences(10).join(),
+        length: faker.randomGenerator.integer(300, min: 60),
+        track: faker.randomGenerator.integer(20),
+        createdAt: faker.date.dateTime(),
+        artistId: artist.id,
+        albumId: album.id,
+        albumArtistId: albumArtist.id,
+        artistName: artist.name,
+        albumName: album.name,
+        albumArtistName: albumArtist.name,
+        albumCoverUrl: album.cover,
+        disc: disc ?? faker.randomGenerator.integer(3),
+        year: year ?? faker.randomGenerator.integer(2020, min: 1950),
+        genre:
+            genre ?? faker.randomGenerator.element(['Rock', 'Pop', 'Jazz', '']),
+        liked: liked ?? faker.randomGenerator.boolean(),
+      )
       ..liked = liked ?? faker.randomGenerator.boolean()
       ..playCount = playCount ?? faker.randomGenerator.integer(1000);
   }
@@ -273,7 +263,8 @@ class Song extends Playable<Song> {
 
   @override
   Comparable valueToCompare(PlayableSortConfig config) {
-    final discTrack = '${disc.toString().padLeft(6, '0')}${track.toString().padLeft(6, '0')}';
+    final discTrack =
+        '${disc.toString().padLeft(6, '0')}${track.toString().padLeft(6, '0')}';
 
     switch (config.field) {
       case 'title':

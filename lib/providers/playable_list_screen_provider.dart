@@ -13,12 +13,14 @@ class PlayableListScreenProvider with ChangeNotifier, StreamSubscriber {
   PlayableListScreenProvider({
     required playableProvider,
     required searchProvider,
-  })  : _playableProvider = playableProvider,
-        _searchProvider = searchProvider {
-    subscribe(AuthProvider.userLoggedOutStream.listen((_) {
-      playables.clear();
-      notifyListeners();
-    }));
+  }) : _playableProvider = playableProvider,
+       _searchProvider = searchProvider {
+    subscribe(
+      AuthProvider.userLoggedOutStream.listen((_) {
+        playables.clear();
+        notifyListeners();
+      }),
+    );
   }
 
   Future<PaginationResult?> fetch({

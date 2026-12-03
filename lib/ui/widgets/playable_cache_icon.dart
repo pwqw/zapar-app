@@ -26,17 +26,24 @@ class _PlayableCacheIconState extends State<PlayableCacheIcon>
     super.initState();
     downloadProvider = context.read();
 
-    subscribe(downloadProvider.downloadsClearedStream.listen((_) {
-      setState(() => _downloaded = false);
-    }));
+    subscribe(
+      downloadProvider.downloadsClearedStream.listen((_) {
+        setState(() => _downloaded = false);
+      }),
+    );
 
-    subscribe(downloadProvider.downloadRemovedStream.listen((playable) {
-      if (playable == widget.playable) setState(() => _downloaded = false);
-    }));
+    subscribe(
+      downloadProvider.downloadRemovedStream.listen((playable) {
+        if (playable == widget.playable) setState(() => _downloaded = false);
+      }),
+    );
 
-    subscribe(downloadProvider.playableDownloadedStream.listen((event) {
-      if (event.playable == widget.playable) setState(() => _downloaded = true);
-    }));
+    subscribe(
+      downloadProvider.playableDownloadedStream.listen((event) {
+        if (event.playable == widget.playable)
+          setState(() => _downloaded = true);
+      }),
+    );
 
     setState(
       () => _downloaded = downloadProvider.has(playable: widget.playable),
@@ -55,9 +62,9 @@ class _PlayableCacheIconState extends State<PlayableCacheIcon>
   }
 
   void _resolveDownloadStatus() {
-    setState(() => _downloaded = downloadProvider.has(
-          playable: widget.playable,
-        ));
+    setState(
+      () => _downloaded = downloadProvider.has(playable: widget.playable),
+    );
   }
 
   @override
@@ -72,7 +79,7 @@ class _PlayableCacheIconState extends State<PlayableCacheIcon>
       await downloadProvider.download(playable: widget.playable);
       setState(() => _downloaded = true);
     } catch (e) {
-      print(e);
+      debugPrint(e.toString());
     } finally {
       setState(() => _downloading = false);
     }

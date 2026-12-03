@@ -98,15 +98,13 @@ class PodcastState {
   final String? currentEpisodeId;
   final Map<String, dynamic> progresses;
 
-  PodcastState({
-    this.currentEpisodeId,
-    required this.progresses,
-  });
+  PodcastState({this.currentEpisodeId, required this.progresses});
 
   factory PodcastState.fromJson(Map<String, dynamic> json) {
     return PodcastState(
-        currentEpisodeId: json['current_episode'],
-        progresses: parseProgressesFromJson(json['progresses']));
+      currentEpisodeId: json['current_episode'],
+      progresses: parseProgressesFromJson(json['progresses']),
+    );
   }
 
   static Map<String, num> parseProgressesFromJson(dynamic json) {

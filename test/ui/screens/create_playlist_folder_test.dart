@@ -45,8 +45,9 @@ void main() {
   });
 
   testWidgets('creates a folder successfully', (tester) async {
-    when(folderProviderMock.create(name: 'My Folder'))
-        .thenAnswer((_) async => PlaylistFolder.fake(name: 'My Folder'));
+    when(
+      folderProviderMock.create(name: 'My Folder'),
+    ).thenAnswer((_) async => PlaylistFolder.fake(name: 'My Folder'));
 
     await tester.pumpWidget(buildTestApp());
     await tester.tap(find.text('Open'));

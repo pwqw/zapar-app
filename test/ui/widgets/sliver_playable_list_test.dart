@@ -1,6 +1,5 @@
 import 'package:app/ui/widgets/sliver_playable_list.dart';
 import 'package:app/ui/widgets/playable_list_header.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
@@ -18,12 +17,10 @@ void main() {
     });
 
     test('accepts onDismissed for bidirectional swipe', () {
-      var dismissed = false;
-
       final widget = SliverPlayableList(
         playables: [],
         listContext: PlayableListContext.favorites,
-        onDismissed: (_) => dismissed = true,
+        onDismissed: (_) {},
       );
 
       expect(widget.onDismissed, isNotNull);

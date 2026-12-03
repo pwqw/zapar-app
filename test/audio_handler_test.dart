@@ -31,8 +31,9 @@ void main() {
 
     player = MockAudioPlayer();
     when(player.playbackEventStream).thenAnswer((_) => playbackEvents.stream);
-    when(player.processingStateStream)
-        .thenAnswer((_) => processingStates.stream);
+    when(
+      player.processingStateStream,
+    ).thenAnswer((_) => processingStates.stream);
     when(player.processingState).thenReturn(ProcessingState.ready);
     when(player.playing).thenReturn(false);
     when(player.shuffleModeEnabled).thenReturn(false);
@@ -91,8 +92,9 @@ void main() {
 
   test('plays a downloaded song from its local file', () async {
     final song = registerSong();
-    when(downloadProvider.getForPlayable(song))
-        .thenReturn(Download(playable: song, path: '/downloads/song.mp3'));
+    when(
+      downloadProvider.getForPlayable(song),
+    ).thenReturn(Download(playable: song, path: '/downloads/song.mp3'));
 
     await handler.replaceQueue([song]);
 
@@ -135,8 +137,9 @@ void main() {
   test('stays put when the load stalls instead of skipping', () async {
     final stalled = registerSong();
     final next = registerSong();
-    when(player.setUrl(stalled.sourceUrl))
-        .thenAnswer((_) => Completer<Duration?>().future);
+    when(
+      player.setUrl(stalled.sourceUrl),
+    ).thenAnswer((_) => Completer<Duration?>().future);
 
     await handler.replaceQueue([stalled, next]);
 
@@ -147,14 +150,14 @@ void main() {
 
   test('gives up once too many songs fail in a row', () async {
     final songs = List.generate(
-      KoelAudioHandler.MAX_ERROR_COUNT + 3,
+      KoelAudioHandler.maxErrorCount + 3,
       (_) => registerSong(),
     );
     when(player.setUrl(any)).thenThrow(Exception('404'));
 
     await handler.replaceQueue(songs);
 
-    verify(player.setUrl(any)).called(KoelAudioHandler.MAX_ERROR_COUNT);
+    verify(player.setUrl(any)).called(KoelAudioHandler.maxErrorCount);
     expect(currentProcessingState(), AudioProcessingState.error);
   });
 
@@ -170,8 +173,9 @@ void main() {
   test('a song that plays clears the run of failures', () async {
     final songs = List.generate(6, (_) => registerSong());
     when(player.setUrl(any)).thenThrow(Exception('404'));
-    when(player.setUrl(songs[1].sourceUrl))
-        .thenAnswer((_) async => Duration.zero);
+    when(
+      player.setUrl(songs[1].sourceUrl),
+    ).thenAnswer((_) async => Duration.zero);
 
     // Fails on the first song, skips onto the second, which plays.
     await handler.replaceQueue(songs);
@@ -188,8 +192,9 @@ void main() {
   test('can still skip to the next song after a stalled load', () async {
     final stalled = registerSong();
     final next = registerSong();
-    when(player.setUrl(stalled.sourceUrl))
-        .thenAnswer((_) => Completer<Duration?>().future);
+    when(
+      player.setUrl(stalled.sourceUrl),
+    ).thenAnswer((_) => Completer<Duration?>().future);
 
     await handler.replaceQueue([stalled, next]);
     expect(currentProcessingState(), AudioProcessingState.error);
@@ -203,8 +208,7 @@ void main() {
   test('play retries the current song after a failed load', () async {
     final song = registerSong();
     final firstAttempt = Completer<Duration?>();
-    when(player.setUrl(song.sourceUrl))
-        .thenAnswer((_) => firstAttempt.future);
+    when(player.setUrl(song.sourceUrl)).thenAnswer((_) => firstAttempt.future);
 
     await handler.replaceQueue([song]);
     expect(currentProcessingState(), AudioProcessingState.error);

@@ -1,5 +1,3 @@
-import 'dart:ui';
-
 import 'package:app/app_state.dart';
 import 'package:app/enums.dart';
 import 'package:app/extensions/extensions.dart';
@@ -23,14 +21,19 @@ class _AlbumDetailsScreenState extends State<AlbumDetailsScreen> {
   final _scrollController = ScrollController();
   var _searchQuery = '';
 
-  Future<List<Object>> buildRequest(dynamic albumId, {bool forceRefresh = false}) {
+  Future<List<Object>> buildRequest(
+    dynamic albumId, {
+    bool forceRefresh = false,
+  }) {
     return Future.wait([
-      context
-          .read<AlbumProvider>()
-          .resolve(albumId, forceRefresh: forceRefresh),
-      context
-          .read<PlayableProvider>()
-          .fetchForAlbum(albumId, forceRefresh: forceRefresh),
+      context.read<AlbumProvider>().resolve(
+        albumId,
+        forceRefresh: forceRefresh,
+      ),
+      context.read<PlayableProvider>().fetchForAlbum(
+        albumId,
+        forceRefresh: forceRefresh,
+      ),
     ]);
   }
 
@@ -55,27 +58,28 @@ class _AlbumDetailsScreenState extends State<AlbumDetailsScreen> {
           builder: (_, __, ___) => FutureBuilder(
             future: buildRequest(albumId),
             builder: (_, AsyncSnapshot<List<Object>> snapshot) {
-            if (!snapshot.hasData ||
-                snapshot.connectionState == ConnectionState.active)
-              return const PlayableListScreenPlaceholder();
+              if (!snapshot.hasData ||
+                  snapshot.connectionState == ConnectionState.active)
+                return const PlayableListScreenPlaceholder();
 
-            if (snapshot.hasError)
-              return OopsBox(onRetry: () => setState(() {}));
+              if (snapshot.hasError)
+                return OopsBox(onRetry: () => setState(() {}));
 
-            final songs = snapshot.data == null
-                ? <Song>[]
-                : snapshot.requireData[1] as List<Playable>;
+              final songs = snapshot.data == null
+                  ? <Song>[]
+                  : snapshot.requireData[1] as List<Playable>;
 
-            final album = snapshot.requireData[0] as Album;
-            final displayedPlayables =
-                songs.$sort(sortConfig).$filter(_searchQuery);
+              final album = snapshot.requireData[0] as Album;
+              final displayedPlayables = songs
+                  .$sort(sortConfig)
+                  .$filter(_searchQuery);
 
-            return PullToRefresh(
-              onRefresh: () async {
-                await buildRequest(albumId, forceRefresh: true);
-                if (mounted) setState(() {});
-              },
-              child: CustomScrollView(
+              return PullToRefresh(
+                onRefresh: () async {
+                  await buildRequest(albumId, forceRefresh: true);
+                  if (mounted) setState(() {});
+                },
+                child: CustomScrollView(
                   controller: _scrollController,
                   slivers: <Widget>[
                     AppBar(
@@ -122,8 +126,8 @@ class _AlbumDetailsScreenState extends State<AlbumDetailsScreen> {
                     ),
                     const BottomSpace(),
                   ],
-              ),
-            );
+                ),
+              );
             },
           ),
         ),

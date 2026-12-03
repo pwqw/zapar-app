@@ -46,10 +46,7 @@ void main() {
     client.willReturnRaw(status: 500, body: 'nope');
     final song = Song.fake(liked: false);
 
-    await expectLater(
-      provider.toggleOne(playable: song),
-      throwsA(anything),
-    );
+    await expectLater(provider.toggleOne(playable: song), throwsA(anything));
 
     expect(song.liked, isFalse);
     expect(provider.playables, isNot(contains(song)));
@@ -60,10 +57,7 @@ void main() {
     final song = Song.fake(liked: true);
     provider.playables.add(song);
 
-    await expectLater(
-      provider.toggleOne(playable: song),
-      throwsA(anything),
-    );
+    await expectLater(provider.toggleOne(playable: song), throwsA(anything));
 
     expect(song.liked, isTrue);
     expect(provider.playables, contains(song));
@@ -74,10 +68,7 @@ void main() {
     final song = Song.fake(liked: true);
     provider.playables.add(song);
 
-    await expectLater(
-      provider.unlike(song),
-      throwsA(anything),
-    );
+    await expectLater(provider.unlike(song), throwsA(anything));
 
     expect(song.liked, isTrue);
     expect(provider.playables, contains(song));
@@ -109,10 +100,7 @@ void main() {
     client.willReturnRaw(status: 500, body: 'nope');
     final song = Song.fake(liked: false);
 
-    await expectLater(
-      provider.toggleOne(playable: song),
-      throwsA(anything),
-    );
+    await expectLater(provider.toggleOne(playable: song), throwsA(anything));
 
     verifyNever(downloadProviderMock.persistMetadataIfNeeded(any));
   });
@@ -122,10 +110,7 @@ void main() {
     final song = Song.fake(liked: true);
     provider.playables.add(song);
 
-    await expectLater(
-      provider.unlike(song),
-      throwsA(anything),
-    );
+    await expectLater(provider.unlike(song), throwsA(anything));
 
     verifyNever(downloadProviderMock.persistMetadataIfNeeded(any));
   });

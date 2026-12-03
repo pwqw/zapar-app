@@ -23,10 +23,10 @@ class _PodcastActionSheetState extends State<PodcastActionSheet> {
 
   Future<List<Playable>> _fetchEpisodes({bool getUpdates = false}) {
     return context.read<PlayableProvider>().fetchForPodcast(
-          widget.podcast.id,
-          forceRefresh: getUpdates,
-          getUpdates: getUpdates,
-        );
+      widget.podcast.id,
+      forceRefresh: getUpdates,
+      getUpdates: getUpdates,
+    );
   }
 
   Future<void> _refresh() async {
@@ -153,9 +153,11 @@ class _PodcastActionSheetState extends State<PodcastActionSheet> {
                             label: podcast.favorite
                                 ? 'Undo Favorite'
                                 : 'Favorite',
-                            icon: Icon(podcast.favorite
-                                ? CupertinoIcons.star_fill
-                                : CupertinoIcons.star),
+                            icon: Icon(
+                              podcast.favorite
+                                  ? CupertinoIcons.star_fill
+                                  : CupertinoIcons.star,
+                            ),
                             enabled: !_refreshing,
                             onTap: () {
                               Navigator.pop(context);
@@ -194,9 +196,9 @@ class _PodcastActionSheetState extends State<PodcastActionSheet> {
                             final current = currentId == null
                                 ? null
                                 : episodes.cast<Playable?>().firstWhere(
-                                      (e) => e?.id == currentId,
-                                      orElse: () => null,
-                                    );
+                                    (e) => e?.id == currentId,
+                                    orElse: () => null,
+                                  );
 
                             if (current == null) {
                               await audioHandler.replaceQueue(episodes);
@@ -281,8 +283,10 @@ class _PodcastActionSheetState extends State<PodcastActionSheet> {
                         // surfaces even if the sheet (or the route
                         // underneath) is gone by the time the DELETE
                         // resolves.
-                        final rootContext =
-                            Navigator.of(context, rootNavigator: true).context;
+                        final rootContext = Navigator.of(
+                          context,
+                          rootNavigator: true,
+                        ).context;
                         Navigator.pop(context);
                         await unsubscribePodcastWithFeedback(
                           rootContext,

@@ -43,14 +43,16 @@ class OverviewProvider with ChangeNotifier, StreamSubscriber {
     required albumProvider,
     required artistProvider,
     required recentlyPlayedProvider,
-  })  : _playableProvider = playableProvider,
-        _albumProvider = albumProvider,
-        _artistProvider = artistProvider,
-        _recentlyPlayedProvider = recentlyPlayedProvider {
-    subscribe(AuthProvider.userLoggedOutStream.listen((_) {
-      for (final section in _allSections) section.clear();
-      notifyListeners();
-    }));
+  }) : _playableProvider = playableProvider,
+       _albumProvider = albumProvider,
+       _artistProvider = artistProvider,
+       _recentlyPlayedProvider = recentlyPlayedProvider {
+    subscribe(
+      AuthProvider.userLoggedOutStream.listen((_) {
+        for (final section in _allSections) section.clear();
+        notifyListeners();
+      }),
+    );
   }
 
   bool get isEmpty => _allSections.every((section) => section.isEmpty);
@@ -70,8 +72,10 @@ class OverviewProvider with ChangeNotifier, StreamSubscriber {
     _fill(randomAlbums, _parseAlbums(response['random_albums']));
 
     _fill(mostPlayedArtists, _parseArtists(response['most_played_artists']));
-    _fill(recentlyAddedArtists,
-        _parseArtists(response['recently_added_artists']));
+    _fill(
+      recentlyAddedArtists,
+      _parseArtists(response['recently_added_artists']),
+    );
     _fill(randomArtists, _parseArtists(response['random_artists']));
 
     _recentlyPlayedProvider.seed(recentlyPlayedSongs);
@@ -83,16 +87,16 @@ class OverviewProvider with ChangeNotifier, StreamSubscriber {
       _playableProvider.parseFromJson(json ?? const []);
 
   List<Album> _parseAlbums(dynamic json) => _albumProvider.syncWithVault(
-        ((json ?? const []) as List)
-            .map<Album>((entry) => Album.fromJson(entry))
-            .toList(),
-      );
+    ((json ?? const []) as List)
+        .map<Album>((entry) => Album.fromJson(entry))
+        .toList(),
+  );
 
   List<Artist> _parseArtists(dynamic json) => _artistProvider.syncWithVault(
-        ((json ?? const []) as List)
-            .map<Artist>((entry) => Artist.fromJson(entry))
-            .toList(),
-      );
+    ((json ?? const []) as List)
+        .map<Artist>((entry) => Artist.fromJson(entry))
+        .toList(),
+  );
 
   void _fill<T>(List<T> target, List<T> source) {
     target

@@ -27,8 +27,8 @@ Future<void> showAddPodcastDialog(BuildContext context) async {
         if (!sheetContext.mounted) return;
         final message =
             e is HttpResponseException && e.response.statusCode == 409
-                ? 'You are already subscribed to this podcast.'
-                : 'Something wrong happened. Please try again.';
+            ? 'You are already subscribed to this podcast.'
+            : 'Something wrong happened. Please try again.';
         showOverlay(
           sheetContext,
           caption: 'Error',

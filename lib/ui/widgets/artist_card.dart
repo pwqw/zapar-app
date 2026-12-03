@@ -50,7 +50,9 @@ class _ArtistCardState extends State<ArtistCard> {
           child: Column(
             children: <Widget>[
               AlbumArtistThumbnail.md(
-                  entity: widget.artist, asHero: widget.asHero),
+                entity: widget.artist,
+                asHero: widget.asHero,
+              ),
               const SizedBox(height: 12),
               SizedBox(
                 width: _cardWidth,

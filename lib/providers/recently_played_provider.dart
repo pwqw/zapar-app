@@ -7,17 +7,17 @@ import 'providers.dart';
 
 class RecentlyPlayedProvider with ChangeNotifier, StreamSubscriber {
   final PlayableProvider _playableProvider;
-  var _loaded = false;
   var playables = <Playable>[];
 
   RecentlyPlayedProvider({required playableProvider})
-      : _playableProvider = playableProvider {
-    subscribe(AuthProvider.userLoggedOutStream.listen((_) {
-      playables.clear();
-      _loaded = false;
+    : _playableProvider = playableProvider {
+    subscribe(
+      AuthProvider.userLoggedOutStream.listen((_) {
+        playables.clear();
 
-      notifyListeners();
-    }));
+        notifyListeners();
+      }),
+    );
   }
 
   Future<List<Playable>> fetch() async {
@@ -27,7 +27,6 @@ class RecentlyPlayedProvider with ChangeNotifier, StreamSubscriber {
     res.forEach((json) => items.add(Playable.fromJson(json)));
 
     playables = _playableProvider.syncWithVault(items);
-    _loaded = true;
     notifyListeners();
     return playables;
   }

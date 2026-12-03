@@ -17,10 +17,8 @@ class PodcastsScreen extends StatefulWidget {
   static const routeName = '/podcasts';
   final AppRouter router;
 
-  const PodcastsScreen({
-    Key? key,
-    this.router = const AppRouter(),
-  }) : super(key: key);
+  const PodcastsScreen({Key? key, this.router = const AppRouter()})
+    : super(key: key);
 
   @override
   _PodcastScreenState createState() => _PodcastScreenState();
@@ -86,38 +84,37 @@ class _PodcastScreenState extends State<PodcastsScreen> {
                   const SliverFillRemaining(
                     hasScrollBody: false,
                     child: NoPodcastsScreen(),
-                  )
+                  ),
                 ];
               } else {
                 widgets = [
                   navigationBar!,
                   SliverList(
-                    delegate: SliverChildBuilderDelegate(
-                      (BuildContext context, int index) {
-                        var podcast = podcasts[index];
+                    delegate: SliverChildBuilderDelegate((
+                      BuildContext context,
+                      int index,
+                    ) {
+                      var podcast = podcasts[index];
 
-                        return Dismissible(
-                          key: ValueKey(podcast.id),
-                          direction: DismissDirection.endToStart,
-                          background: const SizedBox.shrink(),
-                          secondaryBackground:
-                              const SwipeDestructiveBackground(),
-                          confirmDismiss: (_) => confirmUnsubscribePodcast(
-                            context,
-                            podcast: podcast,
-                          ),
-                          onDismissed: (_) => unsubscribePodcastWithFeedback(
-                            context,
-                            podcast: podcast,
-                          ),
-                          child: PodcastRow(
-                            podcast: podcast,
-                            router: widget.router,
-                          ),
-                        );
-                      },
-                      childCount: podcasts.length,
-                    ),
+                      return Dismissible(
+                        key: ValueKey(podcast.id),
+                        direction: DismissDirection.endToStart,
+                        background: const SizedBox.shrink(),
+                        secondaryBackground: const SwipeDestructiveBackground(),
+                        confirmDismiss: (_) => confirmUnsubscribePodcast(
+                          context,
+                          podcast: podcast,
+                        ),
+                        onDismissed: (_) => unsubscribePodcastWithFeedback(
+                          context,
+                          podcast: podcast,
+                        ),
+                        child: PodcastRow(
+                          podcast: podcast,
+                          router: widget.router,
+                        ),
+                      );
+                    }, childCount: podcasts.length),
                   ),
                   const BottomSpace(),
                 ];
@@ -145,7 +142,6 @@ class _PodcastScreenState extends State<PodcastsScreen> {
       ),
     );
   }
-
 }
 
 class PodcastRow extends StatelessWidget {
@@ -153,16 +149,14 @@ class PodcastRow extends StatelessWidget {
   final AppRouter router;
 
   const PodcastRow({Key? key, required this.podcast, required this.router})
-      : super(key: key);
+    : super(key: key);
 
   @override
   Widget build(BuildContext context) {
     return Card(
       child: InkWell(
-        onTap: () => router.gotoPodcastDetailsScreen(
-          context,
-          podcastId: podcast.id,
-        ),
+        onTap: () =>
+            router.gotoPodcastDetailsScreen(context, podcastId: podcast.id),
         onLongPress: () => showPodcastActionSheet(context, podcast: podcast),
         child: ListTile(
           shape: Border(bottom: Divider.createBorderSide(context)),
@@ -193,11 +187,7 @@ class NoPodcastsScreen extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Icon(
-              LucideIcons.podcast,
-              size: 56,
-              color: Colors.grey,
-            ),
+            const Icon(LucideIcons.podcast, size: 56, color: Colors.grey),
             const SizedBox(height: 16),
             Text(
               'No podcasts',
@@ -211,8 +201,7 @@ class NoPodcastsScreen extends StatelessWidget {
             ),
             const SizedBox(height: 24),
             ElevatedButton.icon(
-              onPressed: () =>
-                  const AppRouter().showAddPodcastSheet(context),
+              onPressed: () => const AppRouter().showAddPodcastSheet(context),
               icon: const Icon(CupertinoIcons.add, size: 18),
               label: const Text('Add a Podcast'),
             ),
@@ -278,19 +267,15 @@ class PodcastSortButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return PopupMenuButton<PodcastSortField>(
       offset: const Offset(-12, 48),
-      icon: const Icon(
-        CupertinoIcons.sort_down,
-        size: 25,
-      ),
+      icon: const Icon(CupertinoIcons.sort_down, size: 25),
       onSelected: (item) {
         final newOrder = item == currentField
             ? (currentOrder == SortOrder.asc ? SortOrder.desc : SortOrder.asc)
             : SortOrder.asc;
 
-        onMenuItemSelected?.call(PodcastSortConfig(
-          field: item,
-          order: newOrder,
-        ));
+        onMenuItemSelected?.call(
+          PodcastSortConfig(field: item, order: newOrder),
+        );
       },
       itemBuilder: (_) =>
           fields.keys.map((key) => buildMenuItem(key, fields[key]!)).toList(),

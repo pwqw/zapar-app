@@ -23,7 +23,8 @@ Future<void> showCreatePlaylistFolderDialog(BuildContext context) async {
         showOverlay(sheetContext, caption: 'Folder created');
       } catch (_) {
         if (!sheetContext.mounted) return;
-        showOverlay(sheetContext,
+        showOverlay(
+          sheetContext,
           caption: 'Error',
           message: 'Could not create folder.',
           icon: Icons.error_outline,

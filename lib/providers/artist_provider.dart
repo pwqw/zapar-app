@@ -32,13 +32,15 @@ class ArtistProvider with ChangeNotifier, StreamSubscriber {
   }
 
   ArtistProvider() {
-    subscribe(AuthProvider.userLoggedOutStream.listen((_) {
-      artists.clear();
-      _vault.clear();
-      _page = 1;
+    subscribe(
+      AuthProvider.userLoggedOutStream.listen((_) {
+        artists.clear();
+        _vault.clear();
+        _page = 1;
 
-      notifyListeners();
-    }));
+        notifyListeners();
+      }),
+    );
   }
 
   Artist? byId(dynamic id) => _vault[id];
@@ -119,10 +121,7 @@ class ArtistProvider with ChangeNotifier, StreamSubscriber {
     notifyListeners();
 
     try {
-      await post('favorites/toggle', data: {
-        'type': 'artist',
-        'id': artist.id,
-      });
+      await post('favorites/toggle', data: {'type': 'artist', 'id': artist.id});
     } catch (_) {
       artist.favorite = !artist.favorite;
       notifyListeners();
@@ -131,9 +130,7 @@ class ArtistProvider with ChangeNotifier, StreamSubscriber {
   }
 
   Future<void> update(Artist artist, {required String name}) async {
-    final response = await put('artists/${artist.id}', data: {
-      'name': name,
-    });
+    final response = await put('artists/${artist.id}', data: {'name': name});
 
     final renamed = artist.name != response['name'];
 

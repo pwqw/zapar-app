@@ -16,7 +16,7 @@ class PlayableActionSheet extends StatefulWidget {
   final Playable playable;
 
   const PlayableActionSheet({Key? key, required this.playable})
-      : super(key: key);
+    : super(key: key);
 
   @override
   _PlayableActionSheetState createState() => _PlayableActionSheetState();
@@ -33,15 +33,17 @@ class _PlayableActionSheetState extends State<PlayableActionSheet> {
       setState(() => _queued = queued);
     });
 
-    _downloaded =
-        context.read<DownloadProvider>().has(playable: widget.playable);
+    _downloaded = context.read<DownloadProvider>().has(
+      playable: widget.playable,
+    );
   }
 
   @override
   Widget build(BuildContext context) {
     final playable = widget.playable;
     final favoriteProvider = context.read<FavoriteProvider>();
-    final isCurrent = audioHandler.mediaItem.value != null &&
+    final isCurrent =
+        audioHandler.mediaItem.value != null &&
         audioHandler.mediaItem.value!.id == playable.id;
     final inOfflineMode =
         AppState.get('mode', AppMode.online) == AppMode.offline;
@@ -104,11 +106,12 @@ class _PlayableActionSheetState extends State<PlayableActionSheet> {
                     child: Row(
                       children: [
                         PlayableQuickAction(
-                          label:
-                              playable.liked ? 'Undo Favorite' : 'Favorite',
-                          icon: Icon(playable.liked
-                              ? CupertinoIcons.star_fill
-                              : CupertinoIcons.star),
+                          label: playable.liked ? 'Undo Favorite' : 'Favorite',
+                          icon: Icon(
+                            playable.liked
+                                ? CupertinoIcons.star_fill
+                                : CupertinoIcons.star,
+                          ),
                           enabled: !inOfflineMode,
                           onTap: () {
                             Navigator.pop(context);
@@ -133,8 +136,8 @@ class _PlayableActionSheetState extends State<PlayableActionSheet> {
                           enabled: _downloaded || !inOfflineMode,
                           onTap: () {
                             Navigator.pop(context);
-                            final downloadProvider =
-                                context.read<DownloadProvider>();
+                            final downloadProvider = context
+                                .read<DownloadProvider>();
                             if (_downloaded) {
                               downloadProvider.removeForPlayable(playable);
                             } else {
@@ -343,8 +346,8 @@ class PlayableActionButton extends StatelessWidget {
     final Color? labelColor = !enabled
         ? Colors.white30
         : destructive
-            ? destructiveColor
-            : null;
+        ? destructiveColor
+        : null;
     final effectiveIcon = destructive && enabled
         ? Icon(icon.icon, color: destructiveColor)
         : icon;

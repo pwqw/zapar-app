@@ -33,7 +33,12 @@
 /ios/build/
 
 # Web related
-lib/generated_plugin_registrant.dart
+
+# Plugin symlinks resolved by `pub get`; they point at the local pub cache
+linux/flutter/ephemeral/
+
+# Generated localizations (flutter gen-l10n)
+lib/l10n/generated/
 
 # Symbolication related
 app.*.symbols
@@ -50,5 +55,15 @@ app.*.map.json
 # don't check in golden failure output
 **/failures/*.png
 
+# Screenshot journey output, written by test_driver on a device run
+/integration_test/screenshots/
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+android/local.properties
 /android/key.properties
+*.jks
+*.keystore
 

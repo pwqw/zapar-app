@@ -24,13 +24,8 @@ import 'package:mockito/mockito.dart' as _i1;
 // ignore_for_file: subtype_of_sealed_class
 
 class _FakeUser_0 extends _i1.SmartFake implements _i2.User {
-  _FakeUser_0(
-    Object parent,
-    Invocation parentInvocation,
-  ) : super(
-          parent,
-          parentInvocation,
-        );
+  _FakeUser_0(Object parent, Invocation parentInvocation)
+    : super(parent, parentInvocation);
 }
 
 /// A class which mocks [AuthProvider].
@@ -42,13 +37,12 @@ class MockAuthProvider extends _i1.Mock implements _i3.AuthProvider {
   }
 
   @override
-  _i2.User get authUser => (super.noSuchMethod(
-        Invocation.getter(#authUser),
-        returnValue: _FakeUser_0(
-          this,
-          Invocation.getter(#authUser),
-        ),
-      ) as _i2.User);
+  _i2.User get authUser =>
+      (super.noSuchMethod(
+            Invocation.getter(#authUser),
+            returnValue: _FakeUser_0(this, Invocation.getter(#authUser)),
+          )
+          as _i2.User);
 
   @override
   _i4.Future<_i3.TwoFactorChallenge?> login({
@@ -57,17 +51,14 @@ class MockAuthProvider extends _i1.Mock implements _i3.AuthProvider {
     required String? password,
   }) =>
       (super.noSuchMethod(
-        Invocation.method(
-          #login,
-          [],
-          {
-            #host: host,
-            #email: email,
-            #password: password,
-          },
-        ),
-        returnValue: _i4.Future<_i3.TwoFactorChallenge?>.value(),
-      ) as _i4.Future<_i3.TwoFactorChallenge?>);
+            Invocation.method(#login, [], {
+              #host: host,
+              #email: email,
+              #password: password,
+            }),
+            returnValue: _i4.Future<_i3.TwoFactorChallenge?>.value(),
+          )
+          as _i4.Future<_i3.TwoFactorChallenge?>);
 
   @override
   _i4.Future<void> completeTwoFactorChallenge({
@@ -75,17 +66,14 @@ class MockAuthProvider extends _i1.Mock implements _i3.AuthProvider {
     required String? code,
   }) =>
       (super.noSuchMethod(
-        Invocation.method(
-          #completeTwoFactorChallenge,
-          [],
-          {
-            #loginToken: loginToken,
-            #code: code,
-          },
-        ),
-        returnValue: _i4.Future<void>.value(),
-        returnValueForMissingStub: _i4.Future<void>.value(),
-      ) as _i4.Future<void>);
+            Invocation.method(#completeTwoFactorChallenge, [], {
+              #loginToken: loginToken,
+              #code: code,
+            }),
+            returnValue: _i4.Future<void>.value(),
+            returnValueForMissingStub: _i4.Future<void>.value(),
+          )
+          as _i4.Future<void>);
 
   @override
   _i4.Future<void> loginWithOneTimeToken({
@@ -93,61 +81,47 @@ class MockAuthProvider extends _i1.Mock implements _i3.AuthProvider {
     required String? token,
   }) =>
       (super.noSuchMethod(
-        Invocation.method(
-          #loginWithOneTimeToken,
-          [],
-          {
-            #host: host,
-            #token: token,
-          },
-        ),
-        returnValue: _i4.Future<void>.value(),
-        returnValueForMissingStub: _i4.Future<void>.value(),
-      ) as _i4.Future<void>);
+            Invocation.method(#loginWithOneTimeToken, [], {
+              #host: host,
+              #token: token,
+            }),
+            returnValue: _i4.Future<void>.value(),
+            returnValueForMissingStub: _i4.Future<void>.value(),
+          )
+          as _i4.Future<void>);
 
   @override
   void setAuthUser(_i2.User? user) => super.noSuchMethod(
-        Invocation.method(
-          #setAuthUser,
-          [user],
-        ),
-        returnValueForMissingStub: null,
-      );
+    Invocation.method(#setAuthUser, [user]),
+    returnValueForMissingStub: null,
+  );
 
   @override
-  _i4.Future<_i2.User?> tryGetAuthUser() => (super.noSuchMethod(
-        Invocation.method(
-          #tryGetAuthUser,
-          [],
-        ),
-        returnValue: _i4.Future<_i2.User?>.value(),
-      ) as _i4.Future<_i2.User?>);
+  _i4.Future<_i2.User?> tryGetAuthUser() =>
+      (super.noSuchMethod(
+            Invocation.method(#tryGetAuthUser, []),
+            returnValue: _i4.Future<_i2.User?>.value(),
+          )
+          as _i4.Future<_i2.User?>);
 
   @override
-  _i4.Future<void> logout() => (super.noSuchMethod(
-        Invocation.method(
-          #logout,
-          [],
-        ),
-        returnValue: _i4.Future<void>.value(),
-        returnValueForMissingStub: _i4.Future<void>.value(),
-      ) as _i4.Future<void>);
+  _i4.Future<void> logout() =>
+      (super.noSuchMethod(
+            Invocation.method(#logout, []),
+            returnValue: _i4.Future<void>.value(),
+            returnValueForMissingStub: _i4.Future<void>.value(),
+          )
+          as _i4.Future<void>);
 
   @override
   void unsubscribeAll() => super.noSuchMethod(
-        Invocation.method(
-          #unsubscribeAll,
-          [],
-        ),
-        returnValueForMissingStub: null,
-      );
+    Invocation.method(#unsubscribeAll, []),
+    returnValueForMissingStub: null,
+  );
 
   @override
   void subscribe(_i4.StreamSubscription<dynamic>? sub) => super.noSuchMethod(
-        Invocation.method(
-          #subscribe,
-          [sub],
-        ),
-        returnValueForMissingStub: null,
-      );
+    Invocation.method(#subscribe, [sub]),
+    returnValueForMissingStub: null,
+  );
 }

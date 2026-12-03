@@ -11,29 +11,33 @@ void main() {
   tearDown(tearDownApiTest);
 
   group('ArtistProvider.toggleFavorite', () {
-    test('flips optimistically, posts the right body, persists on 200',
-        () async {
-      final http = CapturingClient()..install();
+    test(
+      'flips optimistically, posts the right body, persists on 200',
+      () async {
+        final http = CapturingClient()..install();
 
-      final artist = Artist.fake(id: 9, favorite: false);
-      final provider = ArtistProvider();
+        final artist = Artist.fake(id: 9, favorite: false);
+        final provider = ArtistProvider();
 
-      var notifyCount = 0;
-      provider.addListener(() => notifyCount++);
+        var notifyCount = 0;
+        provider.addListener(() => notifyCount++);
 
-      await provider.toggleFavorite(artist);
+        await provider.toggleFavorite(artist);
 
-      final req = http.requests.single;
-      expect(req.method, 'POST');
-      expect(req.url, 'https://koel.test/api/favorites/toggle');
-      expect(req.jsonBody, {'type': 'artist', 'id': 9});
+        final req = http.requests.single;
+        expect(req.method, 'POST');
+        expect(req.url, 'https://koel.test/api/favorites/toggle');
+        expect(req.jsonBody, {'type': 'artist', 'id': 9});
 
-      expect(artist.favorite, isTrue);
-      expect(notifyCount, 1);
-    });
+        expect(artist.favorite, isTrue);
+        expect(notifyCount, 1);
+      },
+    );
 
     test('rolls back, notifies again, and rethrows on failure', () async {
-      final http = CapturingClient()..willReturn(status: 500)..install();
+      final http = CapturingClient()
+        ..willReturn(status: 500)
+        ..install();
 
       final artist = Artist.fake(id: 10, favorite: true);
       final provider = ArtistProvider();

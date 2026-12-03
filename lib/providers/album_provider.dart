@@ -35,13 +35,15 @@ class AlbumProvider with ChangeNotifier, StreamSubscriber {
   Album? byId(dynamic id) => _vault[id];
 
   AlbumProvider() {
-    subscribe(AuthProvider.userLoggedOutStream.listen((_) {
-      albums.clear();
-      _vault.clear();
-      _page = 1;
+    subscribe(
+      AuthProvider.userLoggedOutStream.listen((_) {
+        albums.clear();
+        _vault.clear();
+        _page = 1;
 
-      notifyListeners();
-    }));
+        notifyListeners();
+      }),
+    );
 
     subscribe(ArtistProvider.renamedStream.listen(_onArtistRenamed));
   }
@@ -133,10 +135,7 @@ class AlbumProvider with ChangeNotifier, StreamSubscriber {
     notifyListeners();
 
     try {
-      await post('favorites/toggle', data: {
-        'type': 'album',
-        'id': album.id,
-      });
+      await post('favorites/toggle', data: {'type': 'album', 'id': album.id});
     } catch (_) {
       album.favorite = !album.favorite;
       notifyListeners();
@@ -144,15 +143,11 @@ class AlbumProvider with ChangeNotifier, StreamSubscriber {
     }
   }
 
-  Future<void> update(
-    Album album, {
-    required String name,
-    int? year,
-  }) async {
-    final response = await put('albums/${album.id}', data: {
-      'name': name,
-      'year': year,
-    });
+  Future<void> update(Album album, {required String name, int? year}) async {
+    final response = await put(
+      'albums/${album.id}',
+      data: {'name': name, 'year': year},
+    );
 
     final renamed = album.name != response['name'];
 

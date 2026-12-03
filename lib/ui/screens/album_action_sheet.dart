@@ -31,7 +31,8 @@ class _AlbumActionSheetState extends State<AlbumActionSheet> {
     final albumProvider = context.read<AlbumProvider>();
     // Show a "Go to Artist" row only when there's a meaningful artist
     // to navigate to (i.e., not Unknown / Various).
-    final showGoToArtist = album.artistName != 'Unknown Artist' &&
+    final showGoToArtist =
+        album.artistName != 'Unknown Artist' &&
         album.artistName != 'Various Artists';
     // Favoriting non-song entities only landed in koel 7.11.0.
     final showFavorite = Feature.favoriteEntities.isSupported();
@@ -99,9 +100,11 @@ class _AlbumActionSheetState extends State<AlbumActionSheet> {
                             label: album.favorite
                                 ? 'Undo Favorite'
                                 : 'Favorite',
-                            icon: Icon(album.favorite
-                                ? CupertinoIcons.star_fill
-                                : CupertinoIcons.star),
+                            icon: Icon(
+                              album.favorite
+                                  ? CupertinoIcons.star_fill
+                                  : CupertinoIcons.star,
+                            ),
                             onTap: () {
                               Navigator.pop(context);
                               // toggleFavorite rethrows on failure (after

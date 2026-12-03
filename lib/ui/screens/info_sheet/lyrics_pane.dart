@@ -11,11 +11,8 @@ class LyricsPane extends StatefulWidget {
   final Song song;
   final ScrollController? parentScrollController;
 
-  LyricsPane({
-    Key? key,
-    required this.song,
-    this.parentScrollController,
-  }) : super(key: key);
+  LyricsPane({Key? key, required this.song, this.parentScrollController})
+    : super(key: key);
 
   @override
   State<LyricsPane> createState() => _LyricsPaneState();
@@ -117,11 +114,17 @@ class _LyricsPaneState extends State<LyricsPane> {
       final currentScrollOffset = scrollController.offset;
 
       final targetOffset =
-          currentScrollOffset + position.dy - (viewportHeight / 2) + (size.height / 2);
+          currentScrollOffset +
+          position.dy -
+          (viewportHeight / 2) +
+          (size.height / 2);
 
       final minScrollExtent = scrollController.position.minScrollExtent;
       final maxScrollExtent = scrollController.position.maxScrollExtent;
-      final clampedOffset = targetOffset.clamp(minScrollExtent, maxScrollExtent);
+      final clampedOffset = targetOffset.clamp(
+        minScrollExtent,
+        maxScrollExtent,
+      );
 
       scrollController.animateTo(
         clampedOffset,
@@ -181,8 +184,9 @@ class _LyricsPaneState extends State<LyricsPane> {
     final normalizedLyrics = widget.song.lyrics
         .replaceAll('\r\n', '\n')
         .replaceAll('\r', '\n');
-    final escapedLyrics =
-        const HtmlEscape().convert(normalizedLyrics).replaceAll('\n', '<br>');
+    final escapedLyrics = const HtmlEscape()
+        .convert(normalizedLyrics)
+        .replaceAll('\n', '<br>');
 
     return Padding(
       padding: const EdgeInsets.only(top: 4.0),

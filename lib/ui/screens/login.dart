@@ -95,8 +95,11 @@ class _LoginScreenState extends State<LoginScreen> with StreamSubscriber {
 
     try {
       _host = standardizeHost(_host);
-      final challenge =
-          await _auth.login(host: _host, email: _email, password: _password);
+      final challenge = await _auth.login(
+        host: _host,
+        email: _email,
+        password: _password,
+      );
       if (!mounted) return;
 
       if (challenge != null) {
@@ -129,13 +132,15 @@ class _LoginScreenState extends State<LoginScreen> with StreamSubscriber {
   }
 
   void _gotoTwoFactorChallenge(TwoFactorChallenge challenge) {
-    Navigator.of(context).push(CupertinoPageRoute(
-      builder: (_) => TwoFactorChallengeScreen(
-        host: _host,
-        email: _email,
-        loginToken: challenge.loginToken,
+    Navigator.of(context).push(
+      CupertinoPageRoute(
+        builder: (_) => TwoFactorChallengeScreen(
+          host: _host,
+          email: _email,
+          loginToken: challenge.loginToken,
+        ),
       ),
-    ));
+    );
   }
 
   Future<void> attemptLoginWithOtp({
@@ -154,8 +159,9 @@ class _LoginScreenState extends State<LoginScreen> with StreamSubscriber {
       if (!mounted) return;
       await showErrorDialog(
         context,
-        message:
-            error.response.statusCode == 401 ? 'Invalid login token.' : null,
+        message: error.response.statusCode == 401
+            ? 'Invalid login token.'
+            : null,
       );
     } catch (error) {
       if (!mounted) return;
@@ -251,12 +257,13 @@ class _LoginScreenState extends State<LoginScreen> with StreamSubscriber {
                     _authenticating
                         ? SizedBox()
                         : QrLoginButton(
-                            onResult: ({
-                              required String host,
-                              required String token,
-                            }) {
-                              attemptLoginWithOtp(host: host, token: token);
-                            },
+                            onResult:
+                                ({
+                                  required String host,
+                                  required String token,
+                                }) {
+                                  attemptLoginWithOtp(host: host, token: token);
+                                },
                           ),
                   ].expand((widget) => [widget, const SizedBox(height: 12)]),
                 ],

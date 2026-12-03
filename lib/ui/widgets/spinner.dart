@@ -17,7 +17,7 @@ class ContainerWithSpinner extends StatelessWidget {
   final double spinnerSize;
 
   const ContainerWithSpinner({Key? key, this.spinnerSize = 32.0})
-      : super(key: key);
+    : super(key: key);
 
   @override
   Widget build(BuildContext context) {

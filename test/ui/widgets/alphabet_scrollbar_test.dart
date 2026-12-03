@@ -46,9 +46,9 @@ void main() {
     }
 
     testWidgets('renders letters for items', (tester) async {
-      await tester.pumpWidget(buildTestWidget(
-        labels: ['Apple', 'Banana', 'Cherry'],
-      ));
+      await tester.pumpWidget(
+        buildTestWidget(labels: ['Apple', 'Banana', 'Cherry']),
+      );
 
       expect(find.text('A'), findsOneWidget);
       expect(find.text('B'), findsOneWidget);
@@ -56,18 +56,18 @@ void main() {
     });
 
     testWidgets('deduplicates letters', (tester) async {
-      await tester.pumpWidget(buildTestWidget(
-        labels: ['Apple', 'Avocado', 'Banana'],
-      ));
+      await tester.pumpWidget(
+        buildTestWidget(labels: ['Apple', 'Avocado', 'Banana']),
+      );
 
       expect(find.text('A'), findsOneWidget);
       expect(find.text('B'), findsOneWidget);
     });
 
     testWidgets('hides when only one letter', (tester) async {
-      await tester.pumpWidget(buildTestWidget(
-        labels: ['Apple', 'Avocado', 'Apricot'],
-      ));
+      await tester.pumpWidget(
+        buildTestWidget(labels: ['Apple', 'Avocado', 'Apricot']),
+      );
 
       expect(find.text('A'), findsNothing);
     });
@@ -80,28 +80,28 @@ void main() {
     });
 
     testWidgets('uppercases letters', (tester) async {
-      await tester.pumpWidget(buildTestWidget(
-        labels: ['apple', 'banana'],
-      ));
+      await tester.pumpWidget(buildTestWidget(labels: ['apple', 'banana']));
 
       expect(find.text('A'), findsOneWidget);
       expect(find.text('B'), findsOneWidget);
     });
 
     testWidgets('groups non-alpha characters under #', (tester) async {
-      await tester.pumpWidget(buildTestWidget(
-        labels: ['1999', '[Bonus]', 'Apple'],
-      ));
+      await tester.pumpWidget(
+        buildTestWidget(labels: ['1999', '[Bonus]', 'Apple']),
+      );
 
       expect(find.text('#'), findsOneWidget);
       expect(find.text('A'), findsOneWidget);
     });
 
     testWidgets('hides when item count is below minItemCount', (tester) async {
-      await tester.pumpWidget(buildTestWidget(
-        labels: ['Apple', 'Banana', 'Cherry'],
-        minItemCount: 100,
-      ));
+      await tester.pumpWidget(
+        buildTestWidget(
+          labels: ['Apple', 'Banana', 'Cherry'],
+          minItemCount: 100,
+        ),
+      );
 
       expect(find.text('A'), findsNothing);
       expect(find.text('B'), findsNothing);

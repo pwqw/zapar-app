@@ -23,9 +23,7 @@ class HorizontalCardScroller extends StatelessWidget {
       children: <Widget>[
         if (headingText != null)
           Padding(
-            padding: const EdgeInsets.only(
-              left: AppDimensions.hPadding,
-            ),
+            padding: const EdgeInsets.only(left: AppDimensions.hPadding),
             child: Heading5(text: headingText),
           ),
         SingleChildScrollView(
@@ -76,9 +74,7 @@ class PlaceholderCard extends StatelessWidget {
         child: ElevatedButton(
           onPressed: onPressed,
           child: Icon(icon, size: 32),
-          style: ElevatedButton.styleFrom(
-            backgroundColor: AppColors.highlight,
-          ),
+          style: ElevatedButton.styleFrom(backgroundColor: AppColors.highlight),
         ),
       ),
     );

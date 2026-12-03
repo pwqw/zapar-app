@@ -23,18 +23,12 @@ class PlayableInfo extends StatelessWidget {
         children: <Widget>[
           MarqueeText(
             text: playable.title,
-            style: const TextStyle(
-              fontSize: 20,
-              fontWeight: FontWeight.w600,
-            ),
+            style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w600),
           ),
           const SizedBox(height: 4),
           MarqueeText(
             text: _subtitle,
-            style: const TextStyle(
-              color: Colors.white70,
-              fontSize: 18,
-            ),
+            style: const TextStyle(color: Colors.white70, fontSize: 18),
           ),
         ],
       ),

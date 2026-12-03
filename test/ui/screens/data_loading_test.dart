@@ -81,27 +81,27 @@ void main() {
     },
   );
 
-  testWidgets(
-    'offers View Downloads after a delay and enters offline mode',
-    (tester) async {
-      await mount(tester, downloads: [Song.fake()]);
-      await tester.pump(const Duration(seconds: 7));
+  testWidgets('offers View Downloads after a delay and enters offline mode', (
+    tester,
+  ) async {
+    await mount(tester, downloads: [Song.fake()]);
+    await tester.pump(const Duration(seconds: 7));
 
-      expect(find.text('View Downloads'), findsOneWidget);
+    expect(find.text('View Downloads'), findsOneWidget);
 
-      await tester.tap(find.text('View Downloads'));
-      await tester.pump();
-      await tester.pump(const Duration(seconds: 1));
+    await tester.tap(find.text('View Downloads'));
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
 
-      expect(find.text('MAIN'), findsOneWidget);
-      expect(AppState.get('mode'), AppMode.offline);
+    expect(find.text('MAIN'), findsOneWidget);
+    expect(AppState.get('mode'), AppMode.offline);
 
-      await settle(tester);
-    },
-  );
+    await settle(tester);
+  });
 
-  testWidgets('falls back to the error box after the load times out',
-      (tester) async {
+  testWidgets('falls back to the error box after the load times out', (
+    tester,
+  ) async {
     await mount(tester);
     await tester.pump(const Duration(seconds: 30));
 

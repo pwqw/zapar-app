@@ -14,7 +14,7 @@ class PlaylistRow extends StatefulWidget {
   final void Function()? onTap;
 
   const PlaylistRow({Key? key, required this.playlist, this.onTap})
-      : super(key: key);
+    : super(key: key);
 
   _PlaylistRowState createState() => _PlaylistRowState();
 }
@@ -142,9 +142,6 @@ class PlaylistThumbnail extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Icon(
-      CupertinoIcons.music_note_list,
-      color: Colors.white54,
-    );
+    return const Icon(CupertinoIcons.music_note_list, color: Colors.white54);
   }
 }
