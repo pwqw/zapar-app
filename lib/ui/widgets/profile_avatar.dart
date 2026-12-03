@@ -1,3 +1,4 @@
+import 'package:app/l10n/generated/app_localizations.dart';
 import 'package:app/main.dart';
 import 'package:app/providers/providers.dart';
 import 'package:app/ui/screens/screens.dart';
@@ -7,7 +8,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-enum ProfileAvatarMenuItems { clearDownloads, logout }
+enum ProfileAvatarMenuItems { clearDownloads, logout, createAccount }
 
 class ProfileAvatar extends StatelessWidget {
   const ProfileAvatar({Key? key}) : super(key: key);
@@ -53,22 +54,34 @@ class ProfileAvatar extends StatelessWidget {
               ? Offset.zero
               : box.localToGlobal(Offset.zero) + Offset(0, box.size.height);
 
+          final auth = buttonContext.read<AuthProvider>();
+          final l10n = AppLocalizations.of(buttonContext);
+          final items = auth.isAnonymous
+              ? <FrostedMenuItem<ProfileAvatarMenuItems>>[
+                  FrostedMenuItem(
+                    value: ProfileAvatarMenuItems.createAccount,
+                    icon: CupertinoIcons.person_add,
+                    label: l10n.anonymousCreateAccount,
+                  ),
+                ]
+              : const <FrostedMenuItem<ProfileAvatarMenuItems>>[
+                  FrostedMenuItem(
+                    value: ProfileAvatarMenuItems.clearDownloads,
+                    icon: CupertinoIcons.cloud_download,
+                    label: 'Clear downloads',
+                  ),
+                  FrostedMenuItem(
+                    value: ProfileAvatarMenuItems.logout,
+                    icon: CupertinoIcons.square_arrow_right,
+                    label: 'Log out',
+                    destructive: true,
+                  ),
+                ];
+
           final selected = await showFrostedContextMenu<ProfileAvatarMenuItems>(
             context: buttonContext,
             position: origin,
-            items: const [
-              FrostedMenuItem(
-                value: ProfileAvatarMenuItems.clearDownloads,
-                icon: CupertinoIcons.cloud_download,
-                label: 'Clear downloads',
-              ),
-              FrostedMenuItem(
-                value: ProfileAvatarMenuItems.logout,
-                icon: CupertinoIcons.square_arrow_right,
-                label: 'Log out',
-                destructive: true,
-              ),
-            ],
+            items: items,
           );
           if (!buttonContext.mounted) return;
 
@@ -78,6 +91,14 @@ class ProfileAvatar extends StatelessWidget {
               break;
             case ProfileAvatarMenuItems.logout:
               logout(buttonContext);
+              break;
+            case ProfileAvatarMenuItems.createAccount:
+              // Keep the anonymous token: signing in later replaces it and
+              // cancelling this screen never destroys the session.
+              Navigator.of(
+                buttonContext,
+                rootNavigator: true,
+              ).pushNamedAndRemoveUntil(LoginScreen.routeName, (_) => false);
               break;
             case null:
               break;

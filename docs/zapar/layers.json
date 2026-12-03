@@ -222,6 +222,52 @@
           "lib/l10n/app_es.arb"
         ]
       }
+    },
+    {
+      "index": 4,
+      "ref": "feat/anonymous-sessions",
+      "counts": {
+        "paths": 22,
+        "added": 1257,
+        "deleted": 96
+      },
+      "conflictSurface": 620,
+      "deletedAtTip": 0,
+      "seamsTouched": [
+        "api-client",
+        "app-providers",
+        "l10n"
+      ],
+      "paths": {
+        "module": [
+          "lib/ui/widgets/anonymous_login_button.dart",
+          "test/ui/widgets/anonymous_login_button_test.dart",
+          "test/ui/widgets/profile_avatar_test.dart",
+          "docs/zapar/features/04-anonymous-sessions.md"
+        ],
+        "central": [
+          "lib/main.dart",
+          "lib/app_providers.dart",
+          "lib/providers/auth_provider.dart",
+          "lib/models/user.dart",
+          "lib/utils/api_request.dart",
+          "lib/ui/screens/login.dart",
+          "lib/ui/screens/playable_action_sheet.dart",
+          "lib/ui/widgets/profile_avatar.dart",
+          "lib/ui/widgets/widgets.dart",
+          "test/models/user_test.dart",
+          "test/providers/auth_provider_test.dart",
+          "test/ui/screens/playable_action_sheet_test.dart",
+          "docs/zapar/README.md",
+          "docs/zapar/api-contract.md",
+          "docs/zapar/delivery.md",
+          "docs/zapar/mapping.md"
+        ],
+        "seam": [
+          "lib/l10n/app_en.arb",
+          "lib/l10n/app_es.arb"
+        ]
+      }
     }
   ]
 }

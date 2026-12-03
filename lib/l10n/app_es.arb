@@ -91,5 +91,49 @@
   "consentAccepted": "Gracias. Podés seguir usando Zapar.",
   "@consentAccepted": {
     "description": "Confirmación después de aceptar el consentimiento."
+  },
+  "anonymousButton": "Escuchar sin cuenta",
+  "@anonymousButton": {
+    "description": "Botón en la pantalla de inicio de sesión que crea una sesión sin cuenta."
+  },
+  "anonymousTitle": "Escuchar sin cuenta",
+  "@anonymousTitle": {
+    "description": "Título del diálogo de sesión anónima y de su diálogo de error."
+  },
+  "anonymousIntro": "Podés escuchar sin crear una cuenta. Las descargas, los favoritos, las listas y los cambios de perfil quedan bloqueados hasta que inicies sesión.",
+  "@anonymousIntro": {
+    "description": "Explicación que se muestra en el diálogo de sesión anónima."
+  },
+  "anonymousTerms": "Acepto los Términos del Servicio",
+  "@anonymousTerms": {
+    "description": "Etiqueta de la casilla de términos del servicio en el diálogo anónimo."
+  },
+  "anonymousPrivacy": "Acepto la Política de Privacidad",
+  "@anonymousPrivacy": {
+    "description": "Etiqueta de la casilla de privacidad en el diálogo anónimo."
+  },
+  "anonymousContinue": "Continuar",
+  "@anonymousContinue": {
+    "description": "Botón que crea la sesión anónima cuando ambas casillas están marcadas."
+  },
+  "anonymousCancel": "Cancelar",
+  "@anonymousCancel": {
+    "description": "Botón que cierra el diálogo anónimo sin crear una sesión."
+  },
+  "anonymousError": "No pudimos iniciar la sesión. Revisá tu conexión e intentá de nuevo.",
+  "@anonymousError": {
+    "description": "Diálogo de error cuando falla la creación de la sesión anónima."
+  },
+  "anonymousSessionExpired": "Tu sesión de escucha expiró. Iniciá sesión para seguir escuchando.",
+  "@anonymousSessionExpired": {
+    "description": "Aviso en la pantalla de inicio de sesión cuando el servidor expira una sesión anónima."
+  },
+  "anonymousCreateAccount": "Crear cuenta",
+  "@anonymousCreateAccount": {
+    "description": "Entrada del menú de perfil que abre el inicio de sesión para una sesión anónima."
+  },
+  "anonymousLinksUnavailable": "Este documento todavía no está disponible.",
+  "@anonymousLinksUnavailable": {
+    "description": "Aviso cuando falta un enlace legal o no es válido en el diálogo anónimo."
   }
 }

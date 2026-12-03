@@ -3,10 +3,13 @@ import 'package:provider/provider.dart';
 import 'package:provider/single_child_widget.dart';
 
 List<SingleChildWidget> buildKoelSingleChildProviders({
+  AuthProvider? authProvider,
   ConsentProvider? consentProvider,
 }) {
   return [
-    Provider(create: (_) => AuthProvider()),
+    authProvider == null
+        ? Provider(create: (_) => AuthProvider())
+        : Provider<AuthProvider>.value(value: authProvider),
     consentProvider == null
         ? ChangeNotifierProvider(create: (_) => ConsentProvider(), lazy: false)
         : ChangeNotifierProvider.value(value: consentProvider),

@@ -1,6 +1,8 @@
 import 'package:app/audio_handler.dart';
 import 'package:app/main.dart' as app;
 import 'package:app/models/song.dart';
+import 'package:app/models/user.dart';
+import 'package:app/providers/auth_provider.dart';
 import 'package:app/providers/download_provider.dart';
 import 'package:app/providers/favorite_provider.dart';
 import 'package:app/ui/screens/playable_action_sheet.dart';
@@ -44,12 +46,21 @@ void main() {
   Future<void> _mountSheet(
     WidgetTester tester, {
     required bool downloaded,
+    bool anonymous = false,
   }) async {
     when(downloadProviderMock.has(playable: song)).thenReturn(downloaded);
+
+    final auth = AuthProvider();
+    if (anonymous) {
+      auth.setAuthUser(
+        User(id: 0, name: 'strange being', email: '', isAnonymous: true),
+      );
+    }
 
     await tester.pumpAppWidget(
       MultiProvider(
         providers: [
+          Provider<AuthProvider>.value(value: auth),
           Provider<DownloadProvider>.value(value: downloadProviderMock),
           ChangeNotifierProvider<FavoriteProvider>.value(
             value: favoriteProviderMock,
@@ -138,4 +149,17 @@ void main() {
 
     verify(favoriteProviderMock.toggleOne(playable: song)).called(1);
   });
+
+  testWidgets(
+    'an anonymous session hides download, favorite and playlist actions',
+    (tester) async {
+      await _mountSheet(tester, downloaded: false, anonymous: true);
+
+      expect(find.text('Favorite'), findsNothing);
+      expect(find.text('Download'), findsNothing);
+      expect(find.text('Add to a Playlist…'), findsNothing);
+      expect(find.text('Details'), findsOneWidget);
+      expect(find.text('Play Next'), findsOneWidget);
+    },
+  );
 }

@@ -1,5 +1,6 @@
 import 'package:app/constants/constants.dart';
 import 'package:app/exceptions/exceptions.dart';
+import 'package:app/l10n/generated/app_localizations.dart';
 import 'package:app/mixins/stream_subscriber.dart';
 import 'package:app/providers/providers.dart';
 import 'package:app/ui/screens/screens.dart';
@@ -14,6 +15,7 @@ import 'package:provider/provider.dart';
 
 class LoginScreen extends StatefulWidget {
   static const routeName = '/login';
+  static const expiredSessionArgument = 'anonymous_session_expired';
 
   const LoginScreen({Key? key}) : super(key: key);
 
@@ -26,6 +28,7 @@ class _LoginScreenState extends State<LoginScreen> with StreamSubscriber {
   var _authenticating = false;
   var _showPassword = false;
   var _logoTapCount = 0;
+  var _expiredNoticeShown = false;
   late final AuthProvider _auth;
 
   late String _email;
@@ -49,6 +52,26 @@ class _LoginScreenState extends State<LoginScreen> with StreamSubscriber {
   void dispose() {
     unsubscribeAll();
     super.dispose();
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+
+    if (_expiredNoticeShown) return;
+    _expiredNoticeShown = true;
+
+    final arguments = ModalRoute.of(context)?.settings.arguments;
+    if (arguments != LoginScreen.expiredSessionArgument) return;
+
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(AppLocalizations.of(context).anonymousSessionExpired),
+        ),
+      );
+    });
   }
 
   Future<void> showErrorDialog(BuildContext context, {String? message}) async {
@@ -314,6 +337,10 @@ class _LoginScreenState extends State<LoginScreen> with StreamSubscriber {
                                   attemptLoginWithOtp(host: host, token: token);
                                 },
                           ),
+                    if (!_authenticating)
+                      AnonymousLoginButton(
+                        onAuthenticated: redirectToDataLoadingScreen,
+                      ),
                   ].expand((widget) => [widget, const SizedBox(height: 12)]),
                 ],
               ),
