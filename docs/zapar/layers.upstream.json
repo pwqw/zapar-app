@@ -111,6 +111,21 @@
         "router"
       ],
       "note": "Gate de consentimiento terms/privacy al bootear y en 403 consent_required, pantalla bloqueante con links legales y aceptación sin relogin."
+    },
+    {
+      "index": 4,
+      "ref": "feat/anonymous-sessions",
+      "state": "delivered",
+      "pages": [
+        "docs/zapar/features/04-anonymous-sessions.md"
+      ],
+      "requires": [
+        "api-client",
+        "app-providers",
+        "audio-engine",
+        "l10n"
+      ],
+      "note": "Escucha sin cuenta con consentimiento terms/privacy, nombre localizado por el servidor, expiración global de sesión y restricciones de solo lectura."
     }
   ]
 }

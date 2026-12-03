@@ -42,6 +42,7 @@ class _PlayableActionSheetState extends State<PlayableActionSheet> {
   Widget build(BuildContext context) {
     final playable = widget.playable;
     final favoriteProvider = context.read<FavoriteProvider>();
+    final isAnonymous = context.read<AuthProvider>().isAnonymous;
     final isCurrent = audioHandler.mediaItem.value != null &&
         audioHandler.mediaItem.value!.id == playable.id;
     final inOfflineMode =
@@ -104,18 +105,21 @@ class _PlayableActionSheetState extends State<PlayableActionSheet> {
                   child: IntrinsicHeight(
                     child: Row(
                       children: [
-                        PlayableQuickAction(
-                          label: playable.liked ? 'Undo Favorite' : 'Favorite',
-                          icon: Icon(playable.liked
-                              ? CupertinoIcons.star_fill
-                              : CupertinoIcons.star),
-                          enabled: !inOfflineMode,
-                          onTap: () {
-                            Navigator.pop(context);
-                            favoriteProvider.toggleOne(playable: playable);
-                          },
-                        ),
-                        const PlayableQuickActionDivider(),
+                        if (!isAnonymous) ...[
+                          PlayableQuickAction(
+                            label:
+                                playable.liked ? 'Undo Favorite' : 'Favorite',
+                            icon: Icon(playable.liked
+                                ? CupertinoIcons.star_fill
+                                : CupertinoIcons.star),
+                            enabled: !inOfflineMode,
+                            onTap: () {
+                              Navigator.pop(context);
+                              favoriteProvider.toggleOne(playable: playable);
+                            },
+                          ),
+                          const PlayableQuickActionDivider(),
+                        ],
                         PlayableQuickAction(
                           label: 'Details',
                           icon: const Icon(CupertinoIcons.text_quote),
@@ -124,24 +128,26 @@ class _PlayableActionSheetState extends State<PlayableActionSheet> {
                             showInfoSheet(context, playable: playable);
                           },
                         ),
-                        const PlayableQuickActionDivider(),
-                        PlayableQuickAction(
-                          label: _downloaded ? 'Remove' : 'Download',
-                          icon: _downloaded
-                              ? const _CloudMinusIcon()
-                              : const Icon(CupertinoIcons.cloud_download),
-                          enabled: _downloaded || !inOfflineMode,
-                          onTap: () {
-                            Navigator.pop(context);
-                            final downloadProvider =
-                                context.read<DownloadProvider>();
-                            if (_downloaded) {
-                              downloadProvider.removeForPlayable(playable);
-                            } else {
-                              downloadProvider.download(playable: playable);
-                            }
-                          },
-                        ),
+                        if (!isAnonymous) ...[
+                          const PlayableQuickActionDivider(),
+                          PlayableQuickAction(
+                            label: _downloaded ? 'Remove' : 'Download',
+                            icon: _downloaded
+                                ? const _CloudMinusIcon()
+                                : const Icon(CupertinoIcons.cloud_download),
+                            enabled: _downloaded || !inOfflineMode,
+                            onTap: () {
+                              Navigator.pop(context);
+                              final downloadProvider =
+                                  context.read<DownloadProvider>();
+                              if (_downloaded) {
+                                downloadProvider.removeForPlayable(playable);
+                              } else {
+                                downloadProvider.download(playable: playable);
+                              }
+                            },
+                          ),
+                        ],
                       ],
                     ),
                   ),
@@ -254,20 +260,22 @@ class _PlayableActionSheetState extends State<PlayableActionSheet> {
                         },
                         hideSheetOnTap: false,
                       ),
-                    const Divider(indent: 16, endIndent: 16),
-                    PlayableActionButton(
-                      enabled: !inOfflineMode,
-                      text: 'Add to a Playlist…',
-                      icon: const Icon(
-                        CupertinoIcons.text_badge_plus,
-                        color: Colors.white30,
+                    if (!isAnonymous) ...[
+                      const Divider(indent: 16, endIndent: 16),
+                      PlayableActionButton(
+                        enabled: !inOfflineMode,
+                        text: 'Add to a Playlist…',
+                        icon: const Icon(
+                          CupertinoIcons.text_badge_plus,
+                          color: Colors.white30,
+                        ),
+                        onTap: () {
+                          Navigator.pop(context);
+                          gotoAddToPlaylistScreen(context, playable: playable);
+                        },
+                        hideSheetOnTap: false,
                       ),
-                      onTap: () {
-                        Navigator.pop(context);
-                        gotoAddToPlaylistScreen(context, playable: playable);
-                      },
-                      hideSheetOnTap: false,
-                    ),
+                    ],
                   ],
                 ),
               ],

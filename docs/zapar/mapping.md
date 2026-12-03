@@ -16,7 +16,7 @@ area, and where an upstream conflict belongs.
 | 1 | `feat/logging` | `LogService`, redaction, log screen and the 5-tap entry. | layer page |
 | 2 | `feat/branding` | Name, palette, icons, splash, notification channel, PWA, login look. | `02-branding.md` |
 | 3 | `feat/legal-consent` | Consent provider, blocking dialog/screen, 403 handling, legal links. | `03-legal-consent.md` |
-| 4 | `feat/anonymous-sessions` | Anonymous entry, locale name, expiry, restrictions, upgrade to login. | layer page |
+| 4 | `feat/anonymous-sessions` | Anonymous entry, locale name, expiry, restrictions, upgrade to login. | `04-anonymous-sessions.md` |
 | 5 | `feat/google-sso` | `google_sign_in`, token exchange, consent screen, avatar, errors. | layer page |
 | 6 | `feat/roles-visibility` | Role/ability mapping, visibility, verified badge, downloads, Plus hiding. | layer page |
 | 7 | `feat/my-songs` | My-songs entry, cursor list, summary, queue, empty/error states. | layer page |
@@ -27,7 +27,7 @@ area, and where an upstream conflict belongs.
 | 12 | `feat/trust-safety` | Report sheet, explicit label/filter, moderation state. | layer page |
 
 Layer pages live in `docs/zapar/features/` and are added with their layer. The folder has the base,
-logging, branding and consent pages; each later layer adds `NN-<slug>.md`.
+logging, branding, consent and anonymous-session pages; each later layer adds `NN-<slug>.md`.
 
 ## 2. Platform files
 
@@ -35,7 +35,7 @@ logging, branding and consent pages; each later layer adds `NN-<slug>.md`.
 |---|---|---|
 | Identity | `android/app/build.gradle`, `android/build.gradle`, `AndroidManifest.xml`, `MainActivity.kt`, `ios/Runner.xcodeproj/project.pbxproj`, `ios/Runner/Info.plist` | `base/zapar` |
 | Host and strings | `lib/constants/strings.dart`, `lib/constants/constants.dart` | `base/zapar`; branding edits the display name |
-| API client | `lib/utils/api_request.dart` | `base/zapar`; logging adds its hook, consent adds the 403 gate; every layer calls through it |
+| API client | `lib/utils/api_request.dart` | `base/zapar`; logging adds its hook, consent adds the 403 gate, anonymous sessions add the 401 expiry hook; every layer calls through it |
 | Platform | `lib/utils/platform_compat.dart` | `base/zapar` |
 | Providers | `lib/app_providers.dart` | `base/zapar`; each layer registers its own |
 | Router | `lib/router.dart` | `base/zapar`; each screen layer registers its route; consent owns the navigator key |
@@ -80,7 +80,7 @@ resolves the conflict and the later layers inherit the result.
 | `lib/main.dart` | Provider and audio bootstrap | `base/zapar`; a layer that registers a provider |
 | `lib/router.dart` | Route table | `base/zapar`; the layer that adds the screen |
 | `lib/app_providers.dart` | Provider tree | `base/zapar`; the layer that adds the provider |
-| `lib/utils/api_request.dart` | Client, headers, error decode | `base/zapar`; logging adds the hook |
+| `lib/utils/api_request.dart` | Client, headers, error decode | `base/zapar`; logging adds the hook, consent the 403 gate, anonymous sessions the 401 expiry hook |
 | `lib/audio_handler.dart` | Playback service | `base/zapar`; radio layer if it changes stream behavior |
 | `lib/ui/theme_data.dart`, `lib/constants/colors.dart` | Theme tokens | `base/zapar`; branding |
 | `lib/l10n/`, `l10n.yaml` | ARB keys and generated localization | `base/zapar`; layer 10 |
