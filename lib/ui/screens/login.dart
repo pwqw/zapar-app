@@ -24,6 +24,7 @@ class _LoginScreenState extends State<LoginScreen> with StreamSubscriber {
   final formKey = GlobalKey<FormState>();
   var _authenticating = false;
   var _showPassword = false;
+  var _logoTapCount = 0;
   late final AuthProvider _auth;
 
   late String _email;
@@ -82,6 +83,14 @@ class _LoginScreenState extends State<LoginScreen> with StreamSubscriber {
       context,
       rootNavigator: true,
     ).pushReplacementNamed(DataLoadingScreen.routeName);
+  }
+
+  void _onLogoTap() {
+    _logoTapCount++;
+    if (_logoTapCount < 5) return;
+
+    _logoTapCount = 0;
+    Navigator.of(context).pushNamed(LogScreen.routeName);
   }
 
   Future<void> attemptLogin() async {
@@ -188,7 +197,11 @@ class _LoginScreenState extends State<LoginScreen> with StreamSubscriber {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: <Widget>[
                   ...[
-                    Image.asset('assets/images/logo.png', width: 160),
+                    GestureDetector(
+                      behavior: HitTestBehavior.opaque,
+                      onTap: _onLogoTap,
+                      child: Image.asset('assets/images/logo.png', width: 160),
+                    ),
                     TextFormField(
                       keyboardType: TextInputType.url,
                       autocorrect: false,

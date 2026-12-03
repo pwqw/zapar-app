@@ -11,5 +11,45 @@
   "tabLibrary": "Library",
   "@tabLibrary": {
     "description": "Bottom navigation label for the library tab."
+  },
+  "logScreenTitle": "Logs",
+  "@logScreenTitle": {
+    "description": "Title of the in-app diagnostic log screen."
+  },
+  "logScreenEmpty": "No log entries yet.",
+  "@logScreenEmpty": {
+    "description": "Empty state shown when the diagnostic log has no entries."
+  },
+  "logScreenCopy": "Copy logs",
+  "@logScreenCopy": {
+    "description": "Tooltip and action label for copying every diagnostic log entry."
+  },
+  "logScreenCopied": "Logs copied",
+  "@logScreenCopied": {
+    "description": "Confirmation shown after the diagnostic log is copied to the clipboard."
+  },
+  "logScreenClear": "Clear logs",
+  "@logScreenClear": {
+    "description": "Tooltip and action label for deleting every diagnostic log entry."
+  },
+  "logScreenClearTitle": "Clear logs?",
+  "@logScreenClearTitle": {
+    "description": "Title of the confirmation dialog for clearing the diagnostic log."
+  },
+  "logScreenClearMessage": "This removes every log entry from this device.",
+  "@logScreenClearMessage": {
+    "description": "Body of the confirmation dialog for clearing the diagnostic log."
+  },
+  "logScreenClearConfirm": "Clear",
+  "@logScreenClearConfirm": {
+    "description": "Confirm button label for clearing the diagnostic log."
+  },
+  "logScreenCancel": "Cancel",
+  "@logScreenCancel": {
+    "description": "Cancel button label for the clear-log confirmation dialog."
+  },
+  "logScreenErrorDetails": "Error details",
+  "@logScreenErrorDetails": {
+    "description": "Heading above the expandable stack trace of a log entry."
   }
 }

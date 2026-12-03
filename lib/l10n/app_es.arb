@@ -11,5 +11,45 @@
   "tabLibrary": "Biblioteca",
   "@tabLibrary": {
     "description": "Etiqueta de la barra de navegación inferior para la pestaña de biblioteca."
+  },
+  "logScreenTitle": "Registros",
+  "@logScreenTitle": {
+    "description": "Título de la pantalla de registros de diagnóstico de la app."
+  },
+  "logScreenEmpty": "Todavía no hay registros.",
+  "@logScreenEmpty": {
+    "description": "Estado vacío cuando el registro de diagnóstico no tiene entradas."
+  },
+  "logScreenCopy": "Copiar registros",
+  "@logScreenCopy": {
+    "description": "Tooltip y etiqueta de la acción para copiar todas las entradas del registro."
+  },
+  "logScreenCopied": "Registros copiados",
+  "@logScreenCopied": {
+    "description": "Confirmación que se muestra después de copiar el registro al portapapeles."
+  },
+  "logScreenClear": "Limpiar registros",
+  "@logScreenClear": {
+    "description": "Tooltip y etiqueta de la acción para borrar todas las entradas del registro."
+  },
+  "logScreenClearTitle": "¿Limpiar registros?",
+  "@logScreenClearTitle": {
+    "description": "Título del diálogo de confirmación para limpiar el registro."
+  },
+  "logScreenClearMessage": "Esto elimina todos los registros de este dispositivo.",
+  "@logScreenClearMessage": {
+    "description": "Cuerpo del diálogo de confirmación para limpiar el registro."
+  },
+  "logScreenClearConfirm": "Limpiar",
+  "@logScreenClearConfirm": {
+    "description": "Etiqueta del botón de confirmación para limpiar el registro."
+  },
+  "logScreenCancel": "Cancelar",
+  "@logScreenCancel": {
+    "description": "Etiqueta del botón de cancelar del diálogo de limpieza."
+  },
+  "logScreenErrorDetails": "Detalles del error",
+  "@logScreenErrorDetails": {
+    "description": "Encabezado sobre la traza expandible de una entrada."
   }
 }
