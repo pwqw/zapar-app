@@ -195,12 +195,13 @@ class _MainScreenState extends State<MainScreen> with StreamSubscriber {
   BottomNavigationBarItem tabBarItem({
     required String title,
     required IconData icon,
+    required String keyName,
   }) {
     return BottomNavigationBarItem(
       icon: Column(
         children: [
           const SizedBox(height: 14.0),
-          Icon(icon),
+          Icon(icon, key: ValueKey(keyName)),
           const SizedBox(height: 4.0),
           Text(title),
         ],
@@ -253,14 +254,17 @@ class _MainScreenState extends State<MainScreen> with StreamSubscriber {
                       tabBarItem(
                         title: l10n.tabHome,
                         icon: CupertinoIcons.house_fill,
+                        keyName: 'tab-home',
                       ),
                       tabBarItem(
                         title: l10n.tabSearch,
                         icon: CupertinoIcons.search,
+                        keyName: 'tab-search',
                       ),
                       tabBarItem(
                         title: l10n.tabLibrary,
                         icon: CupertinoIcons.music_albums_fill,
+                        keyName: 'tab-library',
                       ),
                     ],
                     currentIndex: _selectedIndex,
