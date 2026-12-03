@@ -1,5 +1,6 @@
 import 'dart:ui';
 
+import 'package:app/l10n/generated/app_localizations.dart';
 import 'package:app/models/models.dart';
 import 'package:app/providers/providers.dart';
 import 'package:app/ui/widgets/widgets.dart';
@@ -37,6 +38,8 @@ class _RadioNowPlayingScreenState extends State<RadioNowPlayingScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+
     return Consumer<RadioPlayerProvider>(
       builder: (context, radioPlayer, _) {
         if (!radioPlayer.active) {
@@ -181,9 +184,9 @@ class _RadioNowPlayingScreenState extends State<RadioNowPlayingScreen> {
                                             ),
                                           ),
                                           const SizedBox(width: 6),
-                                          const Text(
-                                            'LIVE',
-                                            style: TextStyle(
+                                          Text(
+                                            l10n.radioLive,
+                                            style: const TextStyle(
                                               color: Colors.white,
                                               fontSize: 13,
                                               fontWeight: FontWeight.w600,

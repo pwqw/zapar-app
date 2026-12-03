@@ -1,4 +1,6 @@
 import 'package:app/constants/constants.dart';
+import 'package:app/exceptions/exceptions.dart';
+import 'package:app/l10n/generated/app_localizations.dart';
 import 'package:app/models/models.dart';
 import 'package:app/providers/providers.dart';
 import 'package:app/ui/screens/radio_station_action_sheet.dart';
@@ -157,7 +159,16 @@ class _RadioStationsScreenState extends State<RadioStationsScreen> {
   Future<void> _playStation(RadioStation station) async {
     try {
       await context.read<RadioPlayerProvider>().play(station);
-    } catch (e) {
+    } on RadioStreamException {
+      if (mounted) {
+        showOverlay(
+          context,
+          caption: AppLocalizations.of(context).radioInvalidUrl,
+          icon: CupertinoIcons.exclamationmark_triangle,
+          iconColor: AppColors.danger,
+        );
+      }
+    } catch (_) {
       if (mounted) {
         showOverlay(
           context,

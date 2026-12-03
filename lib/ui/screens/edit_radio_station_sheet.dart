@@ -1,3 +1,4 @@
+import 'package:app/l10n/generated/app_localizations.dart';
 import 'package:app/models/models.dart';
 import 'package:app/providers/providers.dart';
 import 'package:app/ui/widgets/widgets.dart';
@@ -14,6 +15,14 @@ Future<void> showEditRadioStationDialog(
   var isPublic = station.isPublic;
   final stationProvider = context.read<RadioStationProvider>();
   final radioPlayer = context.read<RadioPlayerProvider>();
+  final l10n = AppLocalizations.of(context);
+  // The sheet also renders outside a signed-in tree (for example in tests or
+  // a guest session); without the provider the toggle stays hidden.
+  final authUser = context.read<AuthProvider?>()?.maybeAuthUser;
+
+  // Only verified accounts may publish a station; the server enforces the
+  // same rule, so the toggle stays hidden instead of failing on save.
+  final canPublish = station.canEdit && (authUser?.isVerified ?? false);
 
   await showFormSheet(
     context,
@@ -84,11 +93,12 @@ Future<void> showEditRadioStationDialog(
             maxLines: 2,
           ),
           const SizedBox(height: 8),
-          FormSwitch(
-            label: 'Accessible to all users',
-            value: isPublic,
-            onChanged: (value) => setState(() => isPublic = value),
-          ),
+          if (canPublish)
+            FormSwitch(
+              label: l10n.radioPublic,
+              value: isPublic,
+              onChanged: (value) => setState(() => isPublic = value),
+            ),
         ],
       );
     },

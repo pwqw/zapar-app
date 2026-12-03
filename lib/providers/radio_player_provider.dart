@@ -1,22 +1,25 @@
 import 'dart:async';
 
+import 'package:app/exceptions/exceptions.dart';
 import 'package:app/main.dart';
 import 'package:app/models/models.dart';
+import 'package:app/services/log_service.dart';
 import 'package:app/utils/api_request.dart' as api;
-import 'package:app/utils/preferences.dart' as preferences;
 import 'package:audio_service/audio_service.dart';
-import 'package:flutter/foundation.dart';
 import 'package:just_audio/just_audio.dart';
 
-const _pollInterval = Duration(seconds: 15);
-
 class RadioPlayerProvider with ChangeNotifier {
+  /// The server caches now-playing for 15 seconds and probes ICY on the first
+  /// request, so polling faster only returns the same payload.
+  static const nowPlayingPollInterval = Duration(seconds: 15);
+
   final _player = AudioPlayer();
   RadioStation? _currentStation;
   var _playing = false;
   var _loading = false;
   String? _streamTitle;
   Timer? _nowPlayingTimer;
+  var _nowPlayingFailureLogged = false;
 
   StreamSubscription? _playingSubscription;
   StreamSubscription? _processingSubscription;
@@ -68,6 +71,36 @@ class RadioPlayerProvider with ChangeNotifier {
     });
   }
 
+  /// Whether [url] is an absolute `http(s)` stream the player can open.
+  static bool isPlayableUrl(String url) {
+    final uri = Uri.tryParse(url.trim());
+    return uri != null &&
+        (uri.scheme == 'http' || uri.scheme == 'https') &&
+        uri.host.isNotEmpty;
+  }
+
+  /// Returns the station's direct stream URL. Radio is played from its own
+  /// host: there is no audio proxy and no token in the URL.
+  static String resolveStreamUrl(RadioStation station) {
+    if (!isPlayableUrl(station.url)) {
+      throw const RadioStreamException();
+    }
+
+    return station.url;
+  }
+
+  /// Parses a `GET /api/radio/stations/{id}/now-playing` payload. A missing,
+  /// null or blank `stream_title` means "no title" and clears the previous one.
+  static String? streamTitleFromResponse(Object? response) {
+    if (response is! Map) return null;
+
+    final title = response['stream_title'];
+    if (title is! String) return null;
+
+    final trimmed = title.trim();
+    return trimmed.isEmpty ? null : trimmed;
+  }
+
   static MediaItem mediaItemForStation(
     RadioStation station, {
     String? streamTitle,
@@ -81,6 +114,14 @@ class RadioPlayerProvider with ChangeNotifier {
   }
 
   Future<void> play(RadioStation station) async {
+    // Resolve before touching the queue or the radio state so an unusable URL
+    // leaves both exactly as they were.
+    final streamUrl = resolveStreamUrl(station);
+
+    // Drop the previous station's poll so a failed start does not leave a
+    // timer fetching metadata for a station that is no longer on air.
+    _stopNowPlayingPolling();
+
     // Pause the main queue player before entering radio mode
     if (audioHandler.playbackState.value.playing) {
       await audioHandler.pause();
@@ -96,9 +137,6 @@ class RadioPlayerProvider with ChangeNotifier {
     // Push radio station info to the OS media session
     audioHandler.mediaItem.add(mediaItemForStation(station));
 
-    final streamUrl =
-        '${preferences.host}/radio/stream/${station.id}?t=${preferences.audioToken}';
-
     try {
       await _player.setUrl(streamUrl);
       await _player.play();
@@ -109,7 +147,7 @@ class RadioPlayerProvider with ChangeNotifier {
           _startNowPlayingPolling(station);
         }
       });
-    } catch (e) {
+    } catch (_) {
       _currentStation = null;
       _loading = false;
       audioHandler.exitRadioMode();
@@ -153,8 +191,9 @@ class RadioPlayerProvider with ChangeNotifier {
 
   void _startNowPlayingPolling(RadioStation station) {
     _stopNowPlayingPolling();
+    _nowPlayingFailureLogged = false;
     _fetchNowPlaying(station);
-    _nowPlayingTimer = Timer.periodic(_pollInterval, (_) {
+    _nowPlayingTimer = Timer.periodic(nowPlayingPollInterval, (_) {
       _fetchNowPlaying(station);
     });
   }
@@ -168,10 +207,12 @@ class RadioPlayerProvider with ChangeNotifier {
     try {
       final response =
           await api.get('radio/stations/${station.id}/now-playing');
-      final title = response?['stream_title'] as String?;
+
+      _nowPlayingFailureLogged = false;
 
       if (!active || _currentStation?.id != station.id) return;
 
+      final title = streamTitleFromResponse(response);
       if (title != _streamTitle) {
         _streamTitle = title;
         audioHandler.mediaItem.add(mediaItemForStation(
@@ -180,8 +221,14 @@ class RadioPlayerProvider with ChangeNotifier {
         ));
         notifyListeners();
       }
-    } catch (e) {
-      debugPrint('Failed to fetch now-playing metadata: $e');
+    } catch (_) {
+      // A missing or failed now-playing lookup never stops the stream. Log
+      // once per failure streak so a flaky network doesn't flood the log.
+      if (_nowPlayingFailureLogged) return;
+      _nowPlayingFailureLogged = true;
+      LogService.instance.debug(
+        'Now-playing metadata is unavailable; keeping the current title.',
+      );
     }
   }
 

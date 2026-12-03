@@ -112,6 +112,23 @@ void main() {
       await mount(tester, RadioStation.fake(name: 'Read-only'));
       expect(find.text('Delete'), findsNothing);
     });
+
+    testWidgets('shows the Public label only for a public station',
+        (tester) async {
+      await mount(
+        tester,
+        RadioStation(
+          id: 'public',
+          name: 'Open FM',
+          url: 'https://stream.example.com/live',
+          isPublic: true,
+        ),
+      );
+      expect(find.text('Public'), findsOneWidget);
+
+      await mount(tester, RadioStation.fake(name: 'Private'));
+      expect(find.text('Public'), findsNothing);
+    });
   });
 
   group('Play/Stop reactivity', () {
@@ -204,6 +221,30 @@ void main() {
 
         verify(radioPlayerMock.stop()).called(1);
         verifyNever(radioPlayerMock.play(any));
+      },
+    );
+
+    testWidgets(
+      'refuses to play a station whose URL is not http(s)',
+      (tester) async {
+        final station = RadioStation(
+          id: 'broken',
+          name: 'Broken FM',
+          url: 'not-a-stream',
+        );
+
+        await mount(tester, station);
+        await tester.tap(find.text('Play'));
+        await tester.pump();
+
+        verifyNever(radioPlayerMock.play(any));
+        expect(
+          find.text('This station does not have a valid stream URL.'),
+          findsOneWidget,
+        );
+
+        await tester.pump(const Duration(seconds: 3));
+        await tester.pumpAndSettle();
       },
     );
   });

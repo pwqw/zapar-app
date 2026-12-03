@@ -21,14 +21,14 @@ area, and where an upstream conflict belongs.
 | 6 | `feat/roles-visibility` | Role/ability mapping, visibility, verified badge, downloads, Plus hiding. | `06-roles-visibility.md` |
 | 7 | `feat/my-songs` | My-songs entry, cursor list, summary, queue, empty/error states. | `07-my-songs.md` |
 | 8 | `feat/welcome-message` | Welcome fetch, body/variables render, safe links, cache. | `08-welcome-message.md` |
-| 9 | `feat/radio-direct` | Radio URL, stream origins, now-playing, buffering/error. | layer page |
+| 9 | `feat/radio-direct` | Radio URL, stream origins, now-playing, buffering/error. | `09-radio-direct.md` |
 | 10 | `feat/i18n-coverage` | ARB audit, ES/EN, dates/numbers, errors, language selector. | layer page |
 | 11 | `feat/screenshots` | `integration_test/`, journeys, matrix, artifacts. | layer page |
 | 12 | `feat/trust-safety` | Report sheet, explicit label/filter, moderation state. | layer page |
 
 Layer pages live in `docs/zapar/features/` and are added with their layer. The folder has the base,
-logging, branding, consent, anonymous-session, Google Sign-In, roles/visibility, my-songs and
-welcome-message pages; each later layer adds `NN-<slug>.md`.
+logging, branding, consent, anonymous-session, Google Sign-In, roles/visibility, my-songs,
+welcome-message and radio-direct pages; each later layer adds `NN-<slug>.md`.
 
 ## 2. Platform files
 
