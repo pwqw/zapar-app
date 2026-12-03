@@ -76,17 +76,17 @@ class _LoginScreenState extends State<LoginScreen> with StreamSubscriber {
   }
 
   Future<void> showErrorDialog(BuildContext context, {String? message}) async {
+    final l10n = AppLocalizations.of(context);
+
     await showDialog(
       context: context,
       builder: (BuildContext context) => CupertinoAlertDialog(
-        title: const Text('Error'),
-        content: Text(
-          message ?? 'There was a problem logging in. Please try again.',
-        ),
+        title: Text(l10n.commonError),
+        content: Text(message ?? l10n.loginErrorGeneric),
         actions: <Widget>[
           CupertinoDialogAction(
             isDefaultAction: true,
-            child: const Text('OK'),
+            child: Text(l10n.commonOk),
             onPressed: () => Navigator.pop(context),
           ),
         ],
@@ -174,7 +174,7 @@ class _LoginScreenState extends State<LoginScreen> with StreamSubscriber {
       await showErrorDialog(
         context,
         message: error.response.statusCode == 401
-            ? 'Invalid email or password.'
+            ? AppLocalizations.of(context).loginInvalidCredentials
             : null,
       );
     } catch (error) {
@@ -219,8 +219,9 @@ class _LoginScreenState extends State<LoginScreen> with StreamSubscriber {
       if (!mounted) return;
       await showErrorDialog(
         context,
-        message:
-            error.response.statusCode == 401 ? 'Invalid login token.' : null,
+        message: error.response.statusCode == 401
+            ? AppLocalizations.of(context).loginInvalidToken
+            : null,
       );
     } catch (error) {
       if (!mounted) return;
@@ -239,122 +240,140 @@ class _LoginScreenState extends State<LoginScreen> with StreamSubscriber {
   Widget build(BuildContext context) {
     final branding = context.watch<BrandingProvider>();
     final welcomeMessage = context.watch<WelcomeMessageProvider>().message;
+    final l10n = AppLocalizations.of(context);
 
     String? requireValue(value) =>
-        value == null || value.isEmpty ? 'This field is required' : null;
+        value == null || value.isEmpty ? l10n.loginFieldRequired : null;
 
     return Scaffold(
-      body: GradientDecoratedContainer(
-        child: Center(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.symmetric(
-              horizontal: AppDimensions.hPadding,
-            ),
-            child: Form(
-              key: formKey,
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: <Widget>[
-                  ...[
-                    _logo(branding),
-                    Text(
-                      branding.displayName,
-                      textAlign: TextAlign.center,
-                      style: Theme.of(context).textTheme.headlineSmall,
-                    ),
-                    if (branding.description != null)
-                      Text(
-                        branding.description!,
-                        textAlign: TextAlign.center,
-                        style: const TextStyle(color: AppColors.muted),
-                      ),
-                    if (welcomeMessage != null && !welcomeMessage.isEmpty)
-                      WelcomeMessageView(message: welcomeMessage),
-                    TextFormField(
-                      keyboardType: TextInputType.url,
-                      autocorrect: false,
-                      autofillHints: null,
-                      onChanged: (value) => _host = value,
-                      onSaved: (value) => _host = value ?? '',
-                      decoration: InputDecoration(
-                        labelText: 'Host',
-                        hintText: 'https://zap.ar',
-                      ),
-                      controller: TextEditingController(text: _host),
-                      validator: requireValue,
-                    ),
-                    TextFormField(
-                      keyboardType: TextInputType.emailAddress,
-                      autocorrect: false,
-                      autofillHints: [AutofillHints.email],
-                      onChanged: (value) => _email = value,
-                      onSaved: (value) => _email = value ?? '',
-                      decoration: InputDecoration(
-                        labelText: 'Email',
-                        hintText: 'you@zap.ar',
-                      ),
-                      controller: TextEditingController(text: _email),
-                      validator: requireValue,
-                    ),
-                    TextFormField(
-                      obscureText: !_showPassword,
-                      keyboardType: TextInputType.visiblePassword,
-                      autofillHints: [AutofillHints.password],
-                      onChanged: (value) => _password = value,
-                      onSaved: (value) => _password = value ?? '',
-                      decoration: InputDecoration(
-                        labelText: 'Password',
-                        suffixIcon: IconButton(
-                          icon: Icon(
-                            _showPassword
-                                ? CupertinoIcons.eye_slash_fill
-                                : CupertinoIcons.eye_fill,
-                          ),
-                          onPressed: () {
-                            setState(() => _showPassword = !_showPassword);
-                          },
+      body: Stack(
+        children: [
+          GradientDecoratedContainer(
+            child: Center(
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: AppDimensions.hPadding,
+                ),
+                child: Form(
+                  key: formKey,
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: <Widget>[
+                      ...[
+                        _logo(branding),
+                        Text(
+                          branding.displayName,
+                          textAlign: TextAlign.center,
+                          style: Theme.of(context).textTheme.headlineSmall,
                         ),
-                      ),
-                      validator: requireValue,
-                    ),
-                    SizedBox(
-                      width: double.infinity,
-                      child: ElevatedButton(
-                        child: _authenticating
-                            ? const SpinKitThreeBounce(
-                                color: AppColors.onHighlight,
-                                size: 16,
-                              )
-                            : const Text('Log In'),
-                        onPressed: _authenticating ? null : attemptLogin,
-                      ),
-                    ),
-                    _authenticating
-                        ? SizedBox()
-                        : GoogleSignInButton(
-                            host: _host,
+                        if (branding.description != null)
+                          Text(
+                            branding.description!,
+                            textAlign: TextAlign.center,
+                            style: const TextStyle(color: AppColors.muted),
+                          ),
+                        if (welcomeMessage != null && !welcomeMessage.isEmpty)
+                          WelcomeMessageView(message: welcomeMessage),
+                        TextFormField(
+                          keyboardType: TextInputType.url,
+                          autocorrect: false,
+                          autofillHints: null,
+                          onChanged: (value) => _host = value,
+                          onSaved: (value) => _host = value ?? '',
+                          decoration: InputDecoration(
+                            labelText: l10n.loginHostLabel,
+                            hintText: l10n.loginHostHint,
+                          ),
+                          controller: TextEditingController(text: _host),
+                          validator: requireValue,
+                        ),
+                        TextFormField(
+                          keyboardType: TextInputType.emailAddress,
+                          autocorrect: false,
+                          autofillHints: [AutofillHints.email],
+                          onChanged: (value) => _email = value,
+                          onSaved: (value) => _email = value ?? '',
+                          decoration: InputDecoration(
+                            labelText: l10n.loginEmailLabel,
+                            hintText: l10n.loginEmailHint,
+                          ),
+                          controller: TextEditingController(text: _email),
+                          validator: requireValue,
+                        ),
+                        TextFormField(
+                          obscureText: !_showPassword,
+                          keyboardType: TextInputType.visiblePassword,
+                          autofillHints: [AutofillHints.password],
+                          onChanged: (value) => _password = value,
+                          onSaved: (value) => _password = value ?? '',
+                          decoration: InputDecoration(
+                            labelText: l10n.loginPasswordLabel,
+                            suffixIcon: IconButton(
+                              icon: Icon(
+                                _showPassword
+                                    ? CupertinoIcons.eye_slash_fill
+                                    : CupertinoIcons.eye_fill,
+                              ),
+                              onPressed: () {
+                                setState(() => _showPassword = !_showPassword);
+                              },
+                            ),
+                          ),
+                          validator: requireValue,
+                        ),
+                        SizedBox(
+                          width: double.infinity,
+                          child: ElevatedButton(
+                            child: _authenticating
+                                ? const SpinKitThreeBounce(
+                                    color: AppColors.onHighlight,
+                                    size: 16,
+                                  )
+                                : Text(l10n.loginSubmit),
+                            onPressed: _authenticating ? null : attemptLogin,
+                          ),
+                        ),
+                        _authenticating
+                            ? SizedBox()
+                            : GoogleSignInButton(
+                                host: _host,
+                                onAuthenticated: redirectToDataLoadingScreen,
+                              ),
+                        _authenticating
+                            ? SizedBox()
+                            : QrLoginButton(
+                                onResult: ({
+                                  required String host,
+                                  required String token,
+                                }) {
+                                  attemptLoginWithOtp(
+                                    host: host,
+                                    token: token,
+                                  );
+                                },
+                              ),
+                        if (!_authenticating)
+                          AnonymousLoginButton(
                             onAuthenticated: redirectToDataLoadingScreen,
                           ),
-                    _authenticating
-                        ? SizedBox()
-                        : QrLoginButton(
-                            onResult: ({
-                              required String host,
-                              required String token,
-                            }) {
-                              attemptLoginWithOtp(host: host, token: token);
-                            },
-                          ),
-                    if (!_authenticating)
-                      AnonymousLoginButton(
-                        onAuthenticated: redirectToDataLoadingScreen,
-                      ),
-                  ].expand((widget) => [widget, const SizedBox(height: 12)]),
-                ],
+                      ].expand(
+                          (widget) => [widget, const SizedBox(height: 12)]),
+                    ],
+                  ),
+                ),
               ),
             ),
           ),
-        ),
+          const SafeArea(
+            child: Align(
+              alignment: Alignment.topRight,
+              child: Padding(
+                padding: EdgeInsets.only(top: 8, right: 8),
+                child: LanguageButton(),
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }

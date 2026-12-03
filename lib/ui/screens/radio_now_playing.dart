@@ -149,7 +149,7 @@ class _RadioNowPlayingScreenState extends State<RadioNowPlayingScreen> {
                                   MarqueeText(
                                     text: radioPlayer.streamTitle != null
                                         ? station.name
-                                        : 'Radio',
+                                        : l10n.libraryRadio,
                                     style: const TextStyle(
                                       color: Colors.white70,
                                       fontSize: 18,
@@ -158,9 +158,9 @@ class _RadioNowPlayingScreenState extends State<RadioNowPlayingScreen> {
                                   const SizedBox(height: 16),
                                   // Live indicator
                                   if (radioPlayer.loading)
-                                    const Text(
-                                      'Connecting…',
-                                      style: TextStyle(
+                                    Text(
+                                      l10n.radioConnecting,
+                                      style: const TextStyle(
                                           color: Colors.white38, fontSize: 14),
                                     )
                                   else if (radioPlayer.playing)

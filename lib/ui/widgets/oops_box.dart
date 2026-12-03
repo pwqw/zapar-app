@@ -1,3 +1,4 @@
+import 'package:app/l10n/generated/app_localizations.dart';
 import 'package:app/providers/providers.dart';
 import 'package:app/ui/screens/screens.dart';
 import 'package:app/utils/route_state.dart';
@@ -22,6 +23,7 @@ class OopsBox extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final auth = context.watch<AuthProvider>();
+    final l10n = AppLocalizations.of(context);
 
     return Container(
       child: Center(
@@ -29,7 +31,7 @@ class OopsBox extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.center,
           children: <Widget>[
             Text(
-              'Oops!',
+              l10n.oopsTitle,
               style: Theme.of(context).textTheme.headlineSmall,
             ),
             Padding(
@@ -37,10 +39,7 @@ class OopsBox extends StatelessWidget {
               child: RichText(
                 textAlign: TextAlign.center,
                 text: TextSpan(
-                  text: message ??
-                      'The request cannot be completed. '
-                          'Please double-check if you are '
-                          'connected to the internet.',
+                  text: message ?? l10n.oopsMessage,
                 ),
               ),
             ),
@@ -52,7 +51,7 @@ class OopsBox extends StatelessWidget {
                     ElevatedButton(
                       key: retryButtonKey,
                       onPressed: onRetry,
-                      child: const Text('Retry'),
+                      child: Text(l10n.commonRetry),
                     ),
                   if (showLogOutButton)
                     TextButton(
@@ -68,9 +67,9 @@ class OopsBox extends StatelessWidget {
                           (_) => false,
                         );
                       },
-                      child: const Text(
-                        'Log Out',
-                        style: TextStyle(color: Colors.white60),
+                      child: Text(
+                        l10n.commonLogOut,
+                        style: const TextStyle(color: Colors.white60),
                       ),
                     ),
                 ])

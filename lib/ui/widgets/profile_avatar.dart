@@ -13,24 +13,27 @@ enum ProfileAvatarMenuItems {
   clearDownloads,
   logout,
   createAccount,
+  language,
 }
 
 class ProfileAvatar extends StatelessWidget {
   const ProfileAvatar({Key? key}) : super(key: key);
 
   void logout(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+
     showCupertinoDialog(
       context: context,
       builder: (BuildContext context) {
         return CupertinoAlertDialog(
-          title: const Text('Log out?'),
+          title: Text(l10n.profileLogOutTitle),
           actions: <Widget>[
             CupertinoDialogAction(
-              child: const Text('Cancel'),
+              child: Text(l10n.commonCancel),
               onPressed: () => Navigator.pop(context),
             ),
             CupertinoDialogAction(
-              child: const Text('Confirm'),
+              child: Text(l10n.commonConfirm),
               isDestructiveAction: true,
               onPressed: () async {
                 await context.read<AuthProvider>().logout();
@@ -95,17 +98,27 @@ class ProfileAvatar extends StatelessWidget {
                     icon: CupertinoIcons.person_add,
                     label: l10n.anonymousCreateAccount,
                   ),
+                  FrostedMenuItem(
+                    value: ProfileAvatarMenuItems.language,
+                    icon: CupertinoIcons.globe,
+                    label: l10n.languageTitle,
+                  ),
                 ]
-              : const <FrostedMenuItem<ProfileAvatarMenuItems>>[
+              : <FrostedMenuItem<ProfileAvatarMenuItems>>[
                   FrostedMenuItem(
                     value: ProfileAvatarMenuItems.clearDownloads,
                     icon: CupertinoIcons.cloud_download,
-                    label: 'Clear downloads',
+                    label: l10n.profileClearDownloads,
+                  ),
+                  FrostedMenuItem(
+                    value: ProfileAvatarMenuItems.language,
+                    icon: CupertinoIcons.globe,
+                    label: l10n.languageTitle,
                   ),
                   FrostedMenuItem(
                     value: ProfileAvatarMenuItems.logout,
                     icon: CupertinoIcons.square_arrow_right,
-                    label: 'Log out',
+                    label: l10n.profileLogOut,
                     destructive: true,
                   ),
                 ];
@@ -133,6 +146,9 @@ class ProfileAvatar extends StatelessWidget {
                 LoginScreen.routeName,
                 (_) => false,
               );
+              break;
+            case ProfileAvatarMenuItems.language:
+              showLanguageDialog(buttonContext);
               break;
             case null:
               break;

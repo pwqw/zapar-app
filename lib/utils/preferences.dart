@@ -50,3 +50,10 @@ AudioServiceRepeatMode get repeatMode {
 set volume(double volume) => _set('volume', volume);
 
 double get volume => _get<double>('volume') ?? 0.7;
+
+/// Language chosen by the user (`en` or `es`). `null` means follow the system.
+set locale(String? locale) => locale == null || locale == 'system'
+    ? _delete('locale')
+    : _set('locale', locale);
+
+String? get locale => _get<String>('locale');

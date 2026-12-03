@@ -1,6 +1,7 @@
 import 'package:app/app_state.dart';
 import 'package:app/constants/constants.dart';
 import 'package:app/enums.dart';
+import 'package:app/l10n/generated/app_localizations.dart';
 import 'package:app/models/models.dart';
 import 'package:app/providers/providers.dart';
 import 'package:app/ui/placeholders/placeholders.dart';
@@ -20,12 +21,12 @@ class AlbumInfoPane extends StatelessWidget {
         AppState.get('mode', AppMode.online) == AppMode.offline;
 
     if (inOfflineMode) {
-      return const Padding(
-        padding: EdgeInsets.symmetric(
+      return Padding(
+        padding: const EdgeInsets.symmetric(
           vertical: AppDimensions.hPadding,
         ),
         child: Text(
-          'No album information available.',
+          AppLocalizations.of(context).infoNoAlbumInfo,
           style: const TextStyle(color: Colors.white54),
         ),
       );
@@ -67,10 +68,10 @@ class AlbumInfoPane extends StatelessWidget {
               ),
             ),
             if (info.information.isEmpty)
-              const Padding(
+              Padding(
                 padding: const EdgeInsets.only(top: 16),
-                child: const Text(
-                  'No album information available.',
+                child: Text(
+                  AppLocalizations.of(context).infoNoAlbumInfo,
                   style: const TextStyle(color: Colors.white54),
                 ),
               )

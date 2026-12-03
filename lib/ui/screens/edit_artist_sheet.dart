@@ -1,3 +1,4 @@
+import 'package:app/l10n/generated/app_localizations.dart';
 import 'package:app/models/models.dart';
 import 'package:app/providers/providers.dart';
 import 'package:app/ui/widgets/widgets.dart';
@@ -10,11 +11,12 @@ Future<void> showEditArtistDialog(
 }) async {
   final nameController = TextEditingController(text: artist.name);
   final artistProvider = context.read<ArtistProvider>();
+  final l10n = AppLocalizations.of(context);
 
   await showFormSheet(
     context,
-    title: 'Edit Artist',
-    submitLabel: 'Save',
+    title: l10n.editArtistTitle,
+    submitLabel: l10n.commonSave,
     canSubmit: () => nameController.text.trim().isNotEmpty,
     onSubmit: (sheetContext) async {
       final name = nameController.text.trim();
@@ -24,13 +26,13 @@ Future<void> showEditArtistDialog(
         await artistProvider.update(artist, name: name);
         if (!sheetContext.mounted) return;
         Navigator.pop(sheetContext);
-        showOverlay(sheetContext, caption: 'Artist updated');
+        showOverlay(sheetContext, caption: l10n.artistUpdated);
       } catch (_) {
         if (!sheetContext.mounted) return;
         showOverlay(
           sheetContext,
-          caption: 'Error',
-          message: 'Could not update artist.',
+          caption: l10n.commonError,
+          message: l10n.artistUpdateError,
           icon: Icons.error_outline,
         );
       }
@@ -40,7 +42,7 @@ Future<void> showEditArtistDialog(
         children: [
           FormTextField(
             controller: nameController,
-            placeholder: 'Artist Name',
+            placeholder: l10n.artistNameField,
             autofocus: true,
             onChanged: (_) => setState(() {}),
           ),

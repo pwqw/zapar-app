@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
+import 'package:app/l10n/generated/app_localizations.dart';
 import 'package:app/models/models.dart';
 import 'package:app/ui/screens/info_sheet/info_sheet.dart';
 import 'package:app/utils/lrc_parser.dart';
@@ -137,11 +138,11 @@ class _LyricsPaneState extends State<LyricsPane> {
   @override
   Widget build(BuildContext context) {
     if (widget.song.lyrics.isEmpty) {
-      return const Padding(
-        padding: EdgeInsets.only(top: 16),
+      return Padding(
+        padding: const EdgeInsets.only(top: 16),
         child: Text(
-          'No lyrics available.',
-          style: TextStyle(color: Colors.white54),
+          AppLocalizations.of(context).infoNoLyrics,
+          style: const TextStyle(color: Colors.white54),
         ),
       );
     }

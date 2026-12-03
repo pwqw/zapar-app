@@ -7,7 +7,16 @@ import 'package:app/ui/theme_data.dart';
 import 'package:app/ui/widgets/widgets.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
+
+/// Resolves the app language: Spanish when the device or the user picked it,
+/// English for everything else.
+Locale resolveAppLocale(Locale? locale, Iterable<Locale> supportedLocales) {
+  if (locale != null && locale.languageCode == 'es') return const Locale('es');
+
+  return const Locale('en');
+}
 
 class App extends StatelessWidget {
   const App({Key? key}) : super(key: key);
@@ -16,6 +25,9 @@ class App extends StatelessWidget {
   Widget build(BuildContext context) {
     SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
 
+    final localeProvider = context.watch<LocaleProvider>();
+    Intl.defaultLocale = localeProvider.languageTag;
+
     return Material(
       color: Colors.transparent,
       child: GradientDecoratedContainer(
@@ -23,6 +35,8 @@ class App extends StatelessWidget {
           debugShowCheckedModeBanner: false,
           navigatorKey: AppRouter.navigatorKey,
           title: context.watch<BrandingProvider>().displayName,
+          locale: localeProvider.locale,
+          localeResolutionCallback: resolveAppLocale,
           theme: themeData(context),
           initialRoute: InitialScreen.routeName,
           routes: AppRouter.routes,

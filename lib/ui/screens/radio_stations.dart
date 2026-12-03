@@ -48,6 +48,8 @@ class _RadioStationsScreenState extends State<RadioStationsScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+
     return Scaffold(
       body: CupertinoTheme(
         data: const CupertinoThemeData(primaryColor: Colors.white),
@@ -63,7 +65,7 @@ class _RadioStationsScreenState extends State<RadioStationsScreen> {
                   slivers: [
                     CupertinoSliverNavigationBar(
                       backgroundColor: AppColors.staticScreenHeaderBackground,
-                      largeTitle: const LargeTitle(text: 'Radio'),
+                      largeTitle: LargeTitle(text: l10n.libraryRadio),
                     ),
                     if (_errored && stations.isEmpty)
                       SliverFillRemaining(
@@ -88,14 +90,16 @@ class _RadioStationsScreenState extends State<RadioStationsScreen> {
                               ),
                               const SizedBox(height: 16),
                               Text(
-                                'No radio stations',
+                                l10n.radioEmptyTitle,
                                 style:
                                     Theme.of(context).textTheme.headlineSmall,
                               ),
                               const SizedBox(height: 8),
-                              const Text(
-                                'No radio stations available.',
-                                style: TextStyle(color: Colors.white54),
+                              Text(
+                                l10n.radioEmptyHint,
+                                style: const TextStyle(
+                                  color: Colors.white54,
+                                ),
                               ),
                             ],
                           ),
@@ -157,13 +161,15 @@ class _RadioStationsScreenState extends State<RadioStationsScreen> {
   }
 
   Future<void> _playStation(RadioStation station) async {
+    final l10n = AppLocalizations.of(context);
+
     try {
       await context.read<RadioPlayerProvider>().play(station);
     } on RadioStreamException {
       if (mounted) {
         showOverlay(
           context,
-          caption: AppLocalizations.of(context).radioInvalidUrl,
+          caption: l10n.radioInvalidUrl,
           icon: CupertinoIcons.exclamationmark_triangle,
           iconColor: AppColors.danger,
         );
@@ -172,8 +178,8 @@ class _RadioStationsScreenState extends State<RadioStationsScreen> {
       if (mounted) {
         showOverlay(
           context,
-          caption: 'Error',
-          message: 'Could not play station.',
+          caption: l10n.commonError,
+          message: l10n.radioPlayError,
           icon: CupertinoIcons.exclamationmark_triangle,
         );
       }

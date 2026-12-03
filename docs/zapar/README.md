@@ -56,6 +56,7 @@ backend. `versionName` stays `2.2.10`; rebuilds increment `Y`.
 | [`features/07-my-songs.md`](features/07-my-songs.md) | The my-songs entry, cursor list, summary header, queue actions and empty/error/denied states. |
 | [`features/08-welcome-message.md`](features/08-welcome-message.md) | The server-owned login greeting: fetch, variables, safe links and per-process cache. |
 | [`features/09-radio-direct.md`](features/09-radio-direct.md) | Direct radio playback, now-playing polling, publishing permissions and the public label. |
+| [`features/10-i18n-coverage.md`](features/10-i18n-coverage.md) | Complete ES/EN strings, the language selector, locale-aware dates and numbers, and the English fallback. |
 | [`workflow.md`](workflow.md) | Layer model, anchors, where a change enters, rebuild, upstream sync and release. |
 | [`delivery.md`](delivery.md) | The ordered backlog of the app layers and the backend items C1–C6, with dependencies and gates. |
 | [`cross-repo.md`](cross-repo.md) | How to work in `../web`: access, rules, backups, gates, push and return. |
@@ -82,6 +83,8 @@ backend. `versionName` stays `2.2.10`; rebuilds increment `Y`.
 - **No commercial surface.** Plus upsells are hidden; `ui.plus_*` flags are read but not sold.
 - **A greeting from the server.** Login shows the installation welcome message with safe external
   links; an empty or failed fetch leaves the form untouched.
+- **Bilingual.** Spanish and English are complete and selectable; dates and counts follow the active
+  language and any other language falls back to English.
 - **A layer per capability.** Branding, consent, anonymous sessions, SSO, roles, my songs, welcome,
   radio, i18n, screenshots and trust and safety each have an owning anchor.
 

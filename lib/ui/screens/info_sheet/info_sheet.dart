@@ -1,4 +1,5 @@
 import 'package:app/constants/constants.dart';
+import 'package:app/l10n/generated/app_localizations.dart';
 import 'package:app/models/models.dart';
 import 'package:app/ui/screens/info_sheet/album_info_pane.dart';
 import 'package:app/ui/screens/info_sheet/artist_info_pane.dart';
@@ -24,6 +25,8 @@ class InfoSheet extends StatefulWidget {
 
 class _InfoSheetState extends State<InfoSheet> {
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+
     Widget wrapTabPane(Widget pane) {
       return FadingEdgeScrollView.fromSingleChildScrollView(
         gradientFractionOnStart: .3,
@@ -53,10 +56,11 @@ class _InfoSheetState extends State<InfoSheet> {
               elevation: 0,
               bottom: TabBar(
                 tabs: [
-                  if (widget.playable is Song) Tab(text: 'Lyrics'),
-                  if (widget.playable is Song) Tab(text: 'Artist'),
-                  if (widget.playable is Song) Tab(text: 'Album'),
-                  if (widget.playable is Episode) Tab(text: 'Description'),
+                  if (widget.playable is Song) Tab(text: l10n.infoLyrics),
+                  if (widget.playable is Song) Tab(text: l10n.sortArtist),
+                  if (widget.playable is Song) Tab(text: l10n.infoAlbum),
+                  if (widget.playable is Episode)
+                    Tab(text: l10n.infoDescription),
                 ],
               ),
             ),

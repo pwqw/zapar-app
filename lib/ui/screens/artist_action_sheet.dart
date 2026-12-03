@@ -1,3 +1,4 @@
+import 'package:app/l10n/generated/app_localizations.dart';
 import 'package:app/main.dart';
 import 'package:app/models/models.dart';
 import 'package:app/providers/providers.dart';
@@ -27,6 +28,7 @@ class _ArtistActionSheetState extends State<ArtistActionSheet> {
   Widget build(BuildContext context) {
     final artist = widget.artist;
     final artistProvider = context.read<ArtistProvider>();
+    final l10n = AppLocalizations.of(context);
     // Favoriting non-song entities only landed in koel 7.11.0.
     final showFavorite = Feature.favoriteEntities.isSupported();
 
@@ -76,8 +78,9 @@ class _ArtistActionSheetState extends State<ArtistActionSheet> {
                       children: [
                         if (showFavorite) ...[
                           PlayableQuickAction(
-                            label:
-                                artist.favorite ? 'Undo Favorite' : 'Favorite',
+                            label: artist.favorite
+                                ? l10n.commonUndoFavorite
+                                : l10n.commonFavorite,
                             icon: Icon(artist.favorite
                                 ? CupertinoIcons.star_fill
                                 : CupertinoIcons.star),
@@ -98,7 +101,7 @@ class _ArtistActionSheetState extends State<ArtistActionSheet> {
                           const PlayableQuickActionDivider(),
                         ],
                         PlayableQuickAction(
-                          label: 'Play All',
+                          label: l10n.commonPlayAll,
                           icon: const Icon(CupertinoIcons.play_fill),
                           onTap: () async {
                             Navigator.pop(context);
@@ -109,7 +112,7 @@ class _ArtistActionSheetState extends State<ArtistActionSheet> {
                         ),
                         const PlayableQuickActionDivider(),
                         PlayableQuickAction(
-                          label: 'Shuffle All',
+                          label: l10n.commonShuffleAll,
                           icon: const Icon(CupertinoIcons.shuffle),
                           onTap: () async {
                             Navigator.pop(context);
@@ -131,7 +134,7 @@ class _ArtistActionSheetState extends State<ArtistActionSheet> {
                   shrinkWrap: true,
                   children: <Widget>[
                     PlayableActionButton(
-                      text: 'Play Next',
+                      text: l10n.commonPlayNext,
                       icon: const Icon(
                         CupertinoIcons.arrow_right_circle_fill,
                         color: Colors.white30,
@@ -150,13 +153,13 @@ class _ArtistActionSheetState extends State<ArtistActionSheet> {
                         showOverlay(
                           context,
                           icon: CupertinoIcons.arrow_right_circle_fill,
-                          caption: 'Queued',
-                          message: 'To be played next.',
+                          caption: l10n.commonQueued,
+                          message: l10n.commonQueuedNext,
                         );
                       },
                     ),
                     PlayableActionButton(
-                      text: 'Play Last',
+                      text: l10n.commonPlayLast,
                       icon: const Icon(
                         CupertinoIcons.arrow_down_right_circle_fill,
                         color: Colors.white30,
@@ -170,15 +173,15 @@ class _ArtistActionSheetState extends State<ArtistActionSheet> {
                         showOverlay(
                           context,
                           icon: CupertinoIcons.arrow_down_right_circle_fill,
-                          caption: 'Queued',
-                          message: 'Queued to bottom.',
+                          caption: l10n.commonQueued,
+                          message: l10n.commonQueuedBottom,
                         );
                       },
                     ),
                     if (artist.canEdit) ...[
                       const Divider(indent: 16, endIndent: 16),
                       PlayableActionButton(
-                        text: 'Edit…',
+                        text: l10n.actionEdit,
                         icon: const Icon(
                           CupertinoIcons.pencil,
                           color: Colors.white30,

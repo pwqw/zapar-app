@@ -1,5 +1,7 @@
 import 'dart:async';
+import 'dart:ui';
 
+import 'package:app/l10n/generated/app_localizations.dart';
 import 'package:quick_actions/quick_actions.dart';
 
 /// Wraps the home-screen quick actions (long-press the app icon) and relays
@@ -55,34 +57,40 @@ class KoelQuickActions {
     return pending;
   }
 
-  Future<void> setShortcuts({String? recentSubtitle}) {
-    return _quickActions
-        .setShortcutItems(shortcutItems(recentSubtitle: recentSubtitle));
+  Future<void> setShortcuts({String? recentSubtitle, String locale = 'en'}) {
+    return _quickActions.setShortcutItems(
+      shortcutItems(recentSubtitle: recentSubtitle, locale: locale),
+    );
   }
 
   /// The shortcut items to expose. "Play Most Recent" is only offered when
   /// there is a recent track to describe.
-  static List<ShortcutItem> shortcutItems({String? recentSubtitle}) {
+  static List<ShortcutItem> shortcutItems({
+    String? recentSubtitle,
+    String locale = 'en',
+  }) {
+    final l10n = lookupAppLocalizations(Locale(locale));
+
     return [
-      const ShortcutItem(
+      ShortcutItem(
         type: search,
-        localizedTitle: 'Search',
+        localizedTitle: l10n.commonSearch,
         icon: 'quick_action_search',
       ),
-      const ShortcutItem(
+      ShortcutItem(
         type: playFavorites,
-        localizedTitle: 'Play Favorite Songs',
+        localizedTitle: l10n.quickActionsPlayFavorites,
         icon: 'quick_action_favorites',
       ),
-      const ShortcutItem(
+      ShortcutItem(
         type: playDownloaded,
-        localizedTitle: 'Play Downloaded',
+        localizedTitle: l10n.quickActionsPlayDownloaded,
         icon: 'quick_action_download',
       ),
       if (recentSubtitle != null && recentSubtitle.isNotEmpty)
         ShortcutItem(
           type: playRecent,
-          localizedTitle: 'Play Most Recent',
+          localizedTitle: l10n.quickActionsPlayRecent,
           localizedSubtitle: recentSubtitle,
           icon: 'quick_action_recent',
         ),

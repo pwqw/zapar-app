@@ -1,3 +1,4 @@
+import 'package:app/l10n/generated/app_localizations.dart';
 import 'package:app/models/models.dart';
 import 'package:app/providers/providers.dart';
 import 'package:app/ui/widgets/widgets.dart';
@@ -14,12 +15,13 @@ Future<void> showEditPlaylistDialog(
   final playlistProvider = context.read<PlaylistProvider>();
   final folderProvider = context.read<PlaylistFolderProvider>();
   final folders = folderProvider.folders;
+  final l10n = AppLocalizations.of(context);
   String? selectedFolderId = playlist.folderId;
 
   await showFormSheet(
     context,
-    title: 'Edit Playlist',
-    submitLabel: 'Save',
+    title: l10n.playlistsEditTitle,
+    submitLabel: l10n.commonSave,
     canSubmit: () => nameController.text.trim().isNotEmpty,
     onSubmit: (sheetContext) async {
       final name = nameController.text.trim();
@@ -34,13 +36,13 @@ Future<void> showEditPlaylistDialog(
         );
         if (!sheetContext.mounted) return;
         Navigator.pop(sheetContext);
-        showOverlay(sheetContext, caption: 'Playlist updated');
+        showOverlay(sheetContext, caption: l10n.playlistsUpdated);
       } catch (_) {
         if (!sheetContext.mounted) return;
         showOverlay(
           sheetContext,
-          caption: 'Error',
-          message: 'Could not update playlist.',
+          caption: l10n.commonError,
+          message: l10n.playlistsUpdateError,
           icon: Icons.error_outline,
         );
       }
@@ -50,14 +52,14 @@ Future<void> showEditPlaylistDialog(
         children: [
           FormTextField(
             controller: nameController,
-            placeholder: 'Playlist Name',
+            placeholder: l10n.playlistsNameField,
             autofocus: true,
             onChanged: (_) => setState(() {}),
           ),
           const SizedBox(height: 8),
           FormTextField(
             controller: descController,
-            placeholder: 'Description (optional)',
+            placeholder: l10n.playlistsDescriptionField,
             maxLines: 2,
           ),
           if (folders.isNotEmpty) ...[
@@ -66,13 +68,13 @@ Future<void> showEditPlaylistDialog(
               value: selectedFolderId,
               items: [null, ...folders.map((f) => f.id)],
               labelBuilder: (id) {
-                if (id == null) return 'No folder';
+                if (id == null) return l10n.playlistsNoFolder;
                 final folder = folders
                     .cast<dynamic>()
                     .firstWhere((f) => f.id == id, orElse: () => null);
-                return folder?.name ?? 'No folder';
+                return folder?.name ?? l10n.playlistsNoFolder;
               },
-              placeholder: 'No folder',
+              placeholder: l10n.playlistsNoFolder,
               onChanged: (id) => setState(() => selectedFolderId = id),
             ),
           ],

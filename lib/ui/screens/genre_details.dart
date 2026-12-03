@@ -1,6 +1,7 @@
 import 'package:app/app_state.dart';
 import 'package:app/enums.dart';
 import 'package:app/extensions/extensions.dart';
+import 'package:app/l10n/generated/app_localizations.dart';
 import 'package:app/models/models.dart';
 import 'package:app/providers/providers.dart';
 import 'package:app/ui/placeholders/placeholders.dart';
@@ -152,8 +153,9 @@ class _GenreDetailsScreenState extends State<GenreDetailsScreen> {
                   controller: _scrollController,
                   slivers: <Widget>[
                     AppBar(
-                      headingText:
-                          _genre.name.isEmpty ? 'Unknown Genre' : _genre.name,
+                      headingText: _genre.name.isEmpty
+                          ? AppLocalizations.of(context).genresUnknown
+                          : _genre.name,
                       backgroundImage: backgroundImageFromPlayables(_songs),
                       actions: [
                         SortButton(
