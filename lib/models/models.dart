@@ -7,6 +7,7 @@ export 'episode.dart';
 export 'genre.dart';
 export 'google_sign_in.dart';
 export 'interaction.dart';
+export 'my_songs_summary.dart';
 export 'playable.dart';
 export 'playlist.dart';
 export 'playlist_folder.dart';

@@ -155,6 +155,22 @@
         "l10n"
       ],
       "note": "Mapea rol y abilities del perfil, respeta la visibilidad de cada recurso, publica y privatiza canciones sin recargar, marca la cuenta verificada y corta las descargas cuando la instalación o la sesión anónima no las permiten; nunca vende Plus."
+    },
+    {
+      "index": 7,
+      "ref": "feat/my-songs",
+      "state": "delivered",
+      "pages": [
+        "docs/zapar/features/07-my-songs.md"
+      ],
+      "requires": [
+        "app-providers",
+        "api-client",
+        "audio-engine",
+        "l10n",
+        "router"
+      ],
+      "note": "Entrada «Mis canciones» solo para cuentas con la ability manage songs y sesión no anónima, lista paginada por cursor contra /api/my-songs, encabezado con el resumen del servidor, cola completa y estados de carga, vacío, error y denegado; no crea endpoints ni deriva la propiedad en el cliente."
     }
   ]
 }

@@ -10,6 +10,7 @@ export 'favorite_provider.dart';
 export 'genre_provider.dart';
 export 'interaction_provider.dart';
 export 'media_info_provider.dart';
+export 'my_songs_provider.dart';
 export 'overview_provider.dart';
 export 'playable_list_screen_provider.dart';
 export 'playable_provider.dart';
