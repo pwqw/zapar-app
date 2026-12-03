@@ -231,6 +231,7 @@ class _ConsentScreenState extends State<ConsentScreen> {
                   ],
                   const SizedBox(height: 24),
                   ElevatedButton(
+                    key: const ValueKey('consent-accept'),
                     onPressed: canAccept ? _accept : null,
                     child: _accepting
                         ? const SizedBox(

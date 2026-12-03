@@ -28,6 +28,7 @@ class LibraryScreen extends StatelessWidget {
       context: context,
       tiles: <Widget>[
         LibraryMenuItem(
+          key: const ValueKey('library-songs'),
           icon: CupertinoIcons.music_note,
           label: l10n.librarySongs,
           onTap: () => Navigator.of(context).push(CupertinoPageRoute(
@@ -95,6 +96,7 @@ class LibraryScreen extends StatelessWidget {
           ),
         if (Feature.radioStations.isSupported())
           LibraryMenuItem(
+            key: const ValueKey('library-radio'),
             icon: CupertinoIcons.antenna_radiowaves_left_right,
             label: l10n.libraryRadio,
             onTap: () => Navigator.of(context).push(CupertinoPageRoute(

@@ -82,10 +82,15 @@ stays human.
 
 ## 5. Screenshots
 
-- Journeys: login, home, library, player, radio and consent.
+- Journeys: `integration_test/screenshot_journey_test.dart` captures `01-login`, `02-home`,
+  `03-library`, `04-player`, `05-radio` and `06-consent`.
+- Driver: `test_driver/integration_test.dart` writes `integration_test/screenshots/<form-factor>-<name>.png`.
 - Matrix: `phone`, `tablet7`, `tablet10`, on emulator API 34.
-- Tool: `flutter drive` with the integration test in `integration_test/`.
-- Output: workflow artifacts; the base layer wires the job, layer 11 owns the journeys.
+- Tool: `flutter drive` with `--dart-define-from-file=screenshot_defines.json`. The defines are the
+  form factor, `SCREENSHOT_MODE`, `SCREENSHOT_WITH_BACKEND` and the `KOEL_*` secrets.
+- Output: workflow artifacts; each job fails when no PNG exists.
+- The journey is tolerant: a failed sign-in or an absent consent screen still yields the states the
+  app shows. Keys, not literals, drive every step.
 - No local emulator is expected. Do not claim a screenshot gate from a static widget test.
 
 ## 6. What does not run locally

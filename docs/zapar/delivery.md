@@ -10,8 +10,8 @@ it are merged and its backend item (if any) is available.
 
 ## 1. Status
 
-Status as of 2026-12-03, in this checkout (`main` = the i18n layer, anchored at
-`feat/i18n-coverage`):
+Status as of 2026-12-03, in this checkout (`main` = the screenshots layer, anchored at
+`feat/screenshots`):
 
 | Item | Repo | Status |
 |---|---|---|
@@ -27,7 +27,9 @@ Status as of 2026-12-03, in this checkout (`main` = the i18n layer, anchored at
 | Layer 8 `feat/welcome-message` | `app` | Done: login greeting, variables, safe links and per-process cache. |
 | Layer 9 `feat/radio-direct` | `app` | Done: direct stream URL, now-playing polling and publish permissions. |
 | Layer 10 `feat/i18n-coverage` | `app` | Done: complete ES/EN, locale provider, language selector, regional dates and English fallback. |
-| Layers 11–12 | `app` | Pending. |
+| Layer 11 `feat/screenshots` | `app` | Done: CI-only screenshot journeys, driver, stable keys and `ready: true`. |
+| Layer 12 `feat/trust-safety` | `app` | Pending; release 2. |
+| Release 1 `zapar_v2.2.10-1` | `app` | Ready to tag: `release/version.json` has `ready: true`; the agent creates the tag when the remote is reachable. |
 | C1 Google mobile SSO | `web` | Done: `POST /api/me/google` and `/consent` in `web main` @ `88e0cf300`. |
 | C2 Age 13+ | `web` | **Discarded.** No age verification, no `web` rewrite; the app uses `{terms, privacy}` only. |
 | C3 Reports | `web` | Release 2 / post-release. |
@@ -76,7 +78,7 @@ stays out of the release; the human decides the deployment.
 | 8 | `feat/welcome-message` | Configurable greeting on login | 2, 3 | Existing endpoint | Done |
 | 9 | `feat/radio-direct` | Play radio directly from its host | Base | Existing fields | Done |
 | 10 | `feat/i18n-coverage` | Full ES/EN coverage | 1–9 | None | Done |
-| 11 | `feat/screenshots` | Repeatable visual verification in CI | 1–10 | None | Pending |
+| 11 | `feat/screenshots` | Repeatable visual verification in CI | 1–10 | None | Done |
 | 12 | `feat/trust-safety` | Report, label explicit content, show moderation | 1–11, C3–C5 | **C3–C5** | Release 2 |
 
 ### Layer gates

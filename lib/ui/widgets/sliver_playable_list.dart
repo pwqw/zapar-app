@@ -74,6 +74,7 @@ class SliverPlayableList extends StatelessWidget {
                     : null,
                 key: ValueKey(playables[index]),
                 child: PlayableRow(
+                  key: ValueKey('playable-${playables[index].id}'),
                   playable: playables[index],
                   listContext: listContext,
                 ),

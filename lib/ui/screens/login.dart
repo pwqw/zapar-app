@@ -275,6 +275,7 @@ class _LoginScreenState extends State<LoginScreen> with StreamSubscriber {
                         if (welcomeMessage != null && !welcomeMessage.isEmpty)
                           WelcomeMessageView(message: welcomeMessage),
                         TextFormField(
+                          key: const ValueKey('login-host'),
                           keyboardType: TextInputType.url,
                           autocorrect: false,
                           autofillHints: null,
@@ -288,6 +289,7 @@ class _LoginScreenState extends State<LoginScreen> with StreamSubscriber {
                           validator: requireValue,
                         ),
                         TextFormField(
+                          key: const ValueKey('login-email'),
                           keyboardType: TextInputType.emailAddress,
                           autocorrect: false,
                           autofillHints: [AutofillHints.email],
@@ -301,6 +303,7 @@ class _LoginScreenState extends State<LoginScreen> with StreamSubscriber {
                           validator: requireValue,
                         ),
                         TextFormField(
+                          key: const ValueKey('login-password'),
                           obscureText: !_showPassword,
                           keyboardType: TextInputType.visiblePassword,
                           autofillHints: [AutofillHints.password],
@@ -324,6 +327,7 @@ class _LoginScreenState extends State<LoginScreen> with StreamSubscriber {
                         SizedBox(
                           width: double.infinity,
                           child: ElevatedButton(
+                            key: const ValueKey('login-submit'),
                             child: _authenticating
                                 ? const SpinKitThreeBounce(
                                     color: AppColors.onHighlight,

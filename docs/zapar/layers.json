@@ -592,6 +592,48 @@
           "lib/l10n/app_es.arb"
         ]
       }
+    },
+    {
+      "index": 11,
+      "ref": "feat/screenshots",
+      "counts": {
+        "paths": 19,
+        "added": 555,
+        "deleted": 13
+      },
+      "conflictSurface": 180,
+      "deletedAtTip": 0,
+      "seamsTouched": [
+        "docs",
+        "release-version"
+      ],
+      "paths": {
+        "module": [
+          "docs/zapar/features/11-screenshots.md",
+          "integration_test/screenshot_journey_test.dart",
+          "test_driver/integration_test.dart"
+        ],
+        "central": [
+          ".gitignore",
+          "README.md",
+          "docs/zapar/README.md",
+          "docs/zapar/delivery.md",
+          "docs/zapar/mapping.md",
+          "docs/zapar/testing.md",
+          "lib/ui/screens/consent_screen.dart",
+          "lib/ui/screens/library.dart",
+          "lib/ui/screens/login.dart",
+          "lib/ui/screens/main.dart",
+          "lib/ui/screens/radio_stations.dart",
+          "lib/ui/widgets/mini_player.dart",
+          "lib/ui/widgets/simple_playable_list.dart",
+          "lib/ui/widgets/sliver_playable_list.dart",
+          "pubspec.yaml"
+        ],
+        "seam": [
+          "release/version.json"
+        ]
+      }
     }
   ]
 }

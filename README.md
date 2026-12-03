@@ -9,7 +9,9 @@ This tree is the Zapar Player client for the Zapar platform (fork of `koel/playe
 Sign-In with first-time consent and the existing two-factor challenge, and a role-aware layer that
 respects per-resource visibility, verified badges and download policy without ever selling Plus. The
 backend contract and the layer stack live in [`docs/zapar/`](docs/zapar/); the app consumes
-`https://zap.ar` and never gains server-side policy.
+`https://zap.ar` and never gains server-side policy. CI captures login, home, library, radio, player
+and consent on three form factors; see
+[the screenshot journeys](docs/zapar/features/11-screenshots.md).
 
 The mobile app for Koel, which provides a complete mobile app experience and doesn't have the 
 [limitations](https://docs.koel.dev/#mobile-support-and-limitation) of the mobile web version. 

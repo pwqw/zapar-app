@@ -213,6 +213,7 @@ class _MiniPlayerState extends State<MiniPlayer> with StreamSubscriber {
 
     return _buildShell(
       content: InkWell(
+        key: const ValueKey('mini-player'),
         onTap: () => widget.router.openNowPlayingScreen(context),
         child: Column(
           children: [
