@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:app/app_state.dart';
+import 'package:app/constants/constants.dart';
 import 'package:app/mixins/stream_subscriber.dart';
 import 'package:app/models/models.dart';
 import 'package:app/utils/api_request.dart';
@@ -12,6 +13,8 @@ class AuthProvider with StreamSubscriber {
   User get authUser => _authUser!;
 
   User? get maybeAuthUser => _authUser;
+
+  bool get isAnonymous => _authUser?.isAnonymous ?? false;
 
   static final _userLoggedIn = StreamController<User>.broadcast();
   static final userLoggedInStream = _userLoggedIn.stream;
@@ -73,6 +76,35 @@ class AuthProvider with StreamSubscriber {
     _storeCompositeToken(await post('me/otp', data: loginData));
   }
 
+  /// Creates an account-less session. The server owns the localized display
+  /// name; a missing `user` in the response falls back to a single `GET me`.
+  Future<void> loginAnonymously({
+    required bool terms,
+    required bool privacy,
+    required String locale,
+  }) async {
+    if (preferences.storage.read('hostUrl') == null) {
+      preferences.host = AppStrings.defaultHost;
+    }
+
+    final response = await post(
+      'me/anonymous',
+      data: {'terms': terms, 'privacy': privacy, 'locale': locale},
+    );
+
+    _storeCompositeToken(response);
+
+    final rawUser = response is Map ? response['user'] : null;
+    if (rawUser is Map) {
+      final user = User.fromJson(Map<String, dynamic>.from(rawUser));
+      _authUser = user;
+      _userLoggedIn.add(user);
+      return;
+    }
+
+    await tryGetAuthUser();
+  }
+
   void _storeCompositeToken(dynamic response) {
     preferences.apiToken = response['token'];
     preferences.audioToken = response['audio-token'];
@@ -98,6 +130,13 @@ class AuthProvider with StreamSubscriber {
       await delete('me');
     } catch (_) {}
 
+    clearSession();
+  }
+
+  /// Drops the local session without calling `DELETE me`. Used when the server
+  /// already invalidated the session, so the request would only fail again.
+  void clearSession() {
+    _authUser = null;
     _userLoggedOut.add(null);
   }
 }
