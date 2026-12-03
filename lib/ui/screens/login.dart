@@ -154,8 +154,11 @@ class _LoginScreenState extends State<LoginScreen> with StreamSubscriber {
 
     try {
       _host = standardizeHost(_host);
-      final challenge =
-          await _auth.login(host: _host, email: _email, password: _password);
+      final challenge = await _auth.login(
+        host: _host,
+        email: _email,
+        password: _password,
+      );
       if (!mounted) return;
 
       if (challenge != null) {
@@ -188,13 +191,15 @@ class _LoginScreenState extends State<LoginScreen> with StreamSubscriber {
   }
 
   void _gotoTwoFactorChallenge(TwoFactorChallenge challenge) {
-    Navigator.of(context).push(CupertinoPageRoute(
-      builder: (_) => TwoFactorChallengeScreen(
-        host: _host,
-        email: _email,
-        loginToken: challenge.loginToken,
+    Navigator.of(context).push(
+      CupertinoPageRoute(
+        builder: (_) => TwoFactorChallengeScreen(
+          host: _host,
+          email: _email,
+          loginToken: challenge.loginToken,
+        ),
       ),
-    ));
+    );
   }
 
   Future<void> attemptLoginWithOtp({
@@ -320,6 +325,12 @@ class _LoginScreenState extends State<LoginScreen> with StreamSubscriber {
                         onPressed: _authenticating ? null : attemptLogin,
                       ),
                     ),
+                    _authenticating
+                        ? SizedBox()
+                        : GoogleSignInButton(
+                            host: _host,
+                            onAuthenticated: redirectToDataLoadingScreen,
+                          ),
                     _authenticating
                         ? SizedBox()
                         : QrLoginButton(

@@ -2,6 +2,14 @@
 
 ![Project banner with app screenshots](https://user-images.githubusercontent.com/8056274/126907246-9fa5c3c7-6bf1-4733-b36b-7b35d2db0bf6.jpg)
 
+## Zapar Player
+
+This tree is the Zapar Player client for the Zapar platform (fork of `koel/player`, published as
+`ar.zap.app`). It adds Zapar branding, a terms/privacy gate, account-less listening and Android Google
+Sign-In with first-time consent and the existing two-factor challenge. The backend contract and the
+layer stack live in [`docs/zapar/`](docs/zapar/); the app consumes `https://zap.ar` and never gains
+server-side policy.
+
 The mobile app for Koel, which provides a complete mobile app experience and doesn't have the 
 [limitations](https://docs.koel.dev/#mobile-support-and-limitation) of the mobile web version. 
 Supports both iOS and Android.

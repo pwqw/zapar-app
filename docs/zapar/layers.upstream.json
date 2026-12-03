@@ -126,6 +126,21 @@
         "l10n"
       ],
       "note": "Escucha sin cuenta con consentimiento terms/privacy, nombre localizado por el servidor, expiración global de sesión y restricciones de solo lectura."
+    },
+    {
+      "index": 5,
+      "ref": "feat/google-sso",
+      "state": "delivered",
+      "pages": [
+        "docs/zapar/features/05-google-sso.md"
+      ],
+      "requires": [
+        "api-client",
+        "app-providers",
+        "l10n",
+        "platform-compat"
+      ],
+      "note": "Google Sign-In solo en Android con el ID token como credencial: servicio memoizado sobre el plugin, intercambio público sin bearer, consentimiento de primera vez con avatares y links legales resueltos contra el host, y rama de two-factor reutilizando la pantalla existente."
     }
   ]
 }

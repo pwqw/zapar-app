@@ -5,6 +5,7 @@ export 'consent_config.dart';
 export 'consent_status.dart';
 export 'episode.dart';
 export 'genre.dart';
+export 'google_sign_in.dart';
 export 'interaction.dart';
 export 'playable.dart';
 export 'playlist.dart';

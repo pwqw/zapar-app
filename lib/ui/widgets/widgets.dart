@@ -10,6 +10,8 @@ export 'form_sheet.dart';
 export 'frosted_context_menu.dart';
 export 'frosted_glass_background.dart';
 export 'gradient_decorated_container.dart';
+export 'google_consent_dialog.dart';
+export 'google_sign_in_button.dart';
 export 'horizontal_card_scroller.dart';
 export 'marquee_text.dart';
 export 'message_overlay.dart';

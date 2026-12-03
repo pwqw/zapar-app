@@ -17,7 +17,7 @@ area, and where an upstream conflict belongs.
 | 2 | `feat/branding` | Name, palette, icons, splash, notification channel, PWA, login look. | `02-branding.md` |
 | 3 | `feat/legal-consent` | Consent provider, blocking dialog/screen, 403 handling, legal links. | `03-legal-consent.md` |
 | 4 | `feat/anonymous-sessions` | Anonymous entry, locale name, expiry, restrictions, upgrade to login. | `04-anonymous-sessions.md` |
-| 5 | `feat/google-sso` | `google_sign_in`, token exchange, consent screen, avatar, errors. | layer page |
+| 5 | `feat/google-sso` | `google_sign_in`, token exchange, consent screen, avatar, errors. | `05-google-sso.md` |
 | 6 | `feat/roles-visibility` | Role/ability mapping, visibility, verified badge, downloads, Plus hiding. | layer page |
 | 7 | `feat/my-songs` | My-songs entry, cursor list, summary, queue, empty/error states. | layer page |
 | 8 | `feat/welcome-message` | Welcome fetch, body/variables render, safe links, cache. | layer page |
@@ -27,7 +27,8 @@ area, and where an upstream conflict belongs.
 | 12 | `feat/trust-safety` | Report sheet, explicit label/filter, moderation state. | layer page |
 
 Layer pages live in `docs/zapar/features/` and are added with their layer. The folder has the base,
-logging, branding, consent and anonymous-session pages; each later layer adds `NN-<slug>.md`.
+logging, branding, consent, anonymous-session and Google Sign-In pages; each later layer adds
+`NN-<slug>.md`.
 
 ## 2. Platform files
 
@@ -80,7 +81,7 @@ resolves the conflict and the later layers inherit the result.
 | `lib/main.dart` | Provider and audio bootstrap | `base/zapar`; a layer that registers a provider |
 | `lib/router.dart` | Route table | `base/zapar`; the layer that adds the screen |
 | `lib/app_providers.dart` | Provider tree | `base/zapar`; the layer that adds the provider |
-| `lib/utils/api_request.dart` | Client, headers, error decode | `base/zapar`; logging adds the hook, consent the 403 gate, anonymous sessions the 401 expiry hook |
+| `lib/utils/api_request.dart` | Client, headers, error decode | `base/zapar`; logging adds the hook, consent the 403 gate, anonymous sessions the 401 expiry hook, Google SSO the `authenticated` flag |
 | `lib/audio_handler.dart` | Playback service | `base/zapar`; radio layer if it changes stream behavior |
 | `lib/ui/theme_data.dart`, `lib/constants/colors.dart` | Theme tokens | `base/zapar`; branding |
 | `lib/l10n/`, `l10n.yaml` | ARB keys and generated localization | `base/zapar`; layer 10 |

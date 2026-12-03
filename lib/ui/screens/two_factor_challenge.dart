@@ -21,7 +21,7 @@ class TwoFactorChallengeScreen extends StatefulWidget {
   const TwoFactorChallengeScreen({
     Key? key,
     required this.host,
-    required this.email,
+    this.email = '',
     required this.loginToken,
   }) : super(key: key);
 
@@ -102,9 +102,11 @@ class _TwoFactorChallengeScreenState extends State<TwoFactorChallengeScreen> {
 
     if (successful && mounted) {
       preferences.host = widget.host;
-      preferences.userEmail = widget.email;
-      Navigator.of(context, rootNavigator: true)
-          .pushReplacementNamed(DataLoadingScreen.routeName);
+      if (widget.email.isNotEmpty) preferences.userEmail = widget.email;
+      Navigator.of(
+        context,
+        rootNavigator: true,
+      ).pushReplacementNamed(DataLoadingScreen.routeName);
     }
   }
 
@@ -213,9 +215,7 @@ class _TwoFactorChallengeScreenState extends State<TwoFactorChallengeScreen> {
         inputFormatters: [_UpperCaseFormatter()],
         onChanged: (value) => _code = value,
         onSubmitted: (_) => verify(),
-        decoration: const InputDecoration(
-          hintText: 'Recovery code',
-        ),
+        decoration: const InputDecoration(hintText: 'Recovery code'),
       ),
     ];
   }
