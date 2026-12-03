@@ -7,10 +7,14 @@ import 'package:flutter/material.dart';
 class AppRouter {
   const AppRouter();
 
+  static final GlobalKey<NavigatorState> navigatorKey =
+      GlobalKey<NavigatorState>();
+
   static Map<String, Widget Function(BuildContext)> routes = {
     InitialScreen.routeName: (_) => const InitialScreen(),
     NoConnectionScreen.routeName: (_) => const NoConnectionScreen(),
     LoginScreen.routeName: (_) => const LoginScreen(),
+    ConsentScreen.routeName: (_) => const ConsentScreen(),
     MainScreen.routeName: (_) => const MainScreen(),
     HomeScreen.routeName: (_) => const HomeScreen(),
     SearchScreen.routeName: (_) => const SearchScreen(),
