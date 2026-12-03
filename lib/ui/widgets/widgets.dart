@@ -45,3 +45,4 @@ export 'spinner.dart';
 export 'swipe_to_queue_dismissible.dart';
 export 'typography.dart';
 export 'verified_badge.dart';
+export 'welcome_message_view.dart';
