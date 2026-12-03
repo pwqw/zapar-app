@@ -54,19 +54,21 @@ class CapturingClient {
 
   late final MockClient client = MockClient((request) async {
     final raw = request.body;
-    requests.add(CapturedRequest(
-      method: request.method,
-      url: request.url.toString(),
-      // Lowercase keys: http's internal request.headers is
-      // case-insensitive, but a plain Map<String, String> copy isn't
-      // — normalise so test lookups don't depend on the package's
-      // storage casing.
-      headers: {
-        for (final entry in request.headers.entries)
-          entry.key.toLowerCase(): entry.value,
-      },
-      rawBody: raw,
-    ));
+    requests.add(
+      CapturedRequest(
+        method: request.method,
+        url: request.url.toString(),
+        // Lowercase keys: http's internal request.headers is
+        // case-insensitive, but a plain Map<String, String> copy isn't
+        // — normalise so test lookups don't depend on the package's
+        // storage casing.
+        headers: {
+          for (final entry in request.headers.entries)
+            entry.key.toLowerCase(): entry.value,
+        },
+        rawBody: raw,
+      ),
+    );
     return Http.Response(_body, _status);
   });
 

@@ -17,21 +17,21 @@ class _ProgressBarState extends State<ProgressBar> with StreamSubscriber {
   var _position = Duration.zero;
   var _shouldAutoUpdatePosition = true;
 
-  final timeStampStyle = const TextStyle(
-    fontSize: 12,
-    color: Colors.white54,
-  );
+  final timeStampStyle = const TextStyle(fontSize: 12, color: Colors.white54);
 
   @override
   void initState() {
     super.initState();
 
     setState(
-        () => _duration = Duration(seconds: widget.playable.length.toInt()));
+      () => _duration = Duration(seconds: widget.playable.length.toInt()),
+    );
 
-    subscribe(audioHandler.player.positionStream.listen((position) {
-      if (_shouldAutoUpdatePosition) setState(() => _position = position);
-    }));
+    subscribe(
+      audioHandler.player.positionStream.listen((position) {
+        if (_shouldAutoUpdatePosition) setState(() => _position = position);
+      }),
+    );
   }
 
   /// Since this widget is rendered inside NowPlayingScreen, change to current
@@ -43,7 +43,8 @@ class _ProgressBarState extends State<ProgressBar> with StreamSubscriber {
   void didUpdateWidget(covariant ProgressBar oldWidget) {
     super.didUpdateWidget(oldWidget);
     setState(
-        () => _duration = Duration(seconds: widget.playable.length.toInt()));
+      () => _duration = Duration(seconds: widget.playable.length.toInt()),
+    );
   }
 
   @override

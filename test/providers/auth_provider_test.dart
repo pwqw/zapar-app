@@ -23,61 +23,70 @@ void main() {
   tearDown(tearDownApiTest);
 
   group('login', () {
-    test('stores the composite token and returns null on a normal login',
-        () async {
-      client.willReturn(json: {'token': 'api-tok', 'audio-token': 'aud-tok'});
+    test(
+      'stores the composite token and returns null on a normal login',
+      () async {
+        client.willReturn(json: {'token': 'api-tok', 'audio-token': 'aud-tok'});
 
-      final challenge = await auth.login(
-        host: 'https://koel.test',
-        email: 'user@koel.test',
-        password: 'secret',
-      );
+        final challenge = await auth.login(
+          host: 'https://koel.test',
+          email: 'user@koel.test',
+          password: 'secret',
+        );
 
-      expect(challenge, isNull);
-      expect(preferences.apiToken, 'api-tok');
-      expect(preferences.audioToken, 'aud-tok');
+        expect(challenge, isNull);
+        expect(preferences.apiToken, 'api-tok');
+        expect(preferences.audioToken, 'aud-tok');
 
-      final request = client.requests.single;
-      expect(request.url, 'https://koel.test/api/me');
-      expect(request.method, 'POST');
-      expect(request.jsonBody, {'email': 'user@koel.test', 'password': 'secret'});
-    });
+        final request = client.requests.single;
+        expect(request.url, 'https://koel.test/api/me');
+        expect(request.method, 'POST');
+        expect(request.jsonBody, {
+          'email': 'user@koel.test',
+          'password': 'secret',
+        });
+      },
+    );
 
-    test('returns a challenge and stores no token when 2FA is required',
-        () async {
-      client.willReturn(json: {'two_factor': true, 'login_token': 'lt-123'});
+    test(
+      'returns a challenge and stores no token when 2FA is required',
+      () async {
+        client.willReturn(json: {'two_factor': true, 'login_token': 'lt-123'});
 
-      final challenge = await auth.login(
-        host: 'https://koel.test',
-        email: 'user@koel.test',
-        password: 'secret',
-      );
+        final challenge = await auth.login(
+          host: 'https://koel.test',
+          email: 'user@koel.test',
+          password: 'secret',
+        );
 
-      expect(challenge, isNotNull);
-      expect(challenge!.loginToken, 'lt-123');
-      expect(preferences.apiToken, isNull);
-      expect(preferences.audioToken, isNull);
-    });
+        expect(challenge, isNotNull);
+        expect(challenge!.loginToken, 'lt-123');
+        expect(preferences.apiToken, isNull);
+        expect(preferences.audioToken, isNull);
+      },
+    );
   });
 
   group('completeTwoFactorChallenge', () {
-    test('posts the login token and code, then stores the composite token',
-        () async {
-      client.willReturn(json: {'token': 'api-2fa', 'audio-token': 'aud-2fa'});
+    test(
+      'posts the login token and code, then stores the composite token',
+      () async {
+        client.willReturn(json: {'token': 'api-2fa', 'audio-token': 'aud-2fa'});
 
-      await auth.completeTwoFactorChallenge(
-        loginToken: 'lt-123',
-        code: '123456',
-      );
+        await auth.completeTwoFactorChallenge(
+          loginToken: 'lt-123',
+          code: '123456',
+        );
 
-      expect(preferences.apiToken, 'api-2fa');
-      expect(preferences.audioToken, 'aud-2fa');
+        expect(preferences.apiToken, 'api-2fa');
+        expect(preferences.audioToken, 'aud-2fa');
 
-      final request = client.requests.single;
-      expect(request.url, 'https://koel.test/api/me/two-factor-challenge');
-      expect(request.method, 'POST');
-      expect(request.jsonBody, {'login_token': 'lt-123', 'code': '123456'});
-    });
+        final request = client.requests.single;
+        expect(request.url, 'https://koel.test/api/me/two-factor-challenge');
+        expect(request.method, 'POST');
+        expect(request.jsonBody, {'login_token': 'lt-123', 'code': '123456'});
+      },
+    );
 
     test('propagates a 401 for an invalid code', () async {
       client.willReturnRaw(status: 401, body: 'Invalid credentials');

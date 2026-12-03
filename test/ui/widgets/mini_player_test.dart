@@ -16,7 +16,12 @@ import 'package:rxdart/rxdart.dart';
 import '../../extensions/widget_tester_extension.dart';
 import 'mini_player_test.mocks.dart';
 
-@GenerateMocks([KoelAudioHandler, PlayableProvider, RadioPlayerProvider, AudioPlayer])
+@GenerateMocks([
+  KoelAudioHandler,
+  PlayableProvider,
+  RadioPlayerProvider,
+  AudioPlayer,
+])
 void main() {
   late MockKoelAudioHandler audioHandlerMock;
   late MockPlayableProvider playableProviderMock;
@@ -38,12 +43,14 @@ void main() {
     );
 
     final playerMock = MockAudioPlayer();
-    when(playerMock.positionStream).thenAnswer((_) => Stream.value(
-          Duration.zero,
-        ));
+    when(
+      playerMock.positionStream,
+    ).thenAnswer((_) => Stream.value(Duration.zero));
 
     audioHandlerMock = MockKoelAudioHandler();
-    when(audioHandlerMock.playbackState).thenAnswer((_) => playbackStateSubject);
+    when(
+      audioHandlerMock.playbackState,
+    ).thenAnswer((_) => playbackStateSubject);
     when(audioHandlerMock.mediaItem).thenAnswer((_) => mediaItemSubject);
     when(audioHandlerMock.player).thenReturn(playerMock);
     app.audioHandler = audioHandlerMock;
@@ -60,10 +67,7 @@ void main() {
     await mediaItemSubject.close();
   });
 
-  Future<void> pumpWithState(
-    WidgetTester tester,
-    PlaybackState state,
-  ) async {
+  Future<void> pumpWithState(WidgetTester tester, PlaybackState state) async {
     playbackStateSubject.add(state);
 
     await tester.pumpAppWidget(
@@ -110,10 +114,7 @@ void main() {
   testWidgets('shows no overlay once a song is playing', (tester) async {
     await pumpWithState(
       tester,
-      PlaybackState(
-        processingState: AudioProcessingState.ready,
-        playing: true,
-      ),
+      PlaybackState(processingState: AudioProcessingState.ready, playing: true),
     );
 
     expect(errorIcon, findsNothing);

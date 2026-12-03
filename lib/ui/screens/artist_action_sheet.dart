@@ -79,9 +79,11 @@ class _ArtistActionSheetState extends State<ArtistActionSheet> {
                             label: artist.favorite
                                 ? 'Undo Favorite'
                                 : 'Favorite',
-                            icon: Icon(artist.favorite
-                                ? CupertinoIcons.star_fill
-                                : CupertinoIcons.star),
+                            icon: Icon(
+                              artist.favorite
+                                  ? CupertinoIcons.star_fill
+                                  : CupertinoIcons.star,
+                            ),
                             onTap: () {
                               Navigator.pop(context);
                               // toggleFavorite rethrows on failure (after

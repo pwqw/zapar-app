@@ -1,0 +1,17 @@
+{
+  "name": "zapar-app-tooling",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "guard:all": "npm run guard:agentic-docs && npm run guard:package-identity && npm run guard:release-version && npm run guard:layer-manifest && npm run guard:workflow",
+    "guard:agentic-docs": "node scripts/guards/agentic-docs-guard.mjs",
+    "guard:package-identity": "node scripts/guards/package-identity-guard.mjs",
+    "guard:release-version": "node scripts/guards/release-version-guard.mjs",
+    "guard:layer-manifest": "node scripts/guards/layer-manifest-guard.mjs",
+    "guard:workflow": "node scripts/guards/workflow-guard.mjs",
+    "test:guards": "node --test scripts/guards/*.test.mjs scripts/ci/*.test.mjs"
+  }
+}

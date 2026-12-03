@@ -10,10 +10,12 @@ class RadioStationProvider with ChangeNotifier, StreamSubscriber {
   List<RadioStation> get stations => _stations.toList();
 
   RadioStationProvider() {
-    subscribe(AuthProvider.userLoggedOutStream.listen((_) {
-      _stations.clear();
-      notifyListeners();
-    }));
+    subscribe(
+      AuthProvider.userLoggedOutStream.listen((_) {
+        _stations.clear();
+        notifyListeners();
+      }),
+    );
   }
 
   Future<void> fetchAll() async {
@@ -30,13 +32,16 @@ class RadioStationProvider with ChangeNotifier, StreamSubscriber {
     String? description,
     bool isPublic = false,
   }) async {
-    final json = await post('radio/stations', data: {
-      'name': name,
-      'url': url,
-      'is_public': isPublic,
-      if (description != null && description.isNotEmpty)
-        'description': description,
-    });
+    final json = await post(
+      'radio/stations',
+      data: {
+        'name': name,
+        'url': url,
+        'is_public': isPublic,
+        if (description != null && description.isNotEmpty)
+          'description': description,
+      },
+    );
 
     final station = RadioStation.fromJson(json);
     _stations.add(station);
@@ -51,12 +56,15 @@ class RadioStationProvider with ChangeNotifier, StreamSubscriber {
     String? description,
     bool isPublic = false,
   }) async {
-    await put('radio/stations/${station.id}', data: {
-      'name': name,
-      'url': url,
-      'description': description ?? '',
-      'is_public': isPublic,
-    });
+    await put(
+      'radio/stations/${station.id}',
+      data: {
+        'name': name,
+        'url': url,
+        'description': description ?? '',
+        'is_public': isPublic,
+      },
+    );
 
     station
       ..name = name
@@ -79,10 +87,10 @@ class RadioStationProvider with ChangeNotifier, StreamSubscriber {
     notifyListeners();
 
     try {
-      await post('favorites/toggle', data: {
-        'type': 'radio-station',
-        'id': station.id,
-      });
+      await post(
+        'favorites/toggle',
+        data: {'type': 'radio-station', 'id': station.id},
+      );
     } catch (_) {
       station.favorite = !station.favorite;
       notifyListeners();

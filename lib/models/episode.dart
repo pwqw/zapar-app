@@ -43,10 +43,7 @@ class Episode extends Playable<Episode> {
       duration: Duration(seconds: length.toInt()),
       artUri: Uri.parse(imageUrl),
       genre: 'Podcast',
-      extras: {
-        'sourceUrl': sourceUrl,
-        'type': 'episode',
-      },
+      extras: {'sourceUrl': sourceUrl, 'type': 'episode'},
     );
   }
 
@@ -58,8 +55,9 @@ class Episode extends Playable<Episode> {
 
   @override
   String get sourceUrl {
-    this._cachedSourceUrl ??=
-        Uri.encodeFull('$host/play/$id?t=${preferences.audioToken}');
+    this._cachedSourceUrl ??= Uri.encodeFull(
+      '$host/play/$id?t=${preferences.audioToken}',
+    );
 
     return this._cachedSourceUrl!;
   }

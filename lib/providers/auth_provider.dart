@@ -20,25 +20,25 @@ class AuthProvider with StreamSubscriber {
   static final userLoggedOutStream = _userLoggedOut.stream;
 
   AuthProvider() {
-    subscribe(userLoggedOutStream.listen((_) {
-      preferences.apiToken = null;
-      preferences.audioToken = null;
-      AppState.clear();
-    }));
+    subscribe(
+      userLoggedOutStream.listen((_) {
+        preferences.apiToken = null;
+        preferences.audioToken = null;
+        AppState.clear();
+      }),
+    );
   }
 
   /// Returns a [TwoFactorChallenge] when the server requires a second factor,
   /// or `null` when the credentials alone completed the login.
-  Future<TwoFactorChallenge?> login(
-      {required String host,
-      required String email,
-      required String password}) async {
+  Future<TwoFactorChallenge?> login({
+    required String host,
+    required String email,
+    required String password,
+  }) async {
     preferences.host = host;
 
-    final loginData = <String, String>{
-      'email': email,
-      'password': password,
-    };
+    final loginData = <String, String>{'email': email, 'password': password};
 
     final response = await post('me', data: loginData);
 
@@ -54,10 +54,10 @@ class AuthProvider with StreamSubscriber {
     required String loginToken,
     required String code,
   }) async {
-    final response = await post('me/two-factor-challenge', data: {
-      'login_token': loginToken,
-      'code': code,
-    });
+    final response = await post(
+      'me/two-factor-challenge',
+      data: {'login_token': loginToken, 'code': code},
+    );
 
     _storeCompositeToken(response);
   }
@@ -68,9 +68,7 @@ class AuthProvider with StreamSubscriber {
   }) async {
     preferences.host = host;
 
-    final loginData = <String, String>{
-      'token': token,
-    };
+    final loginData = <String, String>{'token': token};
 
     _storeCompositeToken(await post('me/otp', data: loginData));
   }

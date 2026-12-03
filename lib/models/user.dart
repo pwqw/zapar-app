@@ -34,8 +34,9 @@ class User {
       id: json['id'],
       name: json['name'],
       email: json['email'],
-      homeBlocksOrder:
-          order is List ? order.whereType<String>().toList() : const [],
+      homeBlocksOrder: order is List
+          ? order.whereType<String>().toList()
+          : const [],
     );
   }
 }

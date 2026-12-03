@@ -81,7 +81,7 @@ class Artist {
   Artist merge(Artist remote) {
     this
       ..imageUrl = remote.imageUrl
-      ..playCount = remote.playCount ?? 0
+      ..playCount = remote.playCount
       ..name = remote.name
       ..canEdit = remote.canEdit
       ..favorite = remote.favorite;

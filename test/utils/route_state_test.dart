@@ -7,7 +7,9 @@ import 'package:flutter_test/flutter_test.dart';
 /// A minimal [Route] implementation for testing [RouteStateObserver].
 class FakeRoute extends Route {
   FakeRoute({required String name, dynamic arguments})
-      : super(settings: RouteSettings(name: name, arguments: arguments));
+    : super(
+        settings: RouteSettings(name: name, arguments: arguments),
+      );
 }
 
 void main() {
@@ -262,10 +264,7 @@ void main() {
     });
 
     test('didPush preserves arguments', () {
-      observer.didPush(
-        FakeRoute(name: '/album', arguments: 'album-42'),
-        null,
-      );
+      observer.didPush(FakeRoute(name: '/album', arguments: 'album-42'), null);
 
       expect(RouteState.stackFor(0).first.argument, 'album-42');
     });
@@ -310,10 +309,7 @@ void main() {
     });
 
     test('didReplace handles null oldRoute (add only)', () {
-      observer.didReplace(
-        newRoute: FakeRoute(name: '/songs'),
-        oldRoute: null,
-      );
+      observer.didReplace(newRoute: FakeRoute(name: '/songs'), oldRoute: null);
 
       expect(RouteState.stackFor(0).length, 1);
       expect(RouteState.stackFor(0).first.name, '/songs');

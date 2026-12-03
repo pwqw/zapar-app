@@ -29,9 +29,9 @@ class SearchProvider with ChangeNotifier {
     required playableProvider,
     required artistProvider,
     required albumProvider,
-  })  : _playableProvider = playableProvider,
-        _artistProvider = artistProvider,
-        _albumProvider = albumProvider;
+  }) : _playableProvider = playableProvider,
+       _artistProvider = artistProvider,
+       _albumProvider = albumProvider;
 
   Future<SearchResult> searchExcerpts({required String keywords}) async {
     final cacheKey = ['search.excerpts', keywords];
@@ -39,13 +39,15 @@ class SearchProvider with ChangeNotifier {
 
     final res = await get('search?q=$keywords');
 
-    final playables = _playableProvider.syncWithVault(res['songs']
-        .map<Playable>((j) => Playable.fromJson(j))
-        .toList());
+    final playables = _playableProvider.syncWithVault(
+      res['songs'].map<Playable>((j) => Playable.fromJson(j)).toList(),
+    );
     final artists = _artistProvider.syncWithVault(
-        res['artists'].map<Artist>((j) => Artist.fromJson(j)).toList());
+      res['artists'].map<Artist>((j) => Artist.fromJson(j)).toList(),
+    );
     final albums = _albumProvider.syncWithVault(
-        res['albums'].map<Album>((j) => Album.fromJson(j)).toList());
+      res['albums'].map<Album>((j) => Album.fromJson(j)).toList(),
+    );
 
     // Since podcast feature is added later, we want to ensure backward compatibility
     final List<Podcast> podcasts = res['podcasts'] == null
@@ -55,8 +57,8 @@ class SearchProvider with ChangeNotifier {
     final List<RadioStation> radioStations = res['radio_stations'] == null
         ? []
         : res['radio_stations']
-            .map<RadioStation>((j) => RadioStation.fromJson(j))
-            .toList();
+              .map<RadioStation>((j) => RadioStation.fromJson(j))
+              .toList();
 
     return AppState.set(
       cacheKey,

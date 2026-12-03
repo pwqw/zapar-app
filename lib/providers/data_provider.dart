@@ -14,9 +14,9 @@ class DataProvider with ChangeNotifier {
     required playlistProvider,
     required playlistFolderProvider,
     required playableProvider,
-  })  : _playlistProvider = playlistProvider,
-        _playlistFolderProvider = playlistFolderProvider,
-        _playableProvider = playableProvider;
+  }) : _playlistProvider = playlistProvider,
+       _playlistFolderProvider = playlistFolderProvider,
+       _playableProvider = playableProvider;
 
   Future<void> init() async {
     final Map<String, dynamic> data = await get('data');
@@ -27,16 +27,16 @@ class DataProvider with ChangeNotifier {
     AppState.set(['app', 'transcoding'], data['transcoding']);
 
     // Since the API version starts with v, we need to remove it before parsing
-    AppState.set(
-      ['app', 'apiVersion'],
-      Version.parse(data['current_version'].toString().substring(1)),
-    );
+    AppState.set([
+      'app',
+      'apiVersion',
+    ], Version.parse(data['current_version'].toString().substring(1)));
 
     if (data.containsKey('queue_state')) {
-      AppState.set(
-        ['app', 'queueState'],
-        QueueState.parse(data['queue_state'], _playableProvider),
-      );
+      AppState.set([
+        'app',
+        'queueState',
+      ], QueueState.parse(data['queue_state'], _playableProvider));
     } else {
       AppState.set(['app', 'queueState'], QueueState.empty());
     }

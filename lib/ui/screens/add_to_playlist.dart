@@ -14,10 +14,8 @@ class AddToPlaylistScreen extends StatelessWidget {
 
   final AppRouter router;
 
-  const AddToPlaylistScreen({
-    Key? key,
-    this.router = const AppRouter(),
-  }) : super(key: key);
+  const AddToPlaylistScreen({Key? key, this.router = const AppRouter()})
+    : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -39,28 +37,27 @@ class AddToPlaylistScreen extends StatelessWidget {
                 slivers: <Widget>[
                   navigationBar!,
                   SliverList(
-                    delegate: SliverChildBuilderDelegate(
-                      (BuildContext context, int index) {
-                        Playlist playlist = provider.standardPlaylists[index];
+                    delegate: SliverChildBuilderDelegate((
+                      BuildContext context,
+                      int index,
+                    ) {
+                      Playlist playlist = provider.standardPlaylists[index];
 
-                        return PlaylistRow(
-                          playlist: playlist,
-                          onTap: () {
-                            provider.addToPlaylist(playable,
-                                playlist: playlist);
-                            HapticFeedback.mediumImpact();
-                            Navigator.pop(context);
-                            showOverlay(
-                              context,
-                              icon: CupertinoIcons.text_badge_plus,
-                              caption: 'Added',
-                              message: 'Item added to playlist.',
-                            );
-                          },
-                        );
-                      },
-                      childCount: provider.standardPlaylists.length,
-                    ),
+                      return PlaylistRow(
+                        playlist: playlist,
+                        onTap: () {
+                          provider.addToPlaylist(playable, playlist: playlist);
+                          HapticFeedback.mediumImpact();
+                          Navigator.pop(context);
+                          showOverlay(
+                            context,
+                            icon: CupertinoIcons.text_badge_plus,
+                            caption: 'Added',
+                            message: 'Item added to playlist.',
+                          );
+                        },
+                      );
+                    }, childCount: provider.standardPlaylists.length),
                   ),
                   const BottomSpace(),
                 ],
@@ -85,8 +82,8 @@ void gotoAddToPlaylistScreen(
   BuildContext context, {
   required Playable playable,
 }) {
-  Navigator.of(context, rootNavigator: true).pushNamed(
-    AddToPlaylistScreen.routeName,
-    arguments: playable,
-  );
+  Navigator.of(
+    context,
+    rootNavigator: true,
+  ).pushNamed(AddToPlaylistScreen.routeName, arguments: playable);
 }

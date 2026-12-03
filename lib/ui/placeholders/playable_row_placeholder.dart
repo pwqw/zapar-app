@@ -30,7 +30,7 @@ class PlayableRowPlaceholder extends StatelessWidget {
       subtitle: Container(
         width: 200,
         height: 12,
-        color: Colors.white.withOpacity(.5),
+        color: Colors.white.withValues(alpha: .5),
         margin: const EdgeInsets.only(right: 160),
       ),
       trailing: const CirclePlaceholder(size: 24),

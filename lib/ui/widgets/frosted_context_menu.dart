@@ -128,17 +128,17 @@ class _FrostedContextMenu<T> extends StatelessWidget {
                           child: ConstrainedBox(
                             constraints: const BoxConstraints(minWidth: 144),
                             child: Padding(
-                              padding:
-                                  const EdgeInsets.symmetric(vertical: 6),
+                              padding: const EdgeInsets.symmetric(vertical: 6),
                               child: Column(
                                 mainAxisSize: MainAxisSize.min,
-                                crossAxisAlignment:
-                                    CrossAxisAlignment.stretch,
+                                crossAxisAlignment: CrossAxisAlignment.stretch,
                                 children: items
-                                    .map((item) => _FrostedMenuRow<T>(
-                                          item: item,
-                                          onTap: () => onSelect(item.value),
-                                        ))
+                                    .map(
+                                      (item) => _FrostedMenuRow<T>(
+                                        item: item,
+                                        onTap: () => onSelect(item.value),
+                                      ),
+                                    )
                                     .toList(),
                               ),
                             ),
@@ -161,16 +161,12 @@ class _FrostedMenuRow<T> extends StatelessWidget {
   final FrostedMenuItem<T> item;
   final VoidCallback onTap;
 
-  const _FrostedMenuRow({
-    Key? key,
-    required this.item,
-    required this.onTap,
-  }) : super(key: key);
+  const _FrostedMenuRow({Key? key, required this.item, required this.onTap})
+    : super(key: key);
 
   @override
   Widget build(BuildContext context) {
-    final color =
-        item.destructive ? CupertinoColors.systemRed : Colors.white;
+    final color = item.destructive ? CupertinoColors.systemRed : Colors.white;
 
     return InkWell(
       onTap: onTap,

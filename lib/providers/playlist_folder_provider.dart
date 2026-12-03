@@ -10,10 +10,12 @@ class PlaylistFolderProvider with ChangeNotifier, StreamSubscriber {
   List<PlaylistFolder> get folders => _folders;
 
   PlaylistFolderProvider() {
-    subscribe(AuthProvider.userLoggedOutStream.listen((_) {
-      _folders.clear();
-      notifyListeners();
-    }));
+    subscribe(
+      AuthProvider.userLoggedOutStream.listen((_) {
+        _folders.clear();
+        notifyListeners();
+      }),
+    );
   }
 
   void init(List<dynamic> folderData) {

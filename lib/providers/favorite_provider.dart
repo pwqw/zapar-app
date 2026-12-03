@@ -13,12 +13,14 @@ class FavoriteProvider with ChangeNotifier, StreamSubscriber {
   FavoriteProvider({
     required PlayableProvider playableProvider,
     required DownloadProvider downloadProvider,
-  })  : _playableProvider = playableProvider,
-        _downloadProvider = downloadProvider {
-    subscribe(AuthProvider.userLoggedOutStream.listen((_) {
-      playables.clear();
-      notifyListeners();
-    }));
+  }) : _playableProvider = playableProvider,
+       _downloadProvider = downloadProvider {
+    subscribe(
+      AuthProvider.userLoggedOutStream.listen((_) {
+        playables.clear();
+        notifyListeners();
+      }),
+    );
   }
 
   Future<List<Playable>> fetch({bool forceRefresh = false}) async {
@@ -28,8 +30,9 @@ class FavoriteProvider with ChangeNotifier, StreamSubscriber {
       playables = AppState.get<List<Playable>>(['favorites'])!;
     } else {
       final response = await get('songs/favorite');
-      final _playables =
-          response.map<Playable>((j) => Playable.fromJson(j)).toList();
+      final _playables = response
+          .map<Playable>((j) => Playable.fromJson(j))
+          .toList();
       playables = _playableProvider.syncWithVault(_playables);
       AppState.set(['favorites'], playables);
     }
@@ -55,9 +58,12 @@ class FavoriteProvider with ChangeNotifier, StreamSubscriber {
     _setLiked(playable, false);
 
     try {
-      await post('interaction/batch/unlike', data: {
-        'songs': [playable.id],
-      });
+      await post(
+        'interaction/batch/unlike',
+        data: {
+          'songs': [playable.id],
+        },
+      );
       _downloadProvider.persistMetadataIfNeeded(playable);
     } catch (e) {
       _setLiked(playable, true);

@@ -63,33 +63,32 @@ class _SearchScreenState extends State<SearchScreen> with StreamSubscriber {
     super.dispose();
   }
 
-  _search(String keywords) =>
-      EasyDebounce.debounce('search', const Duration(microseconds: 500),
-          () async {
-        if (keywords.length == 0) return _resetSearch();
-        if (keywords.length < 2) return;
+  _search(String keywords) => EasyDebounce.debounce(
+    'search',
+    const Duration(microseconds: 500),
+    () async {
+      if (keywords.length == 0) return _resetSearch();
+      if (keywords.length < 2) return;
 
-        SearchResult result = await searchProvider.searchExcerpts(
-          keywords: keywords,
-        );
+      SearchResult result = await searchProvider.searchExcerpts(
+        keywords: keywords,
+      );
 
-        setState(() {
-          _initial = false;
-          _playables = result.playables;
-          _albums = result.albums;
-          _artists = result.artists;
-          _podcasts = result.podcasts;
-          _radioStations = result.radioStations;
-        });
+      setState(() {
+        _initial = false;
+        _playables = result.playables;
+        _albums = result.albums;
+        _artists = result.artists;
+        _podcasts = result.podcasts;
+        _radioStations = result.radioStations;
       });
+    },
+  );
 
   Widget get noResults {
     return const Padding(
       padding: EdgeInsets.only(left: AppDimensions.hPadding),
-      child: Text(
-        'None found.',
-        style: TextStyle(color: Colors.white54),
-      ),
+      child: Text('None found.', style: TextStyle(color: Colors.white54)),
     );
   }
 
@@ -129,7 +128,9 @@ class _SearchScreenState extends State<SearchScreen> with StreamSubscriber {
                 },
                 child: Text(
                   'Cancel',
-                  style: TextStyle(color: AppColors.white.withOpacity(.7)),
+                  style: TextStyle(
+                    color: AppColors.white.withValues(alpha: .7),
+                  ),
                 ),
               ),
             ),
@@ -154,7 +155,9 @@ class _SearchScreenState extends State<SearchScreen> with StreamSubscriber {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: <Widget>[
                         SimplePlayableList(
-                            playables: _playables, bordered: true),
+                          playables: _playables,
+                          bordered: true,
+                        ),
                         const SizedBox(height: 32),
                         Padding(
                           padding: const EdgeInsets.only(
@@ -215,8 +218,7 @@ class _SearchScreenState extends State<SearchScreen> with StreamSubscriber {
                           else
                             HorizontalCardScroller(
                               cards: _radioStations.map(
-                                (station) =>
-                                    RadioStationCard(station: station),
+                                (station) => RadioStationCard(station: station),
                               ),
                             ),
                         ],

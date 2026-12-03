@@ -27,16 +27,15 @@ void main() {
     bool showLogOutButton = false,
   }) async {
     await tester.pumpAppWidget(
-        Provider<AuthProvider>.value(
-          value: authMock,
-          child: OopsBox(
-            onRetry: retryFunction,
-            showLogOutButton: showLogOutButton,
-          ),
+      Provider<AuthProvider>.value(
+        value: authMock,
+        child: OopsBox(
+          onRetry: retryFunction,
+          showLogOutButton: showLogOutButton,
         ),
-        routes: {
-          LoginScreen.routeName: (_) => dummyLoginScreen,
-        });
+      ),
+      routes: {LoginScreen.routeName: (_) => dummyLoginScreen},
+    );
   }
 
   testWidgets('renders', (WidgetTester tester) async {

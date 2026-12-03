@@ -20,13 +20,15 @@ void main() {
     stationProviderMock = MockRadioStationProvider();
     radioPlayerMock = MockRadioPlayerProvider();
 
-    when(stationProviderMock.update(
-      any,
-      name: anyNamed('name'),
-      url: anyNamed('url'),
-      description: anyNamed('description'),
-      isPublic: anyNamed('isPublic'),
-    )).thenAnswer((_) async {});
+    when(
+      stationProviderMock.update(
+        any,
+        name: anyNamed('name'),
+        url: anyNamed('url'),
+        description: anyNamed('description'),
+        isPublic: anyNamed('isPublic'),
+      ),
+    ).thenAnswer((_) async {});
 
     // Default: no station on air.
     when(radioPlayerMock.currentStation).thenReturn(null);
@@ -70,32 +72,29 @@ void main() {
   }
 
   group('live edit while station is playing', () {
-    testWidgets(
-      'changing the URL restarts the stream',
-      (tester) async {
-        final station = RadioStation(
-          id: 's1',
-          name: 'Jazz FM',
-          url: 'https://old.example.com/live',
-        );
-        when(radioPlayerMock.currentStation).thenReturn(station);
+    testWidgets('changing the URL restarts the stream', (tester) async {
+      final station = RadioStation(
+        id: 's1',
+        name: 'Jazz FM',
+        url: 'https://old.example.com/live',
+      );
+      when(radioPlayerMock.currentStation).thenReturn(station);
 
-        await openDialog(tester, station);
-        await typeIntoField(
-          tester,
-          hint: 'Stream URL',
-          text: 'https://new.example.com/live',
-        );
-        await tester.pumpAndSettle();
+      await openDialog(tester, station);
+      await typeIntoField(
+        tester,
+        hint: 'Stream URL',
+        text: 'https://new.example.com/live',
+      );
+      await tester.pumpAndSettle();
 
-        await tester.tap(find.text('Save'));
-        await tester.pumpAndSettle();
-        await tester.pump(const Duration(seconds: 3));
+      await tester.tap(find.text('Save'));
+      await tester.pumpAndSettle();
+      await tester.pump(const Duration(seconds: 3));
 
-        verify(radioPlayerMock.play(station)).called(1);
-        verifyNever(radioPlayerMock.refreshMediaItem());
-      },
-    );
+      verify(radioPlayerMock.play(station)).called(1);
+      verifyNever(radioPlayerMock.refreshMediaItem());
+    });
 
     testWidgets(
       'changing only the name refreshes the media item without restart',
@@ -120,33 +119,32 @@ void main() {
       },
     );
 
-    testWidgets(
-      'changing only the description does nothing on the player',
-      (tester) async {
-        final station = RadioStation(
-          id: 's1',
-          name: 'Jazz FM',
-          url: 'https://example.com/live',
-          description: 'old',
-        );
-        when(radioPlayerMock.currentStation).thenReturn(station);
+    testWidgets('changing only the description does nothing on the player', (
+      tester,
+    ) async {
+      final station = RadioStation(
+        id: 's1',
+        name: 'Jazz FM',
+        url: 'https://example.com/live',
+        description: 'old',
+      );
+      when(radioPlayerMock.currentStation).thenReturn(station);
 
-        await openDialog(tester, station);
-        await typeIntoField(
-          tester,
-          hint: 'Description (optional)',
-          text: 'new description',
-        );
-        await tester.pumpAndSettle();
+      await openDialog(tester, station);
+      await typeIntoField(
+        tester,
+        hint: 'Description (optional)',
+        text: 'new description',
+      );
+      await tester.pumpAndSettle();
 
-        await tester.tap(find.text('Save'));
-        await tester.pumpAndSettle();
-        await tester.pump(const Duration(seconds: 3));
+      await tester.tap(find.text('Save'));
+      await tester.pumpAndSettle();
+      await tester.pump(const Duration(seconds: 3));
 
-        verifyNever(radioPlayerMock.play(any));
-        verifyNever(radioPlayerMock.refreshMediaItem());
-      },
-    );
+      verifyNever(radioPlayerMock.play(any));
+      verifyNever(radioPlayerMock.refreshMediaItem());
+    });
 
     testWidgets(
       'does nothing on the player when a different station is on air',

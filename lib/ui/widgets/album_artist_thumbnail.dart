@@ -14,17 +14,17 @@ class AlbumArtistThumbnail extends StatelessWidget {
     Key? key,
     required this.entity,
     this.asHero = false,
-  })  : size = ThumbnailSize.sm,
-        assert(entity is Artist || entity is Album || entity is Podcast),
-        super(key: key);
+  }) : size = ThumbnailSize.sm,
+       assert(entity is Artist || entity is Album || entity is Podcast),
+       super(key: key);
 
   const AlbumArtistThumbnail.md({
     Key? key,
     required this.entity,
     this.asHero = false,
-  })  : size = ThumbnailSize.md,
-        assert(entity is Artist || entity is Album || entity is Podcast),
-        super(key: key);
+  }) : size = ThumbnailSize.md,
+       assert(entity is Artist || entity is Album || entity is Podcast),
+       super(key: key);
 
   @override
   Widget build(BuildContext context) {

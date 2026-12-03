@@ -17,19 +17,21 @@ void main() {
     });
 
     testWidgets('renders child widget', (tester) async {
-      await tester.pumpWidget(MaterialApp(
-        home: Scaffold(
-          body: ListView(
-            children: [
-              SwipeToQueueDismissible(
-                dismissibleKey: const ValueKey('item-1'),
-                fetchSongs: () async => [],
-                child: const ListTile(title: Text('Test Item')),
-              ),
-            ],
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: ListView(
+              children: [
+                SwipeToQueueDismissible(
+                  dismissibleKey: const ValueKey('item-1'),
+                  fetchSongs: () async => [],
+                  child: const ListTile(title: Text('Test Item')),
+                ),
+              ],
+            ),
           ),
         ),
-      ));
+      );
 
       expect(find.text('Test Item'), findsOneWidget);
       expect(find.byType(Dismissible), findsOneWidget);

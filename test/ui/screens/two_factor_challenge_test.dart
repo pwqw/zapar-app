@@ -37,9 +37,7 @@ void main() {
           loginToken: 'lt-123',
         ),
       ),
-      routes: {
-        DataLoadingScreen.routeName: (_) => const Text('LOADING'),
-      },
+      routes: {DataLoadingScreen.routeName: (_) => const Text('LOADING')},
     );
     await tester.pump();
   }
@@ -53,28 +51,29 @@ void main() {
     await _mount(tester);
 
     expect(find.byType(OneTimeCodeInput), findsOneWidget);
-    expect(find.descendant(
-      of: find.byType(OneTimeCodeInput),
-      matching: find.byType(TextField),
-    ), findsNWidgets(6));
+    expect(
+      find.descendant(
+        of: find.byType(OneTimeCodeInput),
+        matching: find.byType(TextField),
+      ),
+      findsNWidgets(6),
+    );
     expect(find.text('Use a recovery code'), findsOneWidget);
   });
 
   testWidgets('auto-submits once all six digits are entered', (tester) async {
-    when(authMock.completeTwoFactorChallenge(
-      loginToken: 'lt-123',
-      code: '123456',
-    )).thenAnswer((_) async {});
+    when(
+      authMock.completeTwoFactorChallenge(loginToken: 'lt-123', code: '123456'),
+    ).thenAnswer((_) async {});
     when(authMock.tryGetAuthUser()).thenAnswer((_) async => null);
 
     await _mount(tester);
     await tester.enterText(find.byType(TextField).first, '123456');
     await _pumpSettle(tester);
 
-    verify(authMock.completeTwoFactorChallenge(
-      loginToken: 'lt-123',
-      code: '123456',
-    )).called(1);
+    verify(
+      authMock.completeTwoFactorChallenge(loginToken: 'lt-123', code: '123456'),
+    ).called(1);
     expect(find.text('LOADING'), findsOneWidget);
   });
 
@@ -96,10 +95,12 @@ void main() {
   });
 
   testWidgets('submits an upper-cased recovery code', (tester) async {
-    when(authMock.completeTwoFactorChallenge(
-      loginToken: 'lt-123',
-      code: 'ABCDE-FGHIJ',
-    )).thenAnswer((_) async {});
+    when(
+      authMock.completeTwoFactorChallenge(
+        loginToken: 'lt-123',
+        code: 'ABCDE-FGHIJ',
+      ),
+    ).thenAnswer((_) async {});
     when(authMock.tryGetAuthUser()).thenAnswer((_) async => null);
 
     await _mount(tester);
@@ -110,20 +111,23 @@ void main() {
     await tester.tap(find.text('Verify'));
     await _pumpSettle(tester);
 
-    verify(authMock.completeTwoFactorChallenge(
-      loginToken: 'lt-123',
-      code: 'ABCDE-FGHIJ',
-    )).called(1);
+    verify(
+      authMock.completeTwoFactorChallenge(
+        loginToken: 'lt-123',
+        code: 'ABCDE-FGHIJ',
+      ),
+    ).called(1);
   });
 
-  testWidgets('shows an error for an invalid code and stays on the screen',
-      (tester) async {
-    when(authMock.completeTwoFactorChallenge(
-      loginToken: anyNamed('loginToken'),
-      code: anyNamed('code'),
-    )).thenThrow(HttpResponseException(
-      response: http.Response('nope', 401),
-    ));
+  testWidgets('shows an error for an invalid code and stays on the screen', (
+    tester,
+  ) async {
+    when(
+      authMock.completeTwoFactorChallenge(
+        loginToken: anyNamed('loginToken'),
+        code: anyNamed('code'),
+      ),
+    ).thenThrow(HttpResponseException(response: http.Response('nope', 401)));
 
     await _mount(tester);
     await tester.enterText(find.byType(TextField).first, '123456');

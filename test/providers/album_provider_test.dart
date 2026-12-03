@@ -11,33 +11,37 @@ void main() {
   tearDown(tearDownApiTest);
 
   group('AlbumProvider.toggleFavorite', () {
-    test('flips optimistically, posts the right body, persists on 200',
-        () async {
-      final http = CapturingClient()..install();
+    test(
+      'flips optimistically, posts the right body, persists on 200',
+      () async {
+        final http = CapturingClient()..install();
 
-      final album = Album.fake(id: 7, favorite: false);
-      final provider = AlbumProvider();
+        final album = Album.fake(id: 7, favorite: false);
+        final provider = AlbumProvider();
 
-      var notifyCount = 0;
-      provider.addListener(() => notifyCount++);
+        var notifyCount = 0;
+        provider.addListener(() => notifyCount++);
 
-      await provider.toggleFavorite(album);
+        await provider.toggleFavorite(album);
 
-      // Single request, expected URL/method/body.
-      expect(http.requests, hasLength(1));
-      final req = http.requests.single;
-      expect(req.method, 'POST');
-      expect(req.url, 'https://koel.test/api/favorites/toggle');
-      expect(req.jsonBody, {'type': 'album', 'id': 7});
+        // Single request, expected URL/method/body.
+        expect(http.requests, hasLength(1));
+        final req = http.requests.single;
+        expect(req.method, 'POST');
+        expect(req.url, 'https://koel.test/api/favorites/toggle');
+        expect(req.jsonBody, {'type': 'album', 'id': 7});
 
-      // Optimistic flip is preserved on success.
-      expect(album.favorite, isTrue);
-      // One notify before the await, none after on success.
-      expect(notifyCount, 1);
-    });
+        // Optimistic flip is preserved on success.
+        expect(album.favorite, isTrue);
+        // One notify before the await, none after on success.
+        expect(notifyCount, 1);
+      },
+    );
 
     test('rolls back, notifies again, and rethrows on failure', () async {
-      CapturingClient()..willReturn(status: 500)..install();
+      CapturingClient()
+        ..willReturn(status: 500)
+        ..install();
 
       final album = Album.fake(id: 8, favorite: true);
       final provider = AlbumProvider();
@@ -85,8 +89,7 @@ void main() {
       expect(notifyCount, 1);
     });
 
-    test('treats a null year in the response as null on the model',
-        () async {
+    test('treats a null year in the response as null on the model', () async {
       CapturingClient()
         ..willReturn(json: {'name': 'No Year', 'year': null})
         ..install();

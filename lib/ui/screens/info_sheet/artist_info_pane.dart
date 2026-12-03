@@ -21,9 +21,7 @@ class ArtistInfoPane extends StatelessWidget {
 
     if (inOfflineMode) {
       return const Padding(
-        padding: EdgeInsets.symmetric(
-          vertical: AppDimensions.hPadding,
-        ),
+        padding: EdgeInsets.symmetric(vertical: AppDimensions.hPadding),
         child: Text(
           'No artist information available.',
           style: const TextStyle(color: Colors.white54),

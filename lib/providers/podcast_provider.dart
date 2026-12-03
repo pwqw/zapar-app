@@ -9,12 +9,14 @@ class PodcastProvider with ChangeNotifier, StreamSubscriber {
   final _vault = <String, Podcast>{};
 
   PodcastProvider() {
-    subscribe(AuthProvider.userLoggedOutStream.listen((_) {
-      _podcasts.clear();
-      _vault.clear();
+    subscribe(
+      AuthProvider.userLoggedOutStream.listen((_) {
+        _podcasts.clear();
+        _vault.clear();
 
-      notifyListeners();
-    }));
+        notifyListeners();
+      }),
+    );
   }
 
   List<Podcast> get podcasts => _podcasts;
@@ -42,10 +44,10 @@ class PodcastProvider with ChangeNotifier, StreamSubscriber {
     notifyListeners();
 
     try {
-      await post('favorites/toggle', data: {
-        'type': 'podcast',
-        'id': podcast.id,
-      });
+      await post(
+        'favorites/toggle',
+        data: {'type': 'podcast', 'id': podcast.id},
+      );
     } catch (_) {
       podcast.favorite = !podcast.favorite;
       notifyListeners();

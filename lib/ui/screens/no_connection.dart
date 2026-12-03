@@ -23,14 +23,14 @@ class _NoConnectionScreenState extends State<NoConnectionScreen>
   void initState() {
     super.initState();
 
-    subscribe(Connectivity().onConnectivityChanged.listen((event) {
-      if (event != ConnectivityResult.none) {
-        AppState.delete('mode');
-        Navigator.of(context).pushReplacementNamed(
-          MainScreen.routeName,
-        );
-      }
-    }));
+    subscribe(
+      Connectivity().onConnectivityChanged.listen((event) {
+        if (event != ConnectivityResult.none) {
+          AppState.delete('mode');
+          Navigator.of(context).pushReplacementNamed(MainScreen.routeName);
+        }
+      }),
+    );
   }
 
   @override
@@ -41,14 +41,14 @@ class _NoConnectionScreenState extends State<NoConnectionScreen>
 
   @override
   Widget build(BuildContext context) {
-    subscribe(Connectivity().onConnectivityChanged.listen((event) {
-      if (event != ConnectivityResult.none) {
-        AppState.set('mode', AppMode.online);
-        Navigator.of(context).pushReplacementNamed(
-          MainScreen.routeName,
-        );
-      }
-    }));
+    subscribe(
+      Connectivity().onConnectivityChanged.listen((event) {
+        if (event != ConnectivityResult.none) {
+          AppState.set('mode', AppMode.online);
+          Navigator.of(context).pushReplacementNamed(MainScreen.routeName);
+        }
+      }),
+    );
 
     return Scaffold(
       body: GradientDecoratedContainer(
@@ -64,7 +64,7 @@ class _NoConnectionScreenState extends State<NoConnectionScreen>
                 Icon(
                   CupertinoIcons.wifi_slash,
                   size: 128,
-                  color: AppColors.white.withOpacity(.4),
+                  color: AppColors.white.withValues(alpha: .4),
                 ),
                 Wrap(
                   direction: Axis.vertical,
@@ -73,15 +73,15 @@ class _NoConnectionScreenState extends State<NoConnectionScreen>
                   crossAxisAlignment: WrapCrossAlignment.center,
                   children: [
                     Text('You are offline.'),
-                    Text('Please connect to the internet and try again.')
+                    Text('Please connect to the internet and try again.'),
                   ],
                 ),
                 ElevatedButton(
                   onPressed: () {
                     AppState.set('mode', AppMode.offline);
-                    Navigator.of(context).pushReplacementNamed(
-                      MainScreen.routeName,
-                    );
+                    Navigator.of(
+                      context,
+                    ).pushReplacementNamed(MainScreen.routeName);
                   },
                   child: const Text('View downloaded songs'),
                 ),

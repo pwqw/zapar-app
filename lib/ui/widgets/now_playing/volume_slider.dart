@@ -23,21 +23,15 @@ class _VolumeSliderState extends State<VolumeSlider> {
   Widget build(BuildContext context) {
     return Row(
       children: <Widget>[
-        const Icon(
-          CupertinoIcons.volume_mute,
-          size: 16,
-          color: Colors.white54,
-        ),
+        const Icon(CupertinoIcons.volume_mute, size: 16, color: Colors.white54),
         Expanded(
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 12),
             child: SliderTheme(
               data: Theme.of(context).sliderTheme.copyWith(
-                    trackHeight: 2,
-                    thumbShape: const RoundSliderThumbShape(
-                      enabledThumbRadius: 6,
-                    ),
-                  ),
+                trackHeight: 2,
+                thumbShape: const RoundSliderThumbShape(enabledThumbRadius: 6),
+              ),
               child: Slider(
                 min: 0.0,
                 max: 1.0,
@@ -51,11 +45,7 @@ class _VolumeSliderState extends State<VolumeSlider> {
             ),
           ),
         ),
-        Icon(
-          CupertinoIcons.volume_up,
-          size: 16,
-          color: Colors.white54,
-        ),
+        Icon(CupertinoIcons.volume_up, size: 16, color: Colors.white54),
       ],
     );
   }

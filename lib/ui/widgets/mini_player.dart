@@ -24,10 +24,8 @@ class MiniPlayer extends StatefulWidget {
 
   final AppRouter router;
 
-  const MiniPlayer({
-    Key? key,
-    this.router = const AppRouter(),
-  }) : super(key: key);
+  const MiniPlayer({Key? key, this.router = const AppRouter()})
+    : super(key: key);
 
   @override
   _MiniPlayerState createState() => _MiniPlayerState();
@@ -43,15 +41,19 @@ class _MiniPlayerState extends State<MiniPlayer> with StreamSubscriber {
     super.initState();
     _playableProvider = context.read();
 
-    subscribe(audioHandler.playbackState.listen((PlaybackState value) {
-      setState(() => _state = value);
-    }));
+    subscribe(
+      audioHandler.playbackState.listen((PlaybackState value) {
+        setState(() => _state = value);
+      }),
+    );
 
-    subscribe(audioHandler.mediaItem.listen((MediaItem? value) {
-      if (value != null) {
-        setState(() => _playable = _playableProvider.byId(value.id));
-      }
-    }));
+    subscribe(
+      audioHandler.mediaItem.listen((MediaItem? value) {
+        if (value != null) {
+          setState(() => _playable = _playableProvider.byId(value.id));
+        }
+      }),
+    );
   }
 
   @override
@@ -61,10 +63,10 @@ class _MiniPlayerState extends State<MiniPlayer> with StreamSubscriber {
   }
 
   void _openRadioNowPlaying(BuildContext context) {
-    Navigator.of(context, rootNavigator: true).push(
-      NowPlayingPageRoute(
-          builder: (_) => const RadioNowPlayingScreen()),
-    );
+    Navigator.of(
+      context,
+      rootNavigator: true,
+    ).push(NowPlayingPageRoute(builder: (_) => const RadioNowPlayingScreen()));
   }
 
   @override
@@ -84,10 +86,7 @@ class _MiniPlayerState extends State<MiniPlayer> with StreamSubscriber {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 6.0),
       child: ClipSmoothRect(
-        radius: SmoothBorderRadius(
-          cornerRadius: 14.0,
-          cornerSmoothing: .8,
-        ),
+        radius: SmoothBorderRadius(cornerRadius: 14.0, cornerSmoothing: .8),
         child: FrostedGlassBackground(
           sigma: 20.0,
           child: Container(
@@ -102,7 +101,7 @@ class _MiniPlayerState extends State<MiniPlayer> with StreamSubscriber {
                   ),
                   decoration: BoxDecoration(
                     border: Border.all(
-                      color: AppColors.white.withOpacity(0.1),
+                      color: AppColors.white.withValues(alpha: 0.1),
                       width: .5,
                     ),
                   ),
@@ -125,7 +124,7 @@ class _MiniPlayerState extends State<MiniPlayer> with StreamSubscriber {
     return Container(
       width: 36,
       height: 36,
-      color: AppColors.highlight.withOpacity(0.3),
+      color: AppColors.highlight.withValues(alpha: 0.3),
       child: const Icon(
         CupertinoIcons.antenna_radiowaves_left_right,
         size: 18,
@@ -175,8 +174,10 @@ class _MiniPlayerState extends State<MiniPlayer> with StreamSubscriber {
                       Text(
                         station.name,
                         overflow: TextOverflow.ellipsis,
-                        style:
-                            const TextStyle(fontSize: 12, color: Colors.white54),
+                        style: const TextStyle(
+                          fontSize: 12,
+                          color: Colors.white54,
+                        ),
                       ),
                   ],
                 ),
@@ -203,12 +204,14 @@ class _MiniPlayerState extends State<MiniPlayer> with StreamSubscriber {
 
     if (playable == null || state == null) return SizedBox.shrink();
 
-    final isLoading = state.playing &&
+    final isLoading =
+        state.playing &&
         (state.processingState == AudioProcessingState.buffering ||
             state.processingState == AudioProcessingState.loading);
     final hasFailed = state.processingState == AudioProcessingState.error;
-    final overlayDimension =
-        PlayableThumbnail.dimensionForSize(ThumbnailSize.xs);
+    final overlayDimension = PlayableThumbnail.dimensionForSize(
+      ThumbnailSize.xs,
+    );
 
     return _buildShell(
       content: InkWell(
@@ -222,9 +225,7 @@ class _MiniPlayerState extends State<MiniPlayer> with StreamSubscriber {
                   children: [
                     Hero(
                       tag: 'hero-now-playing-thumbnail',
-                      child: PlayableThumbnail.xs(
-                        playable: playable,
-                      ),
+                      child: PlayableThumbnail.xs(playable: playable),
                     ),
                     if (isLoading || hasFailed)
                       SizedBox.square(
@@ -246,7 +247,9 @@ class _MiniPlayerState extends State<MiniPlayer> with StreamSubscriber {
                       SizedBox.square(
                         dimension: overlayDimension,
                         child: SpinKitThreeBounce(
-                            color: AppColors.white, size: 16),
+                          color: AppColors.white,
+                          size: 16,
+                        ),
                       ),
                     if (hasFailed)
                       SizedBox.square(
@@ -263,11 +266,8 @@ class _MiniPlayerState extends State<MiniPlayer> with StreamSubscriber {
                 ),
                 Expanded(
                   child: Padding(
-                    padding:
-                        const EdgeInsets.symmetric(horizontal: 16),
-                    child: MarqueeText(
-                      text: playable.title,
-                    ),
+                    padding: const EdgeInsets.symmetric(horizontal: 16),
+                    child: MarqueeText(text: playable.title),
                   ),
                 ),
                 Row(
@@ -286,10 +286,7 @@ class _MiniPlayerState extends State<MiniPlayer> with StreamSubscriber {
                     IconButton(
                       key: MiniPlayer.nextButtonKey,
                       onPressed: audioHandler.skipToNext,
-                      icon: const Icon(
-                        CupertinoIcons.forward_fill,
-                        size: 24,
-                      ),
+                      icon: const Icon(CupertinoIcons.forward_fill, size: 24),
                     ),
                   ],
                 ),
@@ -315,24 +312,25 @@ class _MiniPlayerProgressBarState extends State<MiniPlayerProgressBar>
   Duration _duration = Duration.zero;
   var _position = Duration.zero;
 
-  final timeStampStyle = const TextStyle(
-    fontSize: 12,
-    color: Colors.white54,
-  );
+  final timeStampStyle = const TextStyle(fontSize: 12, color: Colors.white54);
 
   @override
   void initState() {
     super.initState();
 
-    subscribe(audioHandler.player.positionStream.listen((position) {
-      setState(() => _position = position);
-    }));
+    subscribe(
+      audioHandler.player.positionStream.listen((position) {
+        setState(() => _position = position);
+      }),
+    );
 
-    subscribe(audioHandler.mediaItem.listen((mediaItem) {
-      if (mediaItem != null && mediaItem.duration != null) {
-        setState(() => _duration = mediaItem.duration!);
-      }
-    }));
+    subscribe(
+      audioHandler.mediaItem.listen((mediaItem) {
+        if (mediaItem != null && mediaItem.duration != null) {
+          setState(() => _duration = mediaItem.duration!);
+        }
+      }),
+    );
   }
 
   @override

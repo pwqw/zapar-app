@@ -44,8 +44,9 @@ void main() {
   });
 
   testWidgets('shows singular "song" for count of 1', (tester) async {
-    when(genreProviderMock.genres)
-        .thenReturn([Genre.fake(name: 'Blues', songCount: 1)]);
+    when(
+      genreProviderMock.genres,
+    ).thenReturn([Genre.fake(name: 'Blues', songCount: 1)]);
     when(genreProviderMock.fetch()).thenAnswer((_) async {});
 
     await tester.pumpWidget(buildTestApp());
@@ -56,8 +57,9 @@ void main() {
   });
 
   testWidgets('shows Unknown Genre for empty name', (tester) async {
-    when(genreProviderMock.genres)
-        .thenReturn([Genre.fake(name: '', songCount: 5)]);
+    when(
+      genreProviderMock.genres,
+    ).thenReturn([Genre.fake(name: '', songCount: 5)]);
     when(genreProviderMock.fetch()).thenAnswer((_) async {});
 
     await tester.pumpWidget(buildTestApp());

@@ -56,7 +56,8 @@ class _TwoFactorChallengeScreenState extends State<TwoFactorChallengeScreen> {
       builder: (BuildContext context) => AlertDialog(
         title: const Text('Error'),
         content: Text(
-          message ?? 'There was a problem verifying the code. Please try again.',
+          message ??
+              'There was a problem verifying the code. Please try again.',
         ),
         actions: <Widget>[
           TextButton(
@@ -102,8 +103,10 @@ class _TwoFactorChallengeScreenState extends State<TwoFactorChallengeScreen> {
     if (successful && mounted) {
       preferences.host = widget.host;
       preferences.userEmail = widget.email;
-      Navigator.of(context, rootNavigator: true)
-          .pushReplacementNamed(DataLoadingScreen.routeName);
+      Navigator.of(
+        context,
+        rootNavigator: true,
+      ).pushReplacementNamed(DataLoadingScreen.routeName);
     }
   }
 
@@ -157,10 +160,10 @@ class _TwoFactorChallengeScreenState extends State<TwoFactorChallengeScreen> {
                       onPressed: _verifying
                           ? null
                           : () => _switchMode(
-                                _mode == _CodeMode.totp
-                                    ? _CodeMode.recovery
-                                    : _CodeMode.totp,
-                              ),
+                              _mode == _CodeMode.totp
+                                  ? _CodeMode.recovery
+                                  : _CodeMode.totp,
+                            ),
                     ),
                     _FooterButton(
                       label: 'Back to login',
@@ -213,9 +216,7 @@ class _TwoFactorChallengeScreenState extends State<TwoFactorChallengeScreen> {
         inputFormatters: [_UpperCaseFormatter()],
         onChanged: (value) => _code = value,
         onSubmitted: (_) => verify(),
-        decoration: const InputDecoration(
-          hintText: 'Recovery code',
-        ),
+        decoration: const InputDecoration(hintText: 'Recovery code'),
       ),
     ];
   }
@@ -226,7 +227,7 @@ class _FooterButton extends StatelessWidget {
   final VoidCallback? onPressed;
 
   const _FooterButton({Key? key, required this.label, this.onPressed})
-      : super(key: key);
+    : super(key: key);
 
   @override
   Widget build(BuildContext context) {

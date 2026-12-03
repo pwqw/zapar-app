@@ -41,13 +41,14 @@ void main() {
     when(audioHandlerMock.queued(any)).thenAnswer((_) async => false);
     when(audioHandlerMock.queueAfterCurrent(any)).thenAnswer((_) async {});
     when(audioHandlerMock.queueToBottom(any)).thenAnswer((_) async {});
-    when(audioHandlerMock.replaceQueue(
-      any,
-      shuffle: anyNamed('shuffle'),
-      autoPlay: anyNamed('autoPlay'),
-    )).thenAnswer((_) async {});
-    when(audioHandlerMock.maybeQueueAndPlay(any))
-        .thenAnswer((_) async {});
+    when(
+      audioHandlerMock.replaceQueue(
+        any,
+        shuffle: anyNamed('shuffle'),
+        autoPlay: anyNamed('autoPlay'),
+      ),
+    ).thenAnswer((_) async {});
+    when(audioHandlerMock.maybeQueueAndPlay(any)).thenAnswer((_) async {});
 
     app.audioHandler = audioHandlerMock;
   });
@@ -101,17 +102,15 @@ void main() {
 
   group('structure', () {
     testWidgets('renders title and author', (tester) async {
-      await mount(
-        tester,
-        Podcast.fake(title: 'My Show', author: 'Jane Doe'),
-      );
+      await mount(tester, Podcast.fake(title: 'My Show', author: 'Jane Doe'));
 
       expect(find.text('My Show'), findsOneWidget);
       expect(find.text('Jane Doe'), findsOneWidget);
     });
 
-    testWidgets('renders description, capped at 3 lines with ellipsis',
-        (tester) async {
+    testWidgets('renders description, capped at 3 lines with ellipsis', (
+      tester,
+    ) async {
       // A long description so we can assert truncation actually applies.
       const description =
           'A long-running show about coffee, code, and everything in '
@@ -166,32 +165,30 @@ void main() {
       expect(find.text(''), findsNothing);
     });
 
-    testWidgets(
-      'shows "Play All" when there is no current episode',
-      (tester) async {
-        await mount(tester, Podcast.fake(title: 'A'));
+    testWidgets('shows "Play All" when there is no current episode', (
+      tester,
+    ) async {
+      await mount(tester, Podcast.fake(title: 'A'));
 
-        expect(find.text('Play All'), findsOneWidget);
-        expect(find.text('Continue'), findsNothing);
-      },
-    );
+      expect(find.text('Play All'), findsOneWidget);
+      expect(find.text('Continue'), findsNothing);
+    });
 
-    testWidgets(
-      'shows "Continue" when there is a current episode',
-      (tester) async {
-        final podcast = Podcast.fake(
-          title: 'A',
-          state: PodcastState(
-            currentEpisodeId: 'ep-mid',
-            progresses: {'ep-mid': 120},
-          ),
-        );
-        await mount(tester, podcast);
+    testWidgets('shows "Continue" when there is a current episode', (
+      tester,
+    ) async {
+      final podcast = Podcast.fake(
+        title: 'A',
+        state: PodcastState(
+          currentEpisodeId: 'ep-mid',
+          progresses: {'ep-mid': 120},
+        ),
+      );
+      await mount(tester, podcast);
 
-        expect(find.text('Continue'), findsOneWidget);
-        expect(find.text('Play All'), findsNothing);
-      },
-    );
+      expect(find.text('Continue'), findsOneWidget);
+      expect(find.text('Play All'), findsNothing);
+    });
 
     testWidgets('renders Favorite + Shuffle in the quick row', (tester) async {
       await mount(tester, Podcast.fake());
@@ -200,28 +197,28 @@ void main() {
       expect(find.text('Shuffle'), findsOneWidget);
     });
 
-    testWidgets('shows "Undo Favorite" when podcast.favorite is true',
-        (tester) async {
+    testWidgets('shows "Undo Favorite" when podcast.favorite is true', (
+      tester,
+    ) async {
       await mount(tester, Podcast.fake(favorite: true));
 
       expect(find.text('Undo Favorite'), findsOneWidget);
       expect(find.text('Favorite'), findsNothing);
     });
 
-    testWidgets(
-      'hides Favorite when koel version is below 7.11.0',
-      (tester) async {
-        AppState.set(['app', 'apiVersion'], Version.parse('7.10.0'));
+    testWidgets('hides Favorite when koel version is below 7.11.0', (
+      tester,
+    ) async {
+      AppState.set(['app', 'apiVersion'], Version.parse('7.10.0'));
 
-        await mount(tester, Podcast.fake());
+      await mount(tester, Podcast.fake());
 
-        expect(find.text('Favorite'), findsNothing);
-        expect(find.text('Undo Favorite'), findsNothing);
-        // Play All / Shuffle stay.
-        expect(find.text('Play All'), findsOneWidget);
-        expect(find.text('Shuffle'), findsOneWidget);
-      },
-    );
+      expect(find.text('Favorite'), findsNothing);
+      expect(find.text('Undo Favorite'), findsNothing);
+      // Play All / Shuffle stay.
+      expect(find.text('Play All'), findsOneWidget);
+      expect(find.text('Shuffle'), findsOneWidget);
+    });
 
     testWidgets('renders Refresh and Unsubscribe rows', (tester) async {
       await mount(tester, Podcast.fake());
@@ -236,8 +233,9 @@ void main() {
       'tapping Favorite delegates to PodcastProvider.toggleFavorite',
       (tester) async {
         final podcast = Podcast.fake();
-        when(podcastProviderMock.toggleFavorite(podcast))
-            .thenAnswer((_) async {});
+        when(
+          podcastProviderMock.toggleFavorite(podcast),
+        ).thenAnswer((_) async {});
 
         await mount(tester, podcast);
         await tester.tap(find.text('Favorite'));
@@ -247,25 +245,26 @@ void main() {
       },
     );
 
-    testWidgets(
-      'tapping Play All replaces the queue without shuffling',
-      (tester) async {
-        final podcast = Podcast.fake();
-        final episodes = Song.fakeMany(3);
-        when(playableProviderMock.fetchForPodcast(
+    testWidgets('tapping Play All replaces the queue without shuffling', (
+      tester,
+    ) async {
+      final podcast = Podcast.fake();
+      final episodes = Song.fakeMany(3);
+      when(
+        playableProviderMock.fetchForPodcast(
           podcast.id,
           forceRefresh: anyNamed('forceRefresh'),
           getUpdates: anyNamed('getUpdates'),
-        )).thenAnswer((_) async => episodes);
+        ),
+      ).thenAnswer((_) async => episodes);
 
-        await mount(tester, podcast);
-        await tester.tap(find.text('Play All'));
-        await tester.pumpAndSettle();
+      await mount(tester, podcast);
+      await tester.tap(find.text('Play All'));
+      await tester.pumpAndSettle();
 
-        verify(audioHandlerMock.replaceQueue(episodes)).called(1);
-        verifyNever(audioHandlerMock.maybeQueueAndPlay(any));
-      },
-    );
+      verify(audioHandlerMock.replaceQueue(episodes)).called(1);
+      verifyNever(audioHandlerMock.maybeQueueAndPlay(any));
+    });
 
     testWidgets(
       'tapping Continue queues all episodes silently and resumes the current one',
@@ -280,20 +279,21 @@ void main() {
         final epMid = Song.fake(id: 'ep-mid');
         final ep3 = Song.fake(id: 'ep-3');
         final episodes = [ep1, epMid, ep3];
-        when(playableProviderMock.fetchForPodcast(
-          podcast.id,
-          forceRefresh: anyNamed('forceRefresh'),
-          getUpdates: anyNamed('getUpdates'),
-        )).thenAnswer((_) async => episodes);
+        when(
+          playableProviderMock.fetchForPodcast(
+            podcast.id,
+            forceRefresh: anyNamed('forceRefresh'),
+            getUpdates: anyNamed('getUpdates'),
+          ),
+        ).thenAnswer((_) async => episodes);
 
         await mount(tester, podcast);
         await tester.tap(find.text('Continue'));
         await tester.pumpAndSettle();
 
-        verify(audioHandlerMock.replaceQueue(
-          episodes,
-          autoPlay: false,
-        )).called(1);
+        verify(
+          audioHandlerMock.replaceQueue(episodes, autoPlay: false),
+        ).called(1);
         verify(audioHandlerMock.maybeQueueAndPlay(epMid)).called(1);
       },
     );
@@ -308,11 +308,13 @@ void main() {
           ),
         );
         final episodes = Song.fakeMany(2);
-        when(playableProviderMock.fetchForPodcast(
-          podcast.id,
-          forceRefresh: anyNamed('forceRefresh'),
-          getUpdates: anyNamed('getUpdates'),
-        )).thenAnswer((_) async => episodes);
+        when(
+          playableProviderMock.fetchForPodcast(
+            podcast.id,
+            forceRefresh: anyNamed('forceRefresh'),
+            getUpdates: anyNamed('getUpdates'),
+          ),
+        ).thenAnswer((_) async => episodes);
 
         await mount(tester, podcast);
         await tester.tap(find.text('Continue'));
@@ -323,38 +325,38 @@ void main() {
       },
     );
 
-    testWidgets(
-      'tapping Shuffle replaces the queue with shuffle',
-      (tester) async {
-        final podcast = Podcast.fake();
-        final episodes = Song.fakeMany(3);
-        when(playableProviderMock.fetchForPodcast(
+    testWidgets('tapping Shuffle replaces the queue with shuffle', (
+      tester,
+    ) async {
+      final podcast = Podcast.fake();
+      final episodes = Song.fakeMany(3);
+      when(
+        playableProviderMock.fetchForPodcast(
           podcast.id,
           forceRefresh: anyNamed('forceRefresh'),
           getUpdates: anyNamed('getUpdates'),
-        )).thenAnswer((_) async => episodes);
+        ),
+      ).thenAnswer((_) async => episodes);
 
-        await mount(tester, podcast);
-        await tester.tap(find.text('Shuffle'));
-        await tester.pumpAndSettle();
+      await mount(tester, podcast);
+      await tester.tap(find.text('Shuffle'));
+      await tester.pumpAndSettle();
 
-        verify(audioHandlerMock.replaceQueue(
-          episodes,
-          shuffle: true,
-        )).called(1);
-      },
-    );
+      verify(audioHandlerMock.replaceQueue(episodes, shuffle: true)).called(1);
+    });
 
     testWidgets(
       'Refresh shows a spinner while in flight, then dismisses + toasts',
       (tester) async {
         final podcast = Podcast.fake();
         final completer = Completer<List<Song>>();
-        when(playableProviderMock.fetchForPodcast(
-          podcast.id,
-          forceRefresh: anyNamed('forceRefresh'),
-          getUpdates: anyNamed('getUpdates'),
-        )).thenAnswer((_) => completer.future);
+        when(
+          playableProviderMock.fetchForPodcast(
+            podcast.id,
+            forceRefresh: anyNamed('forceRefresh'),
+            getUpdates: anyNamed('getUpdates'),
+          ),
+        ).thenAnswer((_) => completer.future);
 
         await mount(tester, podcast);
         await tester.tap(find.text('Refresh'));
@@ -370,11 +372,13 @@ void main() {
         completer.complete(<Song>[]);
         await tester.pumpAndSettle();
 
-        verify(playableProviderMock.fetchForPodcast(
-          podcast.id,
-          forceRefresh: true,
-          getUpdates: true,
-        )).called(1);
+        verify(
+          playableProviderMock.fetchForPodcast(
+            podcast.id,
+            forceRefresh: true,
+            getUpdates: true,
+          ),
+        ).called(1);
         expect(find.text('Refreshing…'), findsNothing);
         expect(find.text('Feed refreshed'), findsOneWidget);
 
@@ -383,77 +387,83 @@ void main() {
       },
     );
 
-    testWidgets(
-      'Refresh shows an error overlay when the fetch throws',
-      (tester) async {
-        final podcast = Podcast.fake();
-        when(playableProviderMock.fetchForPodcast(
+    testWidgets('Refresh shows an error overlay when the fetch throws', (
+      tester,
+    ) async {
+      final podcast = Podcast.fake();
+      when(
+        playableProviderMock.fetchForPodcast(
           podcast.id,
           forceRefresh: anyNamed('forceRefresh'),
           getUpdates: anyNamed('getUpdates'),
-        )).thenThrow(Exception('boom'));
+        ),
+      ).thenThrow(Exception('boom'));
 
-        await mount(tester, podcast);
-        await tester.tap(find.text('Refresh'));
-        await tester.pumpAndSettle();
+      await mount(tester, podcast);
+      await tester.tap(find.text('Refresh'));
+      await tester.pumpAndSettle();
 
-        expect(find.text('Refresh failed'), findsOneWidget);
-        expect(find.text('Feed refreshed'), findsNothing);
+      expect(find.text('Refresh failed'), findsOneWidget);
+      expect(find.text('Feed refreshed'), findsNothing);
 
-        // Drain showOverlay's auto-dismiss timer.
-        await tester.pump(const Duration(seconds: 3));
-      },
-    );
+      // Drain showOverlay's auto-dismiss timer.
+      await tester.pump(const Duration(seconds: 3));
+    });
 
-    testWidgets(
-      'other rows are disabled while a refresh is in flight',
-      (tester) async {
-        final podcast = Podcast.fake();
-        final completer = Completer<List<Song>>();
-        when(playableProviderMock.fetchForPodcast(
+    testWidgets('other rows are disabled while a refresh is in flight', (
+      tester,
+    ) async {
+      final podcast = Podcast.fake();
+      final completer = Completer<List<Song>>();
+      when(
+        playableProviderMock.fetchForPodcast(
           podcast.id,
           forceRefresh: anyNamed('forceRefresh'),
           getUpdates: anyNamed('getUpdates'),
-        )).thenAnswer((_) => completer.future);
+        ),
+      ).thenAnswer((_) => completer.future);
 
-        await mount(tester, podcast);
-        await tester.tap(find.text('Refresh'));
-        await tester.pump();
+      await mount(tester, podcast);
+      await tester.tap(find.text('Refresh'));
+      await tester.pump();
 
-        // While in flight, tapping the other actions should be a no-op
-        // (rows are visually dimmed and onTap is null).
-        await tester.tap(find.text('Favorite'));
-        await tester.tap(find.text('Play All'));
-        await tester.tap(find.text('Shuffle'));
-        await tester.tap(find.text('Unsubscribe'));
-        await tester.pump();
+      // While in flight, tapping the other actions should be a no-op
+      // (rows are visually dimmed and onTap is null).
+      await tester.tap(find.text('Favorite'));
+      await tester.tap(find.text('Play All'));
+      await tester.tap(find.text('Shuffle'));
+      await tester.tap(find.text('Unsubscribe'));
+      await tester.pump();
 
-        verifyNever(podcastProviderMock.toggleFavorite(any));
-        verifyNever(audioHandlerMock.replaceQueue(
+      verifyNever(podcastProviderMock.toggleFavorite(any));
+      verifyNever(
+        audioHandlerMock.replaceQueue(
           any,
           shuffle: anyNamed('shuffle'),
           autoPlay: anyNamed('autoPlay'),
-        ));
-        // Confirm dialog must NOT have opened.
-        expect(find.text('Unsubscribe?'), findsNothing);
+        ),
+      );
+      // Confirm dialog must NOT have opened.
+      expect(find.text('Unsubscribe?'), findsNothing);
 
-        // Resolve so the test exits cleanly.
-        completer.complete(<Song>[]);
-        await tester.pumpAndSettle();
-        await tester.pump(const Duration(seconds: 3));
-      },
-    );
+      // Resolve so the test exits cleanly.
+      completer.complete(<Song>[]);
+      await tester.pumpAndSettle();
+      await tester.pump(const Duration(seconds: 3));
+    });
 
     testWidgets(
       'dismissing the sheet mid-refresh still surfaces the toast on completion',
       (tester) async {
         final podcast = Podcast.fake();
         final completer = Completer<List<Song>>();
-        when(playableProviderMock.fetchForPodcast(
-          podcast.id,
-          forceRefresh: anyNamed('forceRefresh'),
-          getUpdates: anyNamed('getUpdates'),
-        )).thenAnswer((_) => completer.future);
+        when(
+          playableProviderMock.fetchForPodcast(
+            podcast.id,
+            forceRefresh: anyNamed('forceRefresh'),
+            getUpdates: anyNamed('getUpdates'),
+          ),
+        ).thenAnswer((_) => completer.future);
 
         await mount(tester, podcast);
         await tester.tap(find.text('Refresh'));
@@ -482,8 +492,9 @@ void main() {
       'tapping Unsubscribe shows a confirm dialog and delegates on confirm',
       (tester) async {
         final podcast = Podcast.fake(title: 'Bye');
-        when(podcastProviderMock.unsubscribePodcast(podcast))
-            .thenAnswer((_) async {});
+        when(
+          podcastProviderMock.unsubscribePodcast(podcast),
+        ).thenAnswer((_) async {});
 
         await mount(tester, podcast);
         await tester.tap(find.text('Unsubscribe'));
@@ -493,8 +504,9 @@ void main() {
         expect(find.text('Unsubscribe?'), findsOneWidget);
 
         // Tap the dialog's Unsubscribe button.
-        await tester
-            .tap(find.widgetWithText(CupertinoDialogAction, 'Unsubscribe'));
+        await tester.tap(
+          find.widgetWithText(CupertinoDialogAction, 'Unsubscribe'),
+        );
         await tester.pumpAndSettle();
 
         verify(podcastProviderMock.unsubscribePodcast(podcast)).called(1);
@@ -503,23 +515,21 @@ void main() {
       },
     );
 
-    testWidgets(
-      'cancelling the Unsubscribe confirm leaves the podcast alone',
-      (tester) async {
-        final podcast = Podcast.fake(title: 'Stay');
+    testWidgets('cancelling the Unsubscribe confirm leaves the podcast alone', (
+      tester,
+    ) async {
+      final podcast = Podcast.fake(title: 'Stay');
 
-        await mount(tester, podcast);
-        await tester.tap(find.text('Unsubscribe'));
-        await tester.pumpAndSettle();
+      await mount(tester, podcast);
+      await tester.tap(find.text('Unsubscribe'));
+      await tester.pumpAndSettle();
 
-        await tester
-            .tap(find.widgetWithText(CupertinoDialogAction, 'Cancel'));
-        await tester.pumpAndSettle();
+      await tester.tap(find.widgetWithText(CupertinoDialogAction, 'Cancel'));
+      await tester.pumpAndSettle();
 
-        verifyNever(podcastProviderMock.unsubscribePodcast(any));
-        // Sheet is still open.
-        expect(find.byType(PodcastActionSheet), findsOneWidget);
-      },
-    );
+      verifyNever(podcastProviderMock.unsubscribePodcast(any));
+      // Sheet is still open.
+      expect(find.byType(PodcastActionSheet), findsOneWidget);
+    });
   });
 }

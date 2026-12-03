@@ -14,36 +14,36 @@ class PlayableThumbnail extends StatelessWidget {
     Key? key,
     required this.playable,
     this.playing = false,
-  })  : size = ThumbnailSize.xs,
-        super(key: key);
+  }) : size = ThumbnailSize.xs,
+       super(key: key);
 
   const PlayableThumbnail.sm({
     Key? key,
     required this.playable,
     this.playing = false,
-  })  : size = ThumbnailSize.sm,
-        super(key: key);
+  }) : size = ThumbnailSize.sm,
+       super(key: key);
 
   const PlayableThumbnail.md({
     Key? key,
     required this.playable,
     this.playing = false,
-  })  : size = ThumbnailSize.md,
-        super(key: key);
+  }) : size = ThumbnailSize.md,
+       super(key: key);
 
   const PlayableThumbnail.lg({
     Key? key,
     required this.playable,
     this.playing = false,
-  })  : size = ThumbnailSize.lg,
-        super(key: key);
+  }) : size = ThumbnailSize.lg,
+       super(key: key);
 
   const PlayableThumbnail.xl({
     Key? key,
     required this.playable,
     this.playing = false,
-  })  : size = ThumbnailSize.xl,
-        super(key: key);
+  }) : size = ThumbnailSize.xl,
+       super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -124,7 +124,7 @@ class PlayingPlayableThumbnail extends StatelessWidget {
   final Playable playable;
 
   const PlayingPlayableThumbnail({Key? key, required this.playable})
-      : super(key: key);
+    : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -137,7 +137,7 @@ class PlayingPlayableThumbnail extends StatelessWidget {
             dimension: double.infinity,
             child: DecoratedBox(
               decoration: BoxDecoration(
-                color: Color(0xFF410928).withOpacity(.7),
+                color: Color(0xFF410928).withValues(alpha: .7),
               ),
             ),
           ),

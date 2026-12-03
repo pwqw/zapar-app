@@ -33,58 +33,64 @@ class AppRouter {
     BuildContext context, {
     required dynamic albumId,
   }) async {
-    await Navigator.of(context).push(CupertinoPageRoute(
-      builder: (_) => const AlbumDetailsScreen(),
-      settings: RouteSettings(
-        name: AlbumDetailsScreen.routeName,
-        arguments: albumId,
+    await Navigator.of(context).push(
+      CupertinoPageRoute(
+        builder: (_) => const AlbumDetailsScreen(),
+        settings: RouteSettings(
+          name: AlbumDetailsScreen.routeName,
+          arguments: albumId,
+        ),
       ),
-    ));
+    );
   }
 
   Future<void> gotoArtistDetailsScreen(
     BuildContext context, {
     required dynamic artistId,
   }) async {
-    await Navigator.of(context).push(CupertinoPageRoute(
-      builder: (_) => const ArtistDetailsScreen(),
-      settings: RouteSettings(
-        name: ArtistDetailsScreen.routeName,
-        arguments: artistId,
+    await Navigator.of(context).push(
+      CupertinoPageRoute(
+        builder: (_) => const ArtistDetailsScreen(),
+        settings: RouteSettings(
+          name: ArtistDetailsScreen.routeName,
+          arguments: artistId,
+        ),
       ),
-    ));
+    );
   }
 
   gotoPodcastDetailsScreen(
     BuildContext context, {
     required String podcastId,
   }) async {
-    await Navigator.of(context).push(CupertinoPageRoute(
-      builder: (_) => const PodcastDetailsScreen(),
-      settings: RouteSettings(
-        name: PodcastDetailsScreen.routeName,
-        arguments: podcastId,
+    await Navigator.of(context).push(
+      CupertinoPageRoute(
+        builder: (_) => const PodcastDetailsScreen(),
+        settings: RouteSettings(
+          name: PodcastDetailsScreen.routeName,
+          arguments: podcastId,
+        ),
       ),
-    ));
+    );
   }
 
-  gotoGenreDetailsScreen(
-    BuildContext context, {
-    required Genre genre,
-  }) async {
-    await Navigator.of(context).push(CupertinoPageRoute(
-      builder: (_) => const GenreDetailsScreen(),
-      settings: RouteSettings(
-        name: GenreDetailsScreen.routeName,
-        arguments: genre,
+  gotoGenreDetailsScreen(BuildContext context, {required Genre genre}) async {
+    await Navigator.of(context).push(
+      CupertinoPageRoute(
+        builder: (_) => const GenreDetailsScreen(),
+        settings: RouteSettings(
+          name: GenreDetailsScreen.routeName,
+          arguments: genre,
+        ),
       ),
-    ));
+    );
   }
 
   Future<void> openNowPlayingScreen(BuildContext context) async {
-    await Navigator.of(context, rootNavigator: true).push(
-      NowPlayingPageRoute(builder: (_) => const NowPlayingScreen()),
-    );
+    await Navigator.of(
+      context,
+      rootNavigator: true,
+    ).push(NowPlayingPageRoute(builder: (_) => const NowPlayingScreen()));
   }
 
   Future<void> showCreatePlaylistSheet(BuildContext context) async {

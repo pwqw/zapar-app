@@ -3,7 +3,6 @@ import 'package:app/providers/recently_played_provider.dart';
 import 'package:app/providers/playable_provider.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mockito/annotations.dart';
-import 'package:mockito/mockito.dart';
 
 import 'recently_played_provider_test.mocks.dart';
 

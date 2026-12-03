@@ -30,17 +30,18 @@ class SimplePlayableList extends StatelessWidget {
       children: <Widget>[
         if (headingText != null)
           GestureDetector(
-              behavior: HitTestBehavior.opaque,
-              onTap: onHeaderTap,
-              child: Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: AppDimensions.hPadding,
-                ),
-                child: Heading5(text: headingText),
-              )),
+            behavior: HitTestBehavior.opaque,
+            onTap: onHeaderTap,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(
+                horizontal: AppDimensions.hPadding,
+              ),
+              child: Heading5(text: headingText),
+            ),
+          ),
         ...playables.map(
           (playable) => PlayableRow(playable: playable, bordered: bordered),
-        )
+        ),
       ],
     );
   }

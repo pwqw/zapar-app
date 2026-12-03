@@ -20,8 +20,10 @@ class _RadioNowPlayingScreenState extends State<RadioNowPlayingScreen> {
 
   void _onDragUpdate(DragUpdateDetails details) {
     setState(() {
-      _dragOffset =
-          (_dragOffset + details.delta.dy).clamp(0.0, double.infinity);
+      _dragOffset = (_dragOffset + details.delta.dy).clamp(
+        0.0,
+        double.infinity,
+      );
     });
   }
 
@@ -51,7 +53,8 @@ class _RadioNowPlayingScreenState extends State<RadioNowPlayingScreen> {
 
         final ImageProvider<Object> stationImage = station.logo != null
             ? CachedNetworkImageProvider(station.logo!)
-            : const AssetImage('assets/images/default-image.webp') as ImageProvider<Object>;
+            : const AssetImage('assets/images/default-image.webp')
+                  as ImageProvider<Object>;
 
         final frostBackground = SizedBox(
           width: double.infinity,
@@ -73,33 +76,31 @@ class _RadioNowPlayingScreenState extends State<RadioNowPlayingScreen> {
         );
 
         return AnimatedContainer(
-            duration: _dragOffset == 0
-                ? const Duration(milliseconds: 200)
-                : Duration.zero,
-            curve: Curves.easeOut,
-            transform: Matrix4.translationValues(0, _dragOffset, 0),
-            child: ClipRRect(
-              borderRadius:
-                  Theme.of(context).platform == TargetPlatform.iOS
-                      ? const BorderRadius.vertical(
-                          top: Radius.circular(38.5))
-                      : BorderRadius.zero,
-              child: Material(
-                type: MaterialType.transparency,
-                child: Stack(
-                  children: <Widget>[
-                    const GradientDecoratedContainer(),
-                    frostBackground,
-                    Container(color: Colors.black38),
-                    SafeArea(
-                      child: Container(
-                        height: screenHeight,
-                        padding: const EdgeInsets.all(24),
-                        child: GestureDetector(
-                          onVerticalDragUpdate: _onDragUpdate,
-                          onVerticalDragEnd: _onDragEnd,
-                          behavior: HitTestBehavior.translucent,
-                          child: Column(
+          duration: _dragOffset == 0
+              ? const Duration(milliseconds: 200)
+              : Duration.zero,
+          curve: Curves.easeOut,
+          transform: Matrix4.translationValues(0, _dragOffset, 0),
+          child: ClipRRect(
+            borderRadius: Theme.of(context).platform == TargetPlatform.iOS
+                ? const BorderRadius.vertical(top: Radius.circular(38.5))
+                : BorderRadius.zero,
+            child: Material(
+              type: MaterialType.transparency,
+              child: Stack(
+                children: <Widget>[
+                  const GradientDecoratedContainer(),
+                  frostBackground,
+                  Container(color: Colors.black38),
+                  SafeArea(
+                    child: Container(
+                      height: screenHeight,
+                      padding: const EdgeInsets.all(24),
+                      child: GestureDetector(
+                        onVerticalDragUpdate: _onDragUpdate,
+                        onVerticalDragEnd: _onDragEnd,
+                        behavior: HitTestBehavior.translucent,
+                        child: Column(
                           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                           children: <Widget>[
                             // Drag handle
@@ -115,8 +116,7 @@ class _RadioNowPlayingScreenState extends State<RadioNowPlayingScreen> {
                             ),
                             // Station image
                             Padding(
-                              padding:
-                                  const EdgeInsets.symmetric(vertical: 24),
+                              padding: const EdgeInsets.symmetric(vertical: 24),
                               child: ClipRRect(
                                 borderRadius: BorderRadius.circular(16),
                                 child: SizedBox.square(
@@ -136,8 +136,7 @@ class _RadioNowPlayingScreenState extends State<RadioNowPlayingScreen> {
                             Column(
                               children: <Widget>[
                                 MarqueeText(
-                                  text: radioPlayer.streamTitle ??
-                                      station.name,
+                                  text: radioPlayer.streamTitle ?? station.name,
                                   style: const TextStyle(
                                     fontSize: 20,
                                     fontWeight: FontWeight.w600,
@@ -159,17 +158,19 @@ class _RadioNowPlayingScreenState extends State<RadioNowPlayingScreen> {
                                   const Text(
                                     'Connecting…',
                                     style: TextStyle(
-                                        color: Colors.white38,
-                                        fontSize: 14),
+                                      color: Colors.white38,
+                                      fontSize: 14,
+                                    ),
                                   )
                                 else if (radioPlayer.playing)
                                   Container(
                                     padding: const EdgeInsets.symmetric(
-                                        horizontal: 12, vertical: 6),
+                                      horizontal: 12,
+                                      vertical: 6,
+                                    ),
                                     decoration: BoxDecoration(
                                       color: Colors.white.withOpacity(0.15),
-                                      borderRadius:
-                                          BorderRadius.circular(100),
+                                      borderRadius: BorderRadius.circular(100),
                                     ),
                                     child: Row(
                                       mainAxisSize: MainAxisSize.min,
@@ -199,13 +200,14 @@ class _RadioNowPlayingScreenState extends State<RadioNowPlayingScreen> {
                             ),
                             // Play/pause control
                             Row(
-                              mainAxisAlignment:
-                                  MainAxisAlignment.spaceEvenly,
+                              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                               children: <Widget>[
                                 const IconButton(
                                   onPressed: null,
-                                  icon: Icon(CupertinoIcons.backward_fill,
-                                      color: Colors.white12),
+                                  icon: Icon(
+                                    CupertinoIcons.backward_fill,
+                                    color: Colors.white12,
+                                  ),
                                   iconSize: 48,
                                 ),
                                 IconButton(
@@ -219,8 +221,10 @@ class _RadioNowPlayingScreenState extends State<RadioNowPlayingScreen> {
                                 ),
                                 const IconButton(
                                   onPressed: null,
-                                  icon: Icon(CupertinoIcons.forward_fill,
-                                      color: Colors.white12),
+                                  icon: Icon(
+                                    CupertinoIcons.forward_fill,
+                                    color: Colors.white12,
+                                  ),
                                   iconSize: 48,
                                 ),
                               ],
@@ -228,14 +232,15 @@ class _RadioNowPlayingScreenState extends State<RadioNowPlayingScreen> {
                             // Volume slider
                             const VolumeSlider(),
                           ],
-                        )),
+                        ),
                       ),
                     ),
-                  ],
-                ),
+                  ),
+                ],
               ),
             ),
-          );
+          ),
+        );
       },
     );
   }

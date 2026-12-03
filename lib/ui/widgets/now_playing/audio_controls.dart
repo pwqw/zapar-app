@@ -42,9 +42,11 @@ class _PlayPauseButtonState extends State<PlayPauseButton>
   @override
   void initState() {
     super.initState();
-    subscribe(audioHandler.playbackState.listen((PlaybackState value) {
-      setState(() => _state = value);
-    }));
+    subscribe(
+      audioHandler.playbackState.listen((PlaybackState value) {
+        setState(() => _state = value);
+      }),
+    );
   }
 
   @override

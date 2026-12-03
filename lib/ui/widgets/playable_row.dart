@@ -56,8 +56,9 @@ class _PlayableRowState extends State<PlayableRow> {
         return position;
       }
 
-      position =
-          await context.read<PodcastProvider>().getEpisodeProgress(playable);
+      position = await context.read<PodcastProvider>().getEpisodeProgress(
+        playable,
+      );
       audioHandler.setPlaybackPositionToState(playable.id, position);
 
       return position;
@@ -107,10 +108,11 @@ class _PlayableRowState extends State<PlayableRow> {
             leading: widget.listContext == PlayableListContext.album
                 ? PlayableRowTrackNumber(song: widget.playable as Song)
                 : widget.listContext == PlayableListContext.podcast
-                    ? null
-                    : PlayableRowThumbnail(playable: widget.playable),
-            minLeadingWidth:
-                widget.listContext == PlayableListContext.album ? 0 : null,
+                ? null
+                : PlayableRowThumbnail(playable: widget.playable),
+            minLeadingWidth: widget.listContext == PlayableListContext.album
+                ? 0
+                : null,
             title: Text(widget.playable.title, overflow: TextOverflow.ellipsis),
             subtitle: Text(
               _subtitle(),
@@ -132,10 +134,8 @@ class _PlayableRowState extends State<PlayableRow> {
 class PlayableRowTrackNumber extends StatelessWidget {
   final Song song;
 
-  const PlayableRowTrackNumber({
-    Key? key,
-    required this.song,
-  }) : super(key: key);
+  const PlayableRowTrackNumber({Key? key, required this.song})
+    : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -155,10 +155,8 @@ class PlayableRowTrackNumber extends StatelessWidget {
 class PlayableRowThumbnail extends StatefulWidget {
   final Playable playable;
 
-  const PlayableRowThumbnail({
-    Key? key,
-    required this.playable,
-  }) : super(key: key);
+  const PlayableRowThumbnail({Key? key, required this.playable})
+    : super(key: key);
 
   @override
   _PlayableRowThumbnailState createState() => _PlayableRowThumbnailState();
@@ -173,13 +171,17 @@ class _PlayableRowThumbnailState extends State<PlayableRowThumbnail>
   void initState() {
     super.initState();
 
-    subscribe(audioHandler.playbackState.listen((PlaybackState value) {
-      setState(() => _state = value);
-    }));
+    subscribe(
+      audioHandler.playbackState.listen((PlaybackState value) {
+        setState(() => _state = value);
+      }),
+    );
 
-    subscribe(audioHandler.mediaItem.listen((MediaItem? value) {
-      setState(() => _isCurrentPlayable = value?.id == widget.playable.id);
-    }));
+    subscribe(
+      audioHandler.mediaItem.listen((MediaItem? value) {
+        setState(() => _isCurrentPlayable = value?.id == widget.playable.id);
+      }),
+    );
   }
 
   @override
@@ -194,7 +196,8 @@ class _PlayableRowThumbnailState extends State<PlayableRowThumbnail>
 
     return PlayableThumbnail.sm(
       playable: widget.playable,
-      playing: state != null &&
+      playing:
+          state != null &&
           state.playing &&
           state.processingState != AudioProcessingState.completed &&
           state.processingState != AudioProcessingState.error &&
@@ -233,10 +236,8 @@ class PlayableRowTrailingActions extends StatelessWidget {
           )
         else
           GestureDetector(
-            onTap: () => router.showPlayableActionSheet(
-              context,
-              playable: playable,
-            ),
+            onTap: () =>
+                router.showPlayableActionSheet(context, playable: playable),
             child: const Icon(CupertinoIcons.ellipsis, size: 16),
           ),
       ],

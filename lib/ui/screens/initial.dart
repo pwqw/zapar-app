@@ -23,9 +23,9 @@ class _InitialScreenState extends State<InitialScreen> with StreamSubscriber {
 
     Connectivity().checkConnectivity().then((value) {
       if (value == ConnectivityResult.none) {
-        Navigator.of(context).pushReplacementNamed(
-          NoConnectionScreen.routeName,
-        );
+        Navigator.of(
+          context,
+        ).pushReplacementNamed(NoConnectionScreen.routeName);
       } else {
         _resolveAuthenticatedUser();
       }
@@ -35,15 +35,18 @@ class _InitialScreenState extends State<InitialScreen> with StreamSubscriber {
   Future<void> _resolveAuthenticatedUser() async {
     try {
       final user = await context.read<AuthProvider>().tryGetAuthUser();
-      Navigator.of(context).pushReplacement(PageRouteBuilder(
-        pageBuilder: (_, __, ___) =>
-            user == null ? const LoginScreen() : const DataLoadingScreen(),
-        transitionDuration: Duration.zero,
-      ));
-    } catch (e) {
-      await Navigator.of(context, rootNavigator: true).pushReplacementNamed(
-        LoginScreen.routeName,
+      Navigator.of(context).pushReplacement(
+        PageRouteBuilder(
+          pageBuilder: (_, __, ___) =>
+              user == null ? const LoginScreen() : const DataLoadingScreen(),
+          transitionDuration: Duration.zero,
+        ),
       );
+    } catch (e) {
+      await Navigator.of(
+        context,
+        rootNavigator: true,
+      ).pushReplacementNamed(LoginScreen.routeName);
     }
   }
 

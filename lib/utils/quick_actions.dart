@@ -19,7 +19,7 @@ class KoelQuickActions {
   var _searchFocusPending = false;
 
   KoelQuickActions({QuickActions quickActions = const QuickActions()})
-      : _quickActions = quickActions;
+    : _quickActions = quickActions;
 
   /// Emits a shortcut type each time the user triggers a quick action while the
   /// app is running.
@@ -56,8 +56,9 @@ class KoelQuickActions {
   }
 
   Future<void> setShortcuts({String? recentSubtitle}) {
-    return _quickActions
-        .setShortcutItems(shortcutItems(recentSubtitle: recentSubtitle));
+    return _quickActions.setShortcutItems(
+      shortcutItems(recentSubtitle: recentSubtitle),
+    );
   }
 
   /// The shortcut items to expose. "Play Most Recent" is only offered when

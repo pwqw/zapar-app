@@ -43,14 +43,14 @@ void main() {
     when(playerMock.positionStream).thenAnswer((_) => positionSubject);
 
     final audioHandlerMock = MockKoelAudioHandler();
-    when(audioHandlerMock.playbackState)
-        .thenAnswer((_) => BehaviorSubject<PlaybackState>.seeded(
-              PlaybackState(),
-            ));
-    when(audioHandlerMock.mediaItem)
-        .thenAnswer((_) => BehaviorSubject<MediaItem?>.seeded(
-              MediaItem(id: song.id, title: song.title),
-            ));
+    when(
+      audioHandlerMock.playbackState,
+    ).thenAnswer((_) => BehaviorSubject<PlaybackState>.seeded(PlaybackState()));
+    when(audioHandlerMock.mediaItem).thenAnswer(
+      (_) => BehaviorSubject<MediaItem?>.seeded(
+        MediaItem(id: song.id, title: song.title),
+      ),
+    );
     when(audioHandlerMock.player).thenReturn(playerMock);
     app.audioHandler = audioHandlerMock;
 
@@ -71,20 +71,22 @@ void main() {
   });
 
   InteractionProvider buildProvider() => InteractionProvider(
-        playableProvider: playableProviderMock,
-        recentlyPlayedProvider: recentlyPlayedProviderMock,
-        downloadProvider: downloadProviderMock,
-      );
+    playableProvider: playableProviderMock,
+    recentlyPlayedProvider: recentlyPlayedProviderMock,
+    downloadProvider: downloadProviderMock,
+  );
 
   test('registering a play keeps the song favorite', () async {
     // The interaction endpoint carries no favorite state — that moved to a
     // separate resource — so a play must not be read as an unfavorite.
-    client.willReturn(json: {
-      'type': 'interactions',
-      'id': 1,
-      'song_id': song.id,
-      'play_count': 17,
-    });
+    client.willReturn(
+      json: {
+        'type': 'interactions',
+        'id': 1,
+        'song_id': song.id,
+        'play_count': 17,
+      },
+    );
 
     buildProvider();
     positionSubject.add(const Duration(seconds: 30));

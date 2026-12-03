@@ -32,19 +32,30 @@ class _MessageOverlayState extends State<MessageOverlay> {
   bool _visible = false;
   final Duration _animationDuration = Duration(milliseconds: 300);
 
+  Timer? _hideTimer;
+  Timer? _dismissTimer;
+
   @override
   void initState() {
     super.initState();
 
     setState(() => _visible = true);
     HapticFeedback.lightImpact();
-    Future.delayed(widget.timeOut, hideOverlay);
+    _hideTimer = Timer(widget.timeOut, hideOverlay);
+  }
+
+  @override
+  void dispose() {
+    _hideTimer?.cancel();
+    _dismissTimer?.cancel();
+    super.dispose();
   }
 
   void hideOverlay() {
     if (!_visible) return;
+    _hideTimer?.cancel();
     setState(() => _visible = false);
-    Future.delayed(_animationDuration, widget.onDismiss);
+    _dismissTimer = Timer(_animationDuration, () => widget.onDismiss?.call());
   }
 
   @override
@@ -87,11 +98,7 @@ class _MessageOverlayState extends State<MessageOverlay> {
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: <Widget>[
-                          Icon(
-                            widget.icon,
-                            size: 24,
-                            color: widget.iconColor,
-                          ),
+                          Icon(widget.icon, size: 24, color: widget.iconColor),
                           if (caption != null || message != null)
                             const SizedBox(width: 12),
                           Flexible(
@@ -113,9 +120,7 @@ class _MessageOverlayState extends State<MessageOverlay> {
                                 if (message != null)
                                   Text(
                                     message,
-                                    style: Theme.of(context)
-                                        .textTheme
-                                        .bodySmall
+                                    style: Theme.of(context).textTheme.bodySmall
                                         ?.copyWith(color: Colors.white60),
                                   ),
                               ],
@@ -145,16 +150,18 @@ void showOverlay(
 }) {
   late OverlayEntry _entry;
 
-  _entry = OverlayEntry(builder: (_) {
-    return MessageOverlay(
-      caption: caption,
-      message: message,
-      icon: icon,
-      iconColor: iconColor,
-      timeOut: timeOut,
-      onDismiss: () => _entry.remove(),
-    );
-  });
+  _entry = OverlayEntry(
+    builder: (_) {
+      return MessageOverlay(
+        caption: caption,
+        message: message,
+        icon: icon,
+        iconColor: iconColor,
+        timeOut: timeOut,
+        onDismiss: () => _entry.remove(),
+      );
+    },
+  );
 
   Navigator.of(context).overlay?.insert(_entry);
 }

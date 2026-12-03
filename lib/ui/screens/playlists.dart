@@ -12,10 +12,8 @@ class PlaylistsScreen extends StatefulWidget {
   static const routeName = '/playlists';
   final AppRouter router;
 
-  const PlaylistsScreen({
-    Key? key,
-    this.router = const AppRouter(),
-  }) : super(key: key);
+  const PlaylistsScreen({Key? key, this.router = const AppRouter()})
+    : super(key: key);
 
   @override
   _PlaylistsScreenState createState() => _PlaylistsScreenState();
@@ -64,121 +62,125 @@ class _PlaylistsScreenState extends State<PlaylistsScreen> {
         data: const CupertinoThemeData(primaryColor: Colors.white),
         child: GradientDecoratedContainer(
           child: Consumer2<PlaylistProvider, PlaylistFolderProvider>(
-            builder: (context, playlistProvider, folderProvider, navigationBar) {
-              final allPlaylists = playlistProvider.playlists;
-              final folders = folderProvider.folders
-                ..sort((a, b) => a.name.compareTo(b.name));
-
-              late var widgets = <Widget>[];
-
-              if (allPlaylists.isEmpty) {
-                widgets = [
-                  SliverFillRemaining(
-                    hasScrollBody: false,
-                    child: NoPlaylistsScreen(
-                      onTap: () {
-                        widget.router.showCreatePlaylistSheet(context);
-                      },
-                    ),
-                  )
-                ];
-              } else {
-                final rootPlaylists = allPlaylists
-                    .where((p) => p.folderId == null)
-                    .toList()
-                  ..sort((a, b) => a.name.compareTo(b.name));
-
-                final sliverItems = <Widget>[];
-
-                // Folders
-                for (final folder in folders) {
-                  final folderPlaylists = allPlaylists
-                      .where((p) => p.folderId == folder.id)
-                      .toList()
+            builder:
+                (context, playlistProvider, folderProvider, navigationBar) {
+                  final allPlaylists = playlistProvider.playlists;
+                  final folders = folderProvider.folders
                     ..sort((a, b) => a.name.compareTo(b.name));
 
-                  final isExpanded = _expandedFolders.contains(folder.id);
+                  late var widgets = <Widget>[];
 
-                  sliverItems.add(
-                    Card(
-                      child: Dismissible(
-                        direction: DismissDirection.startToEnd,
-                        confirmDismiss: (_) async {
-                          final playableProvider = context.read<PlayableProvider>();
-                          final results = await Future.wait(
-                            folderPlaylists.map((p) => playableProvider
-                                .fetchForPlaylist(p.id)
-                                .catchError((_) => <Playable>[])),
-                          );
-                          final songs = results.expand((s) => s).toList();
-                          if (songs.isNotEmpty) {
-                            for (final song in songs) {
-                              await audioHandler.queueToBottom(song);
-                            }
-                            showOverlay(context, caption: 'Queued');
-                          } else {
-                            showOverlay(context, caption: 'No songs found.', icon: CupertinoIcons.nosign);
-                          }
-                          return false;
-                        },
-                        background: Container(
-                          alignment: AlignmentDirectional.centerStart,
-                          color: Colors.green,
-                          child: const Padding(
-                            padding: EdgeInsets.only(left: 28),
-                            child: Icon(CupertinoIcons.text_badge_plus),
-                          ),
-                        ),
-                        key: ValueKey(folder.id),
-                        child: _FolderRow(
-                          folder: folder,
-                          playlistCount: folderPlaylists.length,
-                          isExpanded: isExpanded,
-                          onTap: () => _toggleFolder(folder.id),
+                  if (allPlaylists.isEmpty) {
+                    widgets = [
+                      SliverFillRemaining(
+                        hasScrollBody: false,
+                        child: NoPlaylistsScreen(
+                          onTap: () {
+                            widget.router.showCreatePlaylistSheet(context);
+                          },
                         ),
                       ),
-                    ),
-                  );
+                    ];
+                  } else {
+                    final rootPlaylists =
+                        allPlaylists.where((p) => p.folderId == null).toList()
+                          ..sort((a, b) => a.name.compareTo(b.name));
 
-                  if (isExpanded) {
-                    for (final playlist in folderPlaylists) {
+                    final sliverItems = <Widget>[];
+
+                    // Folders
+                    for (final folder in folders) {
+                      final folderPlaylists =
+                          allPlaylists
+                              .where((p) => p.folderId == folder.id)
+                              .toList()
+                            ..sort((a, b) => a.name.compareTo(b.name));
+
+                      final isExpanded = _expandedFolders.contains(folder.id);
+
                       sliverItems.add(
-                        _buildPlaylistRow(
-                          playlist,
-                          indented: true,
+                        Card(
+                          child: Dismissible(
+                            direction: DismissDirection.startToEnd,
+                            confirmDismiss: (_) async {
+                              final playableProvider = context
+                                  .read<PlayableProvider>();
+                              final results = await Future.wait(
+                                folderPlaylists.map(
+                                  (p) => playableProvider
+                                      .fetchForPlaylist(p.id)
+                                      .catchError((_) => <Playable>[]),
+                                ),
+                              );
+                              final songs = results.expand((s) => s).toList();
+                              if (songs.isNotEmpty) {
+                                for (final song in songs) {
+                                  await audioHandler.queueToBottom(song);
+                                }
+                                showOverlay(context, caption: 'Queued');
+                              } else {
+                                showOverlay(
+                                  context,
+                                  caption: 'No songs found.',
+                                  icon: CupertinoIcons.nosign,
+                                );
+                              }
+                              return false;
+                            },
+                            background: Container(
+                              alignment: AlignmentDirectional.centerStart,
+                              color: Colors.green,
+                              child: const Padding(
+                                padding: EdgeInsets.only(left: 28),
+                                child: Icon(CupertinoIcons.text_badge_plus),
+                              ),
+                            ),
+                            key: ValueKey(folder.id),
+                            child: _FolderRow(
+                              folder: folder,
+                              playlistCount: folderPlaylists.length,
+                              isExpanded: isExpanded,
+                              onTap: () => _toggleFolder(folder.id),
+                            ),
+                          ),
                         ),
                       );
+
+                      if (isExpanded) {
+                        for (final playlist in folderPlaylists) {
+                          sliverItems.add(
+                            _buildPlaylistRow(playlist, indented: true),
+                          );
+                        }
+                      }
                     }
+
+                    // Root-level playlists
+                    for (final playlist in rootPlaylists) {
+                      sliverItems.add(_buildPlaylistRow(playlist));
+                    }
+
+                    widgets = [
+                      navigationBar!,
+                      SliverList(
+                        delegate: SliverChildBuilderDelegate((
+                          BuildContext context,
+                          int index,
+                        ) {
+                          if (index >= sliverItems.length) return null;
+                          return sliverItems[index];
+                        }, childCount: sliverItems.length),
+                      ),
+                      const BottomSpace(),
+                    ];
                   }
-                }
 
-                // Root-level playlists
-                for (final playlist in rootPlaylists) {
-                  sliverItems.add(
-                    _buildPlaylistRow(playlist),
+                  return PullToRefresh(
+                    onRefresh: () =>
+                        _loading ? Future(() => null) : makeRequest(),
+                    child: CustomScrollView(slivers: widgets),
                   );
-                }
-
-                widgets = [
-                  navigationBar!,
-                  SliverList(
-                    delegate: SliverChildBuilderDelegate(
-                      (BuildContext context, int index) {
-                        if (index >= sliverItems.length) return null;
-                        return sliverItems[index];
-                      },
-                      childCount: sliverItems.length,
-                    ),
-                  ),
-                  const BottomSpace(),
-                ];
-              }
-
-              return PullToRefresh(
-                onRefresh: () => _loading ? Future(() => null) : makeRequest(),
-                child: CustomScrollView(slivers: widgets),
-              );
-            },
+                },
             child: CupertinoSliverNavigationBar(
               backgroundColor: AppColors.staticScreenHeaderBackground,
               largeTitle: const LargeTitle(text: 'Playlists'),
@@ -186,12 +188,11 @@ class _PlaylistsScreenState extends State<PlaylistsScreen> {
                 builder: (buttonContext) => IconButton(
                   icon: const Icon(CupertinoIcons.add_circled),
                   onPressed: () async {
-                    final box =
-                        buttonContext.findRenderObject() as RenderBox?;
+                    final box = buttonContext.findRenderObject() as RenderBox?;
                     final origin = box == null
                         ? Offset.zero
                         : box.localToGlobal(Offset.zero) +
-                            Offset(0, box.size.height);
+                              Offset(0, box.size.height);
 
                     final selected = await showFrostedContextMenu<String>(
                       context: buttonContext,
@@ -213,8 +214,9 @@ class _PlaylistsScreenState extends State<PlaylistsScreen> {
                     if (selected == 'playlist') {
                       widget.router.showCreatePlaylistSheet(buttonContext);
                     } else if (selected == 'folder') {
-                      widget.router
-                          .showCreatePlaylistFolderSheet(buttonContext);
+                      widget.router.showCreatePlaylistFolderSheet(
+                        buttonContext,
+                      );
                     }
                   },
                 ),
@@ -226,10 +228,7 @@ class _PlaylistsScreenState extends State<PlaylistsScreen> {
     );
   }
 
-  Widget _buildPlaylistRow(
-    Playlist playlist, {
-    bool indented = false,
-  }) {
+  Widget _buildPlaylistRow(Playlist playlist, {bool indented = false}) {
     return Card(
       child: Dismissible(
         key: ValueKey(playlist.id),
@@ -249,7 +248,11 @@ class _PlaylistsScreenState extends State<PlaylistsScreen> {
             }
             showOverlay(context, caption: 'Queued');
           } else {
-            showOverlay(context, caption: 'No songs found.', icon: CupertinoIcons.nosign);
+            showOverlay(
+              context,
+              caption: 'No songs found.',
+              icon: CupertinoIcons.nosign,
+            );
           }
           return false;
         },
@@ -274,7 +277,6 @@ class _PlaylistsScreenState extends State<PlaylistsScreen> {
       ),
     );
   }
-
 }
 
 class _FolderRow extends StatelessWidget {

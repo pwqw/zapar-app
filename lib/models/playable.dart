@@ -49,14 +49,16 @@ abstract class Playable<T> {
 
   bool get hasCustomImage {
     return image is CachedNetworkImageProvider &&
-        !(image as CachedNetworkImageProvider)
-            .url
-            .endsWith('/default-image.webp');
+        !(image as CachedNetworkImageProvider).url.endsWith(
+          '/default-image.webp',
+        );
   }
 
   String get host {
-    return AppState.get(['app', 'cdnUrl'], preferences.host)!
-        .replaceAll(RegExp(r'/$'), '');
+    return AppState.get([
+      'app',
+      'cdnUrl',
+    ], preferences.host)!.replaceAll(RegExp(r'/$'), '');
   }
 
   String get cacheKey => 'CACHE_$id';

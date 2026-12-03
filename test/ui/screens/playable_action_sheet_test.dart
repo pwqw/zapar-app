@@ -60,69 +60,60 @@ void main() {
     );
   }
 
-  testWidgets(
-    'shows "Download" when the song is not downloaded',
-    (tester) async {
-      await _mountSheet(tester, downloaded: false);
+  testWidgets('shows "Download" when the song is not downloaded', (
+    tester,
+  ) async {
+    await _mountSheet(tester, downloaded: false);
 
-      expect(find.text('Download'), findsOneWidget);
-      expect(find.text('Remove'), findsNothing);
-    },
-  );
+    expect(find.text('Download'), findsOneWidget);
+    expect(find.text('Remove'), findsNothing);
+  });
 
-  testWidgets(
-    'shows "Remove" when the song is downloaded',
-    (tester) async {
-      await _mountSheet(tester, downloaded: true);
+  testWidgets('shows "Remove" when the song is downloaded', (tester) async {
+    await _mountSheet(tester, downloaded: true);
 
-      expect(find.text('Remove'), findsOneWidget);
-      expect(find.text('Download'), findsNothing);
-    },
-  );
+    expect(find.text('Remove'), findsOneWidget);
+    expect(find.text('Download'), findsNothing);
+  });
 
-  testWidgets(
-    'shows "Favorite" when the song is not liked',
-    (tester) async {
-      song = Song.fake(liked: false);
-      await _mountSheet(tester, downloaded: false);
+  testWidgets('shows "Favorite" when the song is not liked', (tester) async {
+    song = Song.fake(liked: false);
+    await _mountSheet(tester, downloaded: false);
 
-      expect(find.text('Favorite'), findsOneWidget);
-      expect(find.text('Undo Favorite'), findsNothing);
-    },
-  );
+    expect(find.text('Favorite'), findsOneWidget);
+    expect(find.text('Undo Favorite'), findsNothing);
+  });
 
-  testWidgets(
-    'shows "Undo Favorite" when the song is liked',
-    (tester) async {
-      song = Song.fake(liked: true);
-      await _mountSheet(tester, downloaded: false);
+  testWidgets('shows "Undo Favorite" when the song is liked', (tester) async {
+    song = Song.fake(liked: true);
+    await _mountSheet(tester, downloaded: false);
 
-      expect(find.text('Undo Favorite'), findsOneWidget);
-      expect(find.text('Favorite'), findsNothing);
-    },
-  );
+    expect(find.text('Undo Favorite'), findsOneWidget);
+    expect(find.text('Favorite'), findsNothing);
+  });
 
-  testWidgets(
-    'tapping "Download" delegates to DownloadProvider.download',
-    (tester) async {
-      when(downloadProviderMock.download(playable: song))
-          .thenAnswer((_) async {});
+  testWidgets('tapping "Download" delegates to DownloadProvider.download', (
+    tester,
+  ) async {
+    when(
+      downloadProviderMock.download(playable: song),
+    ).thenAnswer((_) async {});
 
-      await _mountSheet(tester, downloaded: false);
-      await tester.tap(find.text('Download'));
-      await tester.pump();
-      await tester.pump(const Duration(seconds: 3));
+    await _mountSheet(tester, downloaded: false);
+    await tester.tap(find.text('Download'));
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 3));
 
-      verify(downloadProviderMock.download(playable: song)).called(1);
-      verifyNever(downloadProviderMock.removeForPlayable(song));
-    },
-  );
+    verify(downloadProviderMock.download(playable: song)).called(1);
+    verifyNever(downloadProviderMock.removeForPlayable(song));
+  });
 
   testWidgets(
     'tapping "Remove" delegates to DownloadProvider.removeForPlayable',
     (tester) async {
-      when(downloadProviderMock.removeForPlayable(song))
-          .thenAnswer((_) async {});
+      when(
+        downloadProviderMock.removeForPlayable(song),
+      ).thenAnswer((_) async {});
 
       await _mountSheet(tester, downloaded: true);
       await tester.tap(find.text('Remove'));
@@ -134,17 +125,17 @@ void main() {
     },
   );
 
-  testWidgets(
-    'tapping "Favorite" toggles via FavoriteProvider',
-    (tester) async {
-      when(favoriteProviderMock.toggleOne(playable: song))
-          .thenAnswer((_) async {});
+  testWidgets('tapping "Favorite" toggles via FavoriteProvider', (
+    tester,
+  ) async {
+    when(
+      favoriteProviderMock.toggleOne(playable: song),
+    ).thenAnswer((_) async {});
 
-      await _mountSheet(tester, downloaded: false);
-      await tester.tap(find.text('Favorite'));
-      await tester.pump();
+    await _mountSheet(tester, downloaded: false);
+    await tester.tap(find.text('Favorite'));
+    await tester.pump();
 
-      verify(favoriteProviderMock.toggleOne(playable: song)).called(1);
-    },
-  );
+    verify(favoriteProviderMock.toggleOne(playable: song)).called(1);
+  });
 }

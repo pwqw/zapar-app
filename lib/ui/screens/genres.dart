@@ -11,10 +11,8 @@ class GenresScreen extends StatefulWidget {
   static const routeName = '/genres';
   final AppRouter router;
 
-  const GenresScreen({
-    Key? key,
-    this.router = const AppRouter(),
-  }) : super(key: key);
+  const GenresScreen({Key? key, this.router = const AppRouter()})
+    : super(key: key);
 
   @override
   _GenresScreenState createState() => _GenresScreenState();
@@ -71,17 +69,11 @@ class _GenresScreenState extends State<GenresScreen> {
                       largeTitle: const LargeTitle(text: 'Genres'),
                     ),
                     SliverList(
-                      delegate: SliverChildBuilderDelegate(
-                        (context, index) {
-                          if (index >= provider.genres.length) return null;
-                          final genre = provider.genres[index];
-                          return GenreRow(
-                            genre: genre,
-                            router: widget.router,
-                          );
-                        },
-                        childCount: provider.genres.length,
-                      ),
+                      delegate: SliverChildBuilderDelegate((context, index) {
+                        if (index >= provider.genres.length) return null;
+                        final genre = provider.genres[index];
+                        return GenreRow(genre: genre, router: widget.router);
+                      }, childCount: provider.genres.length),
                     ),
                     const BottomSpace(),
                   ],
@@ -100,16 +92,13 @@ class GenreRow extends StatelessWidget {
   final AppRouter router;
 
   const GenreRow({Key? key, required this.genre, required this.router})
-      : super(key: key);
+    : super(key: key);
 
   @override
   Widget build(BuildContext context) {
     return Card(
       child: InkWell(
-        onTap: () => router.gotoGenreDetailsScreen(
-          context,
-          genre: genre,
-        ),
+        onTap: () => router.gotoGenreDetailsScreen(context, genre: genre),
         child: ListTile(
           shape: Border(bottom: Divider.createBorderSide(context)),
           title: Text(

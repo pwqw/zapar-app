@@ -66,8 +66,7 @@ void main() {
       expect(station.canDelete, isFalse);
     });
 
-    test('defaults canEdit/canDelete to false when permissions is absent',
-        () {
+    test('defaults canEdit/canDelete to false when permissions is absent', () {
       final json = {
         'id': 'station-old',
         'name': 'Old Server',
@@ -79,8 +78,7 @@ void main() {
       expect(station.canDelete, isFalse);
     });
 
-    test('defaults to false when permissions keys are missing or non-bool',
-        () {
+    test('defaults to false when permissions keys are missing or non-bool', () {
       final json = {
         'id': 'station-partial',
         'name': 'Partial',

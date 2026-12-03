@@ -83,9 +83,9 @@ class _HomeScreenState extends State<HomeScreen> {
         ...songs.map((playable) => SongCard(playable: playable)),
         PlaceholderCard(
           icon: CupertinoIcons.music_note,
-          onPressed: () => Navigator.of(context).push(
-            CupertinoPageRoute(builder: (_) => SongsScreen()),
-          ),
+          onPressed: () => Navigator.of(
+            context,
+          ).push(CupertinoPageRoute(builder: (_) => SongsScreen())),
         ),
       ],
     );
@@ -95,13 +95,15 @@ class _HomeScreenState extends State<HomeScreen> {
     return HorizontalCardScroller(
       headingText: heading,
       cards: <Widget>[
-        ...albums.map((album) =>
-            AlbumCard(album: album, asHero: seenAlbumIds.add(album.id))),
+        ...albums.map(
+          (album) =>
+              AlbumCard(album: album, asHero: seenAlbumIds.add(album.id)),
+        ),
         PlaceholderCard(
           icon: CupertinoIcons.music_albums,
-          onPressed: () => Navigator.of(context).push(
-            CupertinoPageRoute(builder: (_) => AlbumsScreen()),
-          ),
+          onPressed: () => Navigator.of(
+            context,
+          ).push(CupertinoPageRoute(builder: (_) => AlbumsScreen())),
         ),
       ],
     );
@@ -111,14 +113,16 @@ class _HomeScreenState extends State<HomeScreen> {
     return HorizontalCardScroller(
       headingText: heading,
       cards: <Widget>[
-        ...artists.map((artist) =>
-            ArtistCard(artist: artist, asHero: seenArtistIds.add(artist.id))),
+        ...artists.map(
+          (artist) =>
+              ArtistCard(artist: artist, asHero: seenArtistIds.add(artist.id)),
+        ),
         PlaceholderCard(
           icon: CupertinoIcons.music_mic,
           circular: true,
-          onPressed: () => Navigator.of(context).push(
-            CupertinoPageRoute(builder: (_) => const ArtistsScreen()),
-          ),
+          onPressed: () => Navigator.of(
+            context,
+          ).push(CupertinoPageRoute(builder: (_) => const ArtistsScreen())),
         ),
       ],
     );
@@ -143,58 +147,87 @@ class _HomeScreenState extends State<HomeScreen> {
         // recently-played section, which the mobile app pins to the top).
         final defaultBlocks = <_HomeBlock>[
           if (op.recentlyAddedAlbums.isNotEmpty)
-            _HomeBlock('recently-added-albums',
-                _albumBlock('Latest Albums', op.recentlyAddedAlbums, seenAlbumIds)),
+            _HomeBlock(
+              'recently-added-albums',
+              _albumBlock(
+                'Latest Albums',
+                op.recentlyAddedAlbums,
+                seenAlbumIds,
+              ),
+            ),
           if (op.similarSongs.isNotEmpty)
-            _HomeBlock('similar-songs',
-                _songBlock('You Might Also Like', op.similarSongs)),
+            _HomeBlock(
+              'similar-songs',
+              _songBlock('You Might Also Like', op.similarSongs),
+            ),
           if (op.mostPlayedAlbums.isNotEmpty)
-            _HomeBlock('most-played-albums',
-                _albumBlock('Top Albums', op.mostPlayedAlbums, seenAlbumIds)),
+            _HomeBlock(
+              'most-played-albums',
+              _albumBlock('Top Albums', op.mostPlayedAlbums, seenAlbumIds),
+            ),
           if (op.mostPlayedSongs.isNotEmpty)
-            _HomeBlock('most-played-songs',
-                _songBlock('Most Played', op.mostPlayedSongs)),
+            _HomeBlock(
+              'most-played-songs',
+              _songBlock('Most Played', op.mostPlayedSongs),
+            ),
           if (op.mostPlayedArtists.isNotEmpty)
-            _HomeBlock('most-played-artists',
-                _artistBlock('Top Artists', op.mostPlayedArtists, seenArtistIds)),
+            _HomeBlock(
+              'most-played-artists',
+              _artistBlock('Top Artists', op.mostPlayedArtists, seenArtistIds),
+            ),
           if (op.recentlyAddedSongs.isNotEmpty)
-            _HomeBlock('recently-added-songs',
-                _songBlock('New Songs', op.recentlyAddedSongs)),
+            _HomeBlock(
+              'recently-added-songs',
+              _songBlock('New Songs', op.recentlyAddedSongs),
+            ),
           if (op.recentlyAddedArtists.isNotEmpty)
             _HomeBlock(
-                'recently-added-artists',
-                _artistBlock(
-                    'New Artists', op.recentlyAddedArtists, seenArtistIds)),
+              'recently-added-artists',
+              _artistBlock(
+                'New Artists',
+                op.recentlyAddedArtists,
+                seenArtistIds,
+              ),
+            ),
           if (op.leastPlayedSongs.isNotEmpty)
-            _HomeBlock('least-played-songs',
-                _songBlock('Hidden Gems', op.leastPlayedSongs)),
+            _HomeBlock(
+              'least-played-songs',
+              _songBlock('Hidden Gems', op.leastPlayedSongs),
+            ),
           if (op.randomSongs.isNotEmpty)
             _HomeBlock(
-                'random-songs', _songBlock('Random Songs', op.randomSongs)),
+              'random-songs',
+              _songBlock('Random Songs', op.randomSongs),
+            ),
           if (op.randomAlbums.isNotEmpty)
-            _HomeBlock('random-albums',
-                _albumBlock('Random Albums', op.randomAlbums, seenAlbumIds)),
+            _HomeBlock(
+              'random-albums',
+              _albumBlock('Random Albums', op.randomAlbums, seenAlbumIds),
+            ),
           if (op.randomArtists.isNotEmpty)
-            _HomeBlock('random-artists',
-                _artistBlock('Random Artists', op.randomArtists, seenArtistIds)),
+            _HomeBlock(
+              'random-artists',
+              _artistBlock('Random Artists', op.randomArtists, seenArtistIds),
+            ),
         ];
 
         final savedOrder =
             context.read<AuthProvider>().maybeAuthUser?.homeBlocksOrder ??
-                const <String>[];
+            const <String>[];
 
-        final blocks = orderByHomeBlocksPreference<_HomeBlock>(
-          defaultBlocks,
-          (block) => block.id,
-          savedOrder,
-        )
-            .map(
-              (block) => Padding(
-                padding: const EdgeInsets.symmetric(vertical: 16),
-                child: block.widget,
-              ),
-            )
-            .toList();
+        final blocks =
+            orderByHomeBlocksPreference<_HomeBlock>(
+                  defaultBlocks,
+                  (block) => block.id,
+                  savedOrder,
+                )
+                .map(
+                  (block) => Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 16),
+                    child: block.widget,
+                  ),
+                )
+                .toList();
 
         return Scaffold(
           body: CupertinoTheme(
@@ -217,13 +250,15 @@ class _HomeScreenState extends State<HomeScreen> {
                             children: [
                               IconButton(
                                 onPressed: () {
-                                  Navigator.of(context).push(CupertinoPageRoute(
-                                    settings: const RouteSettings(
-                                      name: RecentlyPlayedScreen.routeName,
+                                  Navigator.of(context).push(
+                                    CupertinoPageRoute(
+                                      settings: const RouteSettings(
+                                        name: RecentlyPlayedScreen.routeName,
+                                      ),
+                                      builder: (_) =>
+                                          const RecentlyPlayedScreen(),
                                     ),
-                                    builder: (_) =>
-                                        const RecentlyPlayedScreen(),
-                                  ));
+                                  );
                                 },
                                 icon: const Icon(CupertinoIcons.time, size: 23),
                               ),
@@ -255,7 +290,7 @@ class HomeRecentlyPlayedSection extends StatefulWidget {
   final List<Playable> initialPlayables;
 
   const HomeRecentlyPlayedSection({Key? key, required this.initialPlayables})
-      : super(key: key);
+    : super(key: key);
 
   @override
   State<StatefulWidget> createState() => _HomeRecentlyPlayedSectionState();
@@ -267,10 +302,14 @@ class _HomeRecentlyPlayedSectionState extends State<HomeRecentlyPlayedSection> {
     return Consumer<RecentlyPlayedProvider>(
       builder: (_, overviewProvider, __) {
         final playables = overviewProvider.playables.isNotEmpty
-            ? overviewProvider.playables
-                .getRange(0, min(4, overviewProvider.playables.length))
-            : widget.initialPlayables
-                .getRange(0, min(4, widget.initialPlayables.length));
+            ? overviewProvider.playables.getRange(
+                0,
+                min(4, overviewProvider.playables.length),
+              )
+            : widget.initialPlayables.getRange(
+                0,
+                min(4, widget.initialPlayables.length),
+              );
 
         return playables.isEmpty
             ? SizedBox.shrink()

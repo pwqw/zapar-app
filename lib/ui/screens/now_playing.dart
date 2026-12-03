@@ -15,10 +15,8 @@ import 'package:provider/provider.dart';
 class NowPlayingScreen extends StatefulWidget {
   final AppRouter router;
 
-  const NowPlayingScreen({
-    Key? key,
-    this.router = const AppRouter(),
-  }) : super(key: key);
+  const NowPlayingScreen({Key? key, this.router = const AppRouter()})
+    : super(key: key);
 
   @override
   State<StatefulWidget> createState() => _NowPlayingScreenState();
@@ -39,24 +37,30 @@ class _NowPlayingScreenState extends State<NowPlayingScreen>
 
     _playableProvider = context.read();
 
-    subscribe(audioHandler.playbackState.listen((PlaybackState value) {
-      setState(() => _state = value);
-    }));
+    subscribe(
+      audioHandler.playbackState.listen((PlaybackState value) {
+        setState(() => _state = value);
+      }),
+    );
 
-    subscribe(audioHandler.mediaItem.listen((MediaItem? value) {
-      if (value == null) return;
-      setState(() => _playable = _playableProvider.byId(value.id));
-    }));
+    subscribe(
+      audioHandler.mediaItem.listen((MediaItem? value) {
+        if (value == null) return;
+        setState(() => _playable = _playableProvider.byId(value.id));
+      }),
+    );
 
-    subscribe(audioHandler.queue.listen((List<MediaItem> value) {
-      setState(() {
-        _queuePlayables = value
-            .map((item) => _playableProvider.byId(item.id))
-            .where((p) => p != null)
-            .cast<Playable>()
-            .toList();
-      });
-    }));
+    subscribe(
+      audioHandler.queue.listen((List<MediaItem> value) {
+        setState(() {
+          _queuePlayables = value
+              .map((item) => _playableProvider.byId(item.id))
+              .where((p) => p != null)
+              .cast<Playable>()
+              .toList();
+        });
+      }),
+    );
   }
 
   @override
@@ -67,13 +71,16 @@ class _NowPlayingScreenState extends State<NowPlayingScreen>
   }
 
   void _onPointerMove(PointerMoveEvent event) {
-    final atTop = !_scrollController.hasClients ||
-        _scrollController.offset <= 0;
+    final atTop =
+        !_scrollController.hasClients || _scrollController.offset <= 0;
 
     if (_dragOffset > 0) {
       // Already dismissing — track in both directions
       setState(() {
-        _dragOffset = (_dragOffset + event.delta.dy).clamp(0.0, double.infinity);
+        _dragOffset = (_dragOffset + event.delta.dy).clamp(
+          0.0,
+          double.infinity,
+        );
       });
     } else if (atTop && event.delta.dy > 0) {
       // At top and dragging down — start dismiss
@@ -127,8 +134,9 @@ class _NowPlayingScreenState extends State<NowPlayingScreen>
       onPointerMove: _onPointerMove,
       onPointerUp: _onPointerUp,
       child: AnimatedContainer(
-        duration:
-            _dragOffset == 0 ? const Duration(milliseconds: 200) : Duration.zero,
+        duration: _dragOffset == 0
+            ? const Duration(milliseconds: 200)
+            : Duration.zero,
         curve: Curves.easeOut,
         transform: Matrix4.translationValues(0, _dragOffset, 0),
         child: ClipRRect(
@@ -169,12 +177,10 @@ class _NowPlayingScreenState extends State<NowPlayingScreen>
                               ),
                             ),
                             Padding(
-                              padding:
-                                  const EdgeInsets.symmetric(vertical: 24),
+                              padding: const EdgeInsets.symmetric(vertical: 24),
                               child: Hero(
                                 tag: 'hero-now-playing-thumbnail',
-                                child: PlayableThumbnail.xl(
-                                    playable: playable),
+                                child: PlayableThumbnail.xl(playable: playable),
                               ),
                             ),
                             Column(
@@ -182,22 +188,22 @@ class _NowPlayingScreenState extends State<NowPlayingScreen>
                                 Row(
                                   mainAxisAlignment:
                                       MainAxisAlignment.spaceBetween,
-                                  crossAxisAlignment:
-                                      CrossAxisAlignment.center,
+                                  crossAxisAlignment: CrossAxisAlignment.center,
                                   children: <Widget>[
                                     Expanded(
-                                        child: PlayableInfo(
-                                            playable: playable)),
+                                      child: PlayableInfo(playable: playable),
+                                    ),
                                     const SizedBox(width: 8),
                                     PlayableCacheIcon(playable: playable),
                                     GestureDetector(
-                                      onTap: () => widget.router
-                                          .showPlayableActionSheet(
-                                        context,
-                                        playable: playable,
-                                      ),
+                                      onTap: () =>
+                                          widget.router.showPlayableActionSheet(
+                                            context,
+                                            playable: playable,
+                                          ),
                                       child: const Icon(
-                                          CupertinoIcons.ellipsis),
+                                        CupertinoIcons.ellipsis,
+                                      ),
                                     ),
                                   ],
                                 ),
@@ -242,10 +248,13 @@ class _NowPlayingScreenState extends State<NowPlayingScreen>
                       SliverToBoxAdapter(
                         child: Padding(
                           padding: const EdgeInsets.only(
-                              left: 16, right: 8, top: 4, bottom: 4),
+                            left: 16,
+                            right: 8,
+                            top: 4,
+                            bottom: 4,
+                          ),
                           child: Row(
-                            mainAxisAlignment:
-                                MainAxisAlignment.spaceBetween,
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
                               const Text(
                                 'Queued',
@@ -272,27 +281,22 @@ class _NowPlayingScreenState extends State<NowPlayingScreen>
                           return Dismissible(
                             direction: DismissDirection.endToStart,
                             onDismissed: (_) async {
-                              await audioHandler
-                                  .removeQueueItemAt(index);
+                              await audioHandler.removeQueueItemAt(index);
                             },
                             background: Container(
-                              alignment:
-                                  AlignmentDirectional.centerEnd,
+                              alignment: AlignmentDirectional.centerEnd,
                               color: Colors.red,
                               child: const Padding(
                                 padding: EdgeInsets.only(right: 16),
-                                child:
-                                    Icon(CupertinoIcons.delete),
+                                child: Icon(CupertinoIcons.delete),
                               ),
                             ),
                             key: ValueKey(_queuePlayables[index]),
                             child: PlayableRow(
                               index: index,
-                              key: ValueKey(
-                                  _queuePlayables[index]),
+                              key: ValueKey(_queuePlayables[index]),
                               playable: _queuePlayables[index],
-                              listContext:
-                                  PlayableListContext.queue,
+                              listContext: PlayableListContext.queue,
                             ),
                           );
                         },

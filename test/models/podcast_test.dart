@@ -3,17 +3,17 @@ import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   Map<String, dynamic> baseJson() => {
-        'id': 'p1',
-        'title': 'A Podcast',
-        'url': 'https://example.com/feed.xml',
-        'link': 'https://example.com',
-        'description': 'A description',
-        'author': 'Author',
-        'image': 'https://example.com/image.jpg',
-        'subscribed_at': '2026-01-01T00:00:00Z',
-        'last_played_at': '2026-01-02T00:00:00Z',
-        'state': {'progresses': {}},
-      };
+    'id': 'p1',
+    'title': 'A Podcast',
+    'url': 'https://example.com/feed.xml',
+    'link': 'https://example.com',
+    'description': 'A description',
+    'author': 'Author',
+    'image': 'https://example.com/image.jpg',
+    'subscribed_at': '2026-01-01T00:00:00Z',
+    'last_played_at': '2026-01-02T00:00:00Z',
+    'state': {'progresses': {}},
+  };
 
   group('Podcast.fromJson', () {
     test('parses all fields', () {

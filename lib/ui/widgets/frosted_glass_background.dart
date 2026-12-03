@@ -6,9 +6,11 @@ class FrostedGlassBackground extends StatelessWidget {
   final double sigma;
   final Widget child;
 
-  const FrostedGlassBackground(
-      {Key? key, required this.child, this.sigma = 20.0})
-      : super(key: key);
+  const FrostedGlassBackground({
+    Key? key,
+    required this.child,
+    this.sigma = 20.0,
+  }) : super(key: key);
 
   @override
   Widget build(BuildContext context) {

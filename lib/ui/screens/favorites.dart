@@ -69,11 +69,7 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: <Widget>[
-              const Icon(
-                CupertinoIcons.star,
-                size: 56.0,
-                color: Colors.grey,
-              ),
+              const Icon(CupertinoIcons.star, size: 56.0, color: Colors.grey),
               const SizedBox(height: 16.0),
               Text(
                 'No favorites',
@@ -89,14 +85,12 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
                     WidgetSpan(
                       child: Padding(
                         padding: EdgeInsets.symmetric(horizontal: 5.0),
-                        child: Icon(
-                          CupertinoIcons.star_fill,
-                          size: 16.0,
-                        ),
+                        child: Icon(CupertinoIcons.star_fill, size: 16.0),
                       ),
                     ),
                     TextSpan(
-                      text: 'icon in a song’s menu to mark it as '
+                      text:
+                          'icon in a song’s menu to mark it as '
                           'favorite.',
                     ),
                   ],
@@ -117,10 +111,15 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
               if (_errored) return OopsBox(onRetry: makeRequest);
             }
 
-            final songs =
-                provider.playables.$sort(sortConfig).$filter(_searchQuery);
+            final songs = provider.playables
+                .$sort(sortConfig)
+                .$filter(_searchQuery);
 
-            final showScrollbar = AlphabetScrollbar.shouldShow(itemCount: songs.length, sortField: sortConfig.field, nameSortField: 'title');
+            final showScrollbar = AlphabetScrollbar.shouldShow(
+              itemCount: songs.length,
+              sortField: sortConfig.field,
+              nameSortField: 'title',
+            );
 
             return PullToRefresh(
               onRefresh: () {
@@ -132,60 +131,70 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
                 controller: _scrollController,
                 child: Stack(
                   children: [
-                  CustomScrollView(
-                  controller: _scrollController,
-                  slivers: provider.playables.isEmpty
-                      ? <Widget>[emptyWidget]
-                      : <Widget>[
-                          AppBar(
-                            headingText: 'Favorites',
-                            backgroundImage: backgroundImageFromPlayables(
-                                provider.playables),
-                            actions: [
-                              SortButton(
-                                fields: [
-                                  if (supportsCustomOrder) 'position',
-                                  'title',
-                                  'artist_name',
-                                  'created_at'
+                    CustomScrollView(
+                      controller: _scrollController,
+                      slivers: provider.playables.isEmpty
+                          ? <Widget>[emptyWidget]
+                          : <Widget>[
+                              AppBar(
+                                headingText: 'Favorites',
+                                backgroundImage: backgroundImageFromPlayables(
+                                  provider.playables,
+                                ),
+                                actions: [
+                                  SortButton(
+                                    fields: [
+                                      if (supportsCustomOrder) 'position',
+                                      'title',
+                                      'artist_name',
+                                      'created_at',
+                                    ],
+                                    currentField: sortConfig.field,
+                                    currentOrder: sortConfig.order,
+                                    onMenuItemSelected: (_sortConfig) {
+                                      setState(() => sortConfig = _sortConfig);
+                                      AppState.set(
+                                        'favorites.sort',
+                                        sortConfig,
+                                      );
+                                    },
+                                  ),
                                 ],
-                                currentField: sortConfig.field,
-                                currentOrder: sortConfig.order,
-                                onMenuItemSelected: (_sortConfig) {
-                                  setState(() => sortConfig = _sortConfig);
-                                  AppState.set('favorites.sort', sortConfig);
-                                },
                               ),
+                              SliverToBoxAdapter(
+                                child: PlayableListHeader(
+                                  playables: songs,
+                                  scrollController: _scrollController,
+                                  rightPadding: showScrollbar
+                                      ? alphabetScrollbarWidth * 0.75
+                                      : 0,
+                                  onSearchQueryChanged: (String query) {
+                                    setState(() => _searchQuery = query);
+                                  },
+                                ),
+                              ),
+                              SliverPlayableList(
+                                playables: songs,
+                                listContext: PlayableListContext.favorites,
+                                rightPadding: showScrollbar
+                                    ? alphabetScrollbarWidth * 0.75
+                                    : 0,
+                                onDismissed: provider.unlike,
+                                dismissIcon: const Icon(
+                                  CupertinoIcons.star_slash,
+                                ),
+                              ),
+                              const BottomSpace(),
                             ],
-                          ),
-                          SliverToBoxAdapter(
-                            child: PlayableListHeader(
-                              playables: songs,
-                              scrollController: _scrollController,
-                              rightPadding: showScrollbar ? alphabetScrollbarWidth * 0.75 : 0,
-                              onSearchQueryChanged: (String query) {
-                                setState(() => _searchQuery = query);
-                              },
-                            ),
-                          ),
-                          SliverPlayableList(
-                            playables: songs,
-                            listContext: PlayableListContext.favorites,
-                            rightPadding: showScrollbar ? alphabetScrollbarWidth * 0.75 : 0,
-                            onDismissed: provider.unlike,
-                            dismissIcon: const Icon(CupertinoIcons.star_slash),
-                          ),
-                          const BottomSpace(),
-                        ],
-                ),
-                if (showScrollbar)
-                  AlphabetScrollbar(
-                    labels: songs.map((s) => s.title).toList(),
-                    scrollController: _scrollController,
-                    itemCount: songs.length,
-                    scrollOffset: 250,
-                  ),
-                ],
+                    ),
+                    if (showScrollbar)
+                      AlphabetScrollbar(
+                        labels: songs.map((s) => s.title).toList(),
+                        scrollController: _scrollController,
+                        itemCount: songs.length,
+                        scrollOffset: 250,
+                      ),
+                  ],
                 ),
               ),
             );

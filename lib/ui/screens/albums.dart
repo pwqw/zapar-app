@@ -16,10 +16,8 @@ class AlbumsScreen extends StatefulWidget {
   static const routeName = '/albums';
   final AppRouter router;
 
-  const AlbumsScreen({
-    Key? key,
-    this.router = const AppRouter(),
-  }) : super(key: key);
+  const AlbumsScreen({Key? key, this.router = const AppRouter()})
+    : super(key: key);
 
   @override
   _AlbumsScreenState createState() => _AlbumsScreenState();
@@ -109,79 +107,91 @@ class _AlbumsScreenState extends State<AlbumsScreen> {
                   controller: _scrollController,
                   child: Stack(
                     children: [
-                    CustomScrollView(
-                    controller: _scrollController,
-                    slivers: <Widget>[
-                      CupertinoSliverNavigationBar(
-                        backgroundColor: AppColors.staticScreenHeaderBackground,
-                        largeTitle: const LargeTitle(text: 'Albums'),
-                        trailing: Transform.scale(
-                          scale: 0.8,
-                          alignment: Alignment.centerRight,
-                          child: SortButton(
-                          fields: const ['name', 'artist_name', 'year', 'created_at'],
-                          currentField: _albumProvider.sortField,
-                          currentOrder: _albumProvider.sortOrder,
-                          onMenuItemSelected: (sortConfig) {
-                            setState(() {
-                              _albumProvider.sortField = sortConfig.field;
-                              _albumProvider.sortOrder = sortConfig.order;
-                            });
+                      CustomScrollView(
+                        controller: _scrollController,
+                        slivers: <Widget>[
+                          CupertinoSliverNavigationBar(
+                            backgroundColor:
+                                AppColors.staticScreenHeaderBackground,
+                            largeTitle: const LargeTitle(text: 'Albums'),
+                            trailing: Transform.scale(
+                              scale: 0.8,
+                              alignment: Alignment.centerRight,
+                              child: SortButton(
+                                fields: const [
+                                  'name',
+                                  'artist_name',
+                                  'year',
+                                  'created_at',
+                                ],
+                                currentField: _albumProvider.sortField,
+                                currentOrder: _albumProvider.sortOrder,
+                                onMenuItemSelected: (sortConfig) {
+                                  setState(() {
+                                    _albumProvider.sortField = sortConfig.field;
+                                    _albumProvider.sortOrder = sortConfig.order;
+                                  });
 
-                            _albumProvider.albums.clear();
-                            _albumProvider.refresh().then((_) {
-                              if (_scrollController.hasClients) {
-                                _scrollController.jumpTo(0);
-                              }
-                            });
-                          },
-                        ),
-                        ),
+                                  _albumProvider.albums.clear();
+                                  _albumProvider.refresh().then((_) {
+                                    if (_scrollController.hasClients) {
+                                      _scrollController.jumpTo(0);
+                                    }
+                                  });
+                                },
+                              ),
+                            ),
+                          ),
+                          SliverPadding(
+                            padding: EdgeInsets.only(
+                              right: showScrollbar
+                                  ? alphabetScrollbarWidth * 0.75
+                                  : 0,
+                            ),
+                            sliver: SliverList(
+                              delegate: SliverChildBuilderDelegate((
+                                BuildContext context,
+                                int index,
+                              ) {
+                                if (index >= provider.albums.length)
+                                  return null;
+
+                                final album = provider.albums[index];
+                                return SwipeToQueueDismissible(
+                                  dismissibleKey: ValueKey(album.id),
+                                  fetchSongs: () => context
+                                      .read<PlayableProvider>()
+                                      .fetchForAlbum(album.id),
+                                  child: AlbumRow(
+                                    album: album,
+                                    router: widget.router,
+                                    sortField: _albumProvider.sortField,
+                                  ),
+                                );
+                              }, childCount: provider.albums.length),
+                            ),
+                          ),
+                          _loading
+                              ? SliverToBoxAdapter(
+                                  child: Container(
+                                    height: 72,
+                                    child: Center(
+                                      child: const Spinner(size: 16),
+                                    ),
+                                  ),
+                                )
+                              : const SliverToBoxAdapter(),
+                          const BottomSpace(),
+                        ],
                       ),
-                      SliverPadding(
-                        padding: EdgeInsets.only(
-                          right: showScrollbar ? alphabetScrollbarWidth * 0.75 : 0,
+                      if (showScrollbar)
+                        AlphabetScrollbar(
+                          labels: provider.albums.map((a) => a.name).toList(),
+                          scrollController: _scrollController,
+                          itemCount: provider.albums.length,
+                          scrollOffset: 100,
                         ),
-                        sliver: SliverList(
-                        delegate: SliverChildBuilderDelegate(
-                          (BuildContext context, int index) {
-                            if (index >= provider.albums.length) return null;
-
-                            final album = provider.albums[index];
-                            return SwipeToQueueDismissible(
-                              dismissibleKey: ValueKey(album.id),
-                              fetchSongs: () => context
-                                  .read<PlayableProvider>()
-                                  .fetchForAlbum(album.id),
-                              child: AlbumRow(
-                                album: album,
-                                router: widget.router,
-                                sortField: _albumProvider.sortField,
-                              ),
-                            );
-                          },
-                          childCount: provider.albums.length,
-                        ),
-                      )),
-                      _loading
-                          ? SliverToBoxAdapter(
-                              child: Container(
-                                height: 72,
-                                child: Center(child: const Spinner(size: 16)),
-                              ),
-                            )
-                          : const SliverToBoxAdapter(),
-                      const BottomSpace(),
                     ],
-                  ),
-                  if (showScrollbar)
-                    AlphabetScrollbar(
-                      labels: provider.albums.map((a) => a.name).toList(),
-                      scrollController: _scrollController,
-                      itemCount: provider.albums.length,
-                      scrollOffset: 100,
-                    ),
-                  ],
                   ),
                 ),
               ),
@@ -216,10 +226,8 @@ class _AlbumRowState extends State<AlbumRow> {
 
     return Card(
       child: InkWell(
-        onTap: () => widget.router.gotoAlbumDetailsScreen(
-          context,
-          albumId: album.id,
-        ),
+        onTap: () =>
+            widget.router.gotoAlbumDetailsScreen(context, albumId: album.id),
         onLongPress: () => showAlbumActionSheet(context, album: album),
         child: ListTile(
           shape: Border(bottom: Divider.createBorderSide(context)),
@@ -239,7 +247,7 @@ class _AlbumRowState extends State<AlbumRow> {
                       vertical: 2,
                     ),
                     decoration: BoxDecoration(
-                      color: Colors.white.withOpacity(0.15),
+                      color: Colors.white.withValues(alpha: 0.15),
                       borderRadius: BorderRadius.circular(4),
                     ),
                     child: Text(
