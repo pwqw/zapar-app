@@ -36,9 +36,23 @@ class _InitialScreenState extends State<InitialScreen> with StreamSubscriber {
   Future<void> _resolveAuthenticatedUser() async {
     try {
       final user = await context.read<AuthProvider>().tryGetAuthUser();
+      final consent = context.read<ConsentProvider>();
+
+      if (user != null) {
+        await consent.load();
+        if (!mounted) return;
+      }
+
+      final consentPending = user != null && consent.isPending;
+      if (consentPending) consent.showGate();
+
+      if (!mounted) return;
       Navigator.of(context).pushReplacement(PageRouteBuilder(
-        pageBuilder: (_, __, ___) =>
-            user == null ? const LoginScreen() : const DataLoadingScreen(),
+        pageBuilder: (_, __, ___) => consentPending
+            ? const ConsentScreen()
+            : user == null
+                ? const LoginScreen()
+                : const DataLoadingScreen(),
         transitionDuration: Duration.zero,
       ));
     } catch (e) {

@@ -2,8 +2,10 @@ import 'package:app/app_providers.dart';
 import 'package:app/audio_bootstrap.dart';
 import 'package:app/audio_handler.dart';
 import 'package:app/providers/providers.dart';
+import 'package:app/router.dart';
 import 'package:app/services/log_service.dart';
 import 'package:app/ui/app.dart';
+import 'package:app/ui/screens/screens.dart';
 import 'package:app/utils/api_request.dart';
 import 'package:app/utils/quick_actions.dart';
 import 'package:flutter/material.dart';
@@ -31,9 +33,24 @@ Future<void> main() async {
   // until the main screen is ready to act on it.
   quickActions.initialize();
 
+  final consentProvider = ConsentProvider();
+  api.onConsentRequired = () {
+    if (!consentProvider.showGate()) return;
+
+    final navigator = AppRouter.navigatorKey.currentState;
+    if (navigator == null) {
+      consentProvider.hideGate();
+      return;
+    }
+
+    navigator.pushNamed(ConsentScreen.routeName);
+  };
+
   runApp(
     MultiProvider(
-      providers: buildKoelSingleChildProviders(),
+      providers: buildKoelSingleChildProviders(
+        consentProvider: consentProvider,
+      ),
       child: const App(),
     ),
   );

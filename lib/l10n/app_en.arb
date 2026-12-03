@@ -51,5 +51,45 @@
   "logScreenErrorDetails": "Error details",
   "@logScreenErrorDetails": {
     "description": "Heading above the expandable stack trace of a log entry."
+  },
+  "consentTitle": "Terms and privacy",
+  "@consentTitle": {
+    "description": "Title of the blocking consent screen shown before mutations are allowed."
+  },
+  "consentIntro": "To keep listening and using your account, review and accept the terms of service and privacy policy.",
+  "@consentIntro": {
+    "description": "Explanation shown above the consent checkboxes."
+  },
+  "consentTermsLabel": "I accept the Terms of Service",
+  "@consentTermsLabel": {
+    "description": "Checkbox label for accepting the terms of service."
+  },
+  "consentPrivacyLabel": "I accept the Privacy Policy",
+  "@consentPrivacyLabel": {
+    "description": "Checkbox label for accepting the privacy policy."
+  },
+  "consentAccept": "Accept and continue",
+  "@consentAccept": {
+    "description": "Button that submits both consent acceptances and leaves the gate."
+  },
+  "consentRetry": "Try again",
+  "@consentRetry": {
+    "description": "Button that retries loading the consent configuration or status."
+  },
+  "consentError": "We couldn't load or save your consent. Check your connection and try again.",
+  "@consentError": {
+    "description": "Error shown when the consent configuration, status or acceptance request fails."
+  },
+  "consentLinksUnavailable": "This document is not available yet.",
+  "@consentLinksUnavailable": {
+    "description": "Warning shown when a legal document URL is missing or invalid."
+  },
+  "consentNotConfigured": "The server has not configured the legal documents. You cannot accept them right now.",
+  "@consentNotConfigured": {
+    "description": "Warning shown when the consent configuration reports configured: false."
+  },
+  "consentAccepted": "Thanks. You can keep using Zapar.",
+  "@consentAccepted": {
+    "description": "Confirmation shown after the consent acceptance succeeds."
   }
 }

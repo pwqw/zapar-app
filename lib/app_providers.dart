@@ -2,9 +2,19 @@ import 'package:app/providers/providers.dart';
 import 'package:provider/provider.dart';
 import 'package:provider/single_child_widget.dart';
 
-List<SingleChildWidget> buildKoelSingleChildProviders() {
+List<SingleChildWidget> buildKoelSingleChildProviders({
+  ConsentProvider? consentProvider,
+}) {
   return [
     Provider(create: (_) => AuthProvider()),
+    consentProvider == null
+        ? ChangeNotifierProvider(
+            create: (_) => ConsentProvider(),
+            lazy: false,
+          )
+        : ChangeNotifierProvider.value(
+            value: consentProvider,
+          ),
     ChangeNotifierProvider(create: (_) => BrandingProvider()),
     ChangeNotifierProvider(create: (_) => ArtistProvider()),
     ChangeNotifierProvider(create: (context) => PlayableProvider()),
