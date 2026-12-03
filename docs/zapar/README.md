@@ -78,6 +78,8 @@ backend. `versionName` stays `2.2.10`; rebuilds increment `Y`.
 - **Respect for the server.** Roles, visibility, downloads and moderation come from the API. The app
   never derives a permission the backend did not grant.
 - **No commercial surface.** Plus upsells are hidden; `ui.plus_*` flags are read but not sold.
+- **A greeting from the server.** Login shows the installation welcome message with safe external
+  links; an empty or failed fetch leaves the form untouched.
 - **A layer per capability.** Branding, consent, anonymous sessions, SSO, roles, my songs, welcome,
   radio, i18n, screenshots and trust and safety each have an owning anchor.
 

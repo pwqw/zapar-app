@@ -40,6 +40,7 @@ class _LoginScreenState extends State<LoginScreen> with StreamSubscriber {
     super.initState();
     _auth = context.read();
     context.read<BrandingProvider>().load();
+    context.read<WelcomeMessageProvider>().load();
 
     // Try looking for stored values in local storage
     setState(() {
@@ -237,6 +238,7 @@ class _LoginScreenState extends State<LoginScreen> with StreamSubscriber {
   @override
   Widget build(BuildContext context) {
     final branding = context.watch<BrandingProvider>();
+    final welcomeMessage = context.watch<WelcomeMessageProvider>().message;
 
     String? requireValue(value) =>
         value == null || value.isEmpty ? 'This field is required' : null;
@@ -266,6 +268,8 @@ class _LoginScreenState extends State<LoginScreen> with StreamSubscriber {
                         textAlign: TextAlign.center,
                         style: const TextStyle(color: AppColors.muted),
                       ),
+                    if (welcomeMessage != null && !welcomeMessage.isEmpty)
+                      WelcomeMessageView(message: welcomeMessage),
                     TextFormField(
                       keyboardType: TextInputType.url,
                       autocorrect: false,

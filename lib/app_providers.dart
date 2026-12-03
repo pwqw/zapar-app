@@ -19,6 +19,7 @@ List<SingleChildWidget> buildKoelSingleChildProviders({
             value: consentProvider,
           ),
     ChangeNotifierProvider(create: (_) => BrandingProvider()),
+    ChangeNotifierProvider(create: (_) => WelcomeMessageProvider()),
     ChangeNotifierProvider(create: (_) => ArtistProvider()),
     ChangeNotifierProvider(create: (context) => PlayableProvider()),
     Provider(create: (_) => MediaInfoProvider()),
