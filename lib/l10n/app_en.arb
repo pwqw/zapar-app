@@ -275,5 +275,17 @@
   "welcomeMessageLabel": "Welcome message",
   "@welcomeMessageLabel": {
     "description": "Accessibility label for the server-provided greeting shown on the login screen."
+  },
+  "radioInvalidUrl": "This station does not have a valid stream URL.",
+  "@radioInvalidUrl": {
+    "description": "Shown when a radio station's stream URL is missing or is not an absolute http(s) URL."
+  },
+  "radioPublic": "Public",
+  "@radioPublic": {
+    "description": "Marks a radio station every user can see, and labels the edit-sheet toggle that makes it public."
+  },
+  "radioLive": "Live",
+  "@radioLive": {
+    "description": "Badge shown while a radio stream is playing."
   }
 }

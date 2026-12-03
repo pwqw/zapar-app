@@ -1,3 +1,5 @@
+import 'package:app/constants/colors.dart';
+import 'package:app/l10n/generated/app_localizations.dart';
 import 'package:app/models/models.dart';
 import 'package:app/providers/providers.dart';
 import 'package:app/ui/screens/edit_radio_station_sheet.dart';
@@ -19,6 +21,7 @@ class RadioStationActionSheet extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final stationProvider = context.read<RadioStationProvider>();
+    final l10n = AppLocalizations.of(context);
     // Favoriting non-song entities only landed in koel 7.11.0.
     final showFavorite = Feature.favoriteEntities.isSupported();
     final hasDescription =
@@ -48,6 +51,18 @@ class RadioStationActionSheet extends StatelessWidget {
                     ),
                   ),
                 ),
+                if (station.isPublic) ...[
+                  const SizedBox(height: 4),
+                  Text(
+                    l10n.radioPublic,
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(
+                      color: AppColors.highlight,
+                      fontSize: 12,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                ],
                 if (hasDescription) ...[
                   const SizedBox(height: 4),
                   Padding(
@@ -109,6 +124,20 @@ class RadioStationActionSheet extends StatelessWidget {
                                   ? CupertinoIcons.stop_fill
                                   : CupertinoIcons.play_fill),
                               onTap: () {
+                                if (!isStopButton &&
+                                    !RadioPlayerProvider.isPlayableUrl(
+                                      station.url,
+                                    )) {
+                                  showOverlay(
+                                    context,
+                                    caption: l10n.radioInvalidUrl,
+                                    icon:
+                                        CupertinoIcons.exclamationmark_triangle,
+                                    iconColor: AppColors.danger,
+                                  );
+                                  return;
+                                }
+
                                 Navigator.pop(context);
                                 if (isStopButton) {
                                   radioPlayer.stop().catchError((_) {});

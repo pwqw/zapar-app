@@ -1,6 +1,10 @@
+import 'package:app/constants/colors.dart';
+import 'package:app/l10n/generated/app_localizations.dart';
 import 'package:app/models/models.dart';
 import 'package:app/providers/providers.dart';
+import 'package:app/services/log_service.dart';
 import 'package:app/ui/screens/radio_station_action_sheet.dart';
+import 'package:app/ui/widgets/message_overlay.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:figma_squircle/figma_squircle.dart';
 import 'package:flutter/cupertino.dart';
@@ -22,14 +26,34 @@ class _RadioStationCardState extends State<RadioStationCard> {
   var _opacity = 1.0;
   final _cardWidth = 144.0;
 
+  Future<void> _play(BuildContext context) async {
+    if (!RadioPlayerProvider.isPlayableUrl(widget.station.url)) {
+      showOverlay(
+        context,
+        caption: AppLocalizations.of(context).radioInvalidUrl,
+        icon: CupertinoIcons.exclamationmark_triangle,
+        iconColor: AppColors.danger,
+      );
+      return;
+    }
+
+    try {
+      await context.read<RadioPlayerProvider>().play(widget.station);
+    } catch (_) {
+      // The player already rolled its state back; the card stays usable.
+      LogService.instance.debug('Radio playback failed to start.');
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+
     return GestureDetector(
       onTapDown: (_) => setState(() => _opacity = 0.4),
       onTapUp: (_) => setState(() => _opacity = 1.0),
       onTapCancel: () => setState(() => _opacity = 1.0),
-      onTap: widget.onTap ??
-          () => context.read<RadioPlayerProvider>().play(widget.station),
+      onTap: widget.onTap ?? () => _play(context),
       onLongPress: () =>
           showRadioStationActionSheet(context, station: widget.station),
       behavior: HitTestBehavior.opaque,
@@ -69,6 +93,17 @@ class _RadioStationCardState extends State<RadioStationCard> {
                     style: const TextStyle(fontWeight: FontWeight.bold),
                     overflow: TextOverflow.ellipsis,
                   ),
+                  if (widget.station.isPublic) ...[
+                    const SizedBox(height: 4),
+                    Text(
+                      l10n.radioPublic,
+                      style: const TextStyle(
+                        color: AppColors.highlight,
+                        fontSize: 11,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ],
                   if (widget.station.description != null &&
                       widget.station.description!.isNotEmpty) ...[
                     const SizedBox(height: 6),
