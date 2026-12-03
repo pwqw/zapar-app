@@ -411,6 +411,46 @@
           "lib/l10n/app_es.arb"
         ]
       }
+    },
+    {
+      "index": 8,
+      "ref": "feat/welcome-message",
+      "counts": {
+        "paths": 17,
+        "added": 946,
+        "deleted": 4
+      },
+      "conflictSurface": 560,
+      "deletedAtTip": 0,
+      "seamsTouched": [
+        "app-providers",
+        "l10n"
+      ],
+      "paths": {
+        "module": [
+          "lib/models/welcome_message.dart",
+          "lib/providers/welcome_message_provider.dart",
+          "lib/ui/widgets/welcome_message_view.dart",
+          "test/models/welcome_message_test.dart",
+          "test/providers/welcome_message_provider_test.dart",
+          "test/ui/widgets/welcome_message_view_test.dart",
+          "docs/zapar/features/08-welcome-message.md"
+        ],
+        "central": [
+          "lib/app_providers.dart",
+          "lib/models/models.dart",
+          "lib/providers/providers.dart",
+          "lib/ui/screens/login.dart",
+          "lib/ui/widgets/widgets.dart",
+          "docs/zapar/README.md",
+          "docs/zapar/delivery.md",
+          "docs/zapar/mapping.md"
+        ],
+        "seam": [
+          "lib/l10n/app_en.arb",
+          "lib/l10n/app_es.arb"
+        ]
+      }
     }
   ]
 }

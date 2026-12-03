@@ -271,5 +271,9 @@
   "mySongsLoadingMore": "Cargando más canciones…",
   "@mySongsLoadingMore": {
     "description": "Pie mostrado mientras carga la página siguiente de mis canciones."
+  },
+  "welcomeMessageLabel": "Mensaje de bienvenida",
+  "@welcomeMessageLabel": {
+    "description": "Etiqueta de accesibilidad para el saludo que el servidor muestra en la pantalla de inicio de sesión."
   }
 }
