@@ -57,6 +57,7 @@ backend. `versionName` stays `2.2.10`; rebuilds increment `Y`.
 | [`features/08-welcome-message.md`](features/08-welcome-message.md) | The server-owned login greeting: fetch, variables, safe links and per-process cache. |
 | [`features/09-radio-direct.md`](features/09-radio-direct.md) | Direct radio playback, now-playing polling, publishing permissions and the public label. |
 | [`features/10-i18n-coverage.md`](features/10-i18n-coverage.md) | Complete ES/EN strings, the language selector, locale-aware dates and numbers, and the English fallback. |
+| [`features/11-screenshots.md`](features/11-screenshots.md) | The CI-only `flutter drive` journeys, the three-form-factor matrix, the defines and the PNG artifacts. |
 | [`workflow.md`](workflow.md) | Layer model, anchors, where a change enters, rebuild, upstream sync and release. |
 | [`delivery.md`](delivery.md) | The ordered backlog of the app layers and the backend items C1–C6, with dependencies and gates. |
 | [`cross-repo.md`](cross-repo.md) | How to work in `../web`: access, rules, backups, gates, push and return. |
@@ -88,6 +89,9 @@ backend. `versionName` stays `2.2.10`; rebuilds increment `Y`.
   language and any other language falls back to English.
 - **A layer per capability.** Branding, consent, anonymous sessions, SSO, roles, my songs, welcome,
   radio, i18n, screenshots and trust and safety each have an owning anchor.
+- **Screenshots in CI.** A `flutter drive` journey signs in and captures login, home, library, radio,
+  player and consent on `phone`, `tablet7` and `tablet10`; the PNGs are workflow artifacts and the
+  host never runs an emulator. See [`features/11-screenshots.md`](features/11-screenshots.md).
 
 The backend contract is not frozen at the SHA recorded in [`api-contract.md`](api-contract.md); reread
 `web main` before implementing a layer that consumes it.
