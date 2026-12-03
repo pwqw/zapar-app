@@ -47,6 +47,8 @@ class RouteEntry {
     switch (name) {
       case SongsScreen.routeName:
         return const SongsScreen();
+      case MySongsScreen.routeName:
+        return const MySongsScreen();
       case FavoritesScreen.routeName:
         return const FavoritesScreen();
       case PlaylistsScreen.routeName:

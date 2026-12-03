@@ -364,6 +364,50 @@
           "lib/app_providers.dart"
         ]
       }
+    },
+    {
+      "index": 7,
+      "ref": "feat/my-songs",
+      "counts": {
+        "paths": 19,
+        "added": 1417,
+        "deleted": 8
+      },
+      "conflictSurface": 980,
+      "deletedAtTip": 0,
+      "seamsTouched": [
+        "app-providers",
+        "audio-engine",
+        "l10n",
+        "router"
+      ],
+      "paths": {
+        "module": [
+          "lib/models/my_songs_summary.dart",
+          "lib/providers/my_songs_provider.dart",
+          "lib/ui/screens/my_songs.dart",
+          "test/providers/my_songs_provider_test.dart",
+          "test/ui/screens/my_songs_test.dart",
+          "docs/zapar/features/07-my-songs.md"
+        ],
+        "central": [
+          "lib/app_providers.dart",
+          "lib/models/models.dart",
+          "lib/providers/providers.dart",
+          "lib/router.dart",
+          "lib/ui/screens/library.dart",
+          "lib/ui/screens/screens.dart",
+          "lib/utils/route_state.dart",
+          "test/utils/route_state_test.dart",
+          "docs/zapar/README.md",
+          "docs/zapar/delivery.md",
+          "docs/zapar/mapping.md"
+        ],
+        "seam": [
+          "lib/l10n/app_en.arb",
+          "lib/l10n/app_es.arb"
+        ]
+      }
     }
   ]
 }

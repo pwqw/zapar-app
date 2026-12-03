@@ -1,4 +1,5 @@
 import 'package:app/constants/constants.dart';
+import 'package:app/l10n/generated/app_localizations.dart';
 import 'package:app/providers/providers.dart';
 import 'package:app/ui/screens/screens.dart';
 import 'package:app/ui/widgets/widgets.dart';
@@ -15,7 +16,11 @@ class LibraryScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final overviewProvider = context.watch<OverviewProvider>();
+    final authUser = context.watch<AuthProvider>().maybeAuthUser;
+    final canManageSongs =
+        authUser != null && authUser.canManageSongs && !authUser.isAnonymous;
     final recentlyAddedSongs = overviewProvider.recentlyAddedSongs;
     final mostPlayedSongs = overviewProvider.mostPlayedSongs;
 
@@ -30,6 +35,15 @@ class LibraryScreen extends StatelessWidget {
             builder: (_) => const SongsScreen(),
           )),
         ),
+        if (canManageSongs)
+          LibraryMenuItem(
+            icon: CupertinoIcons.music_note,
+            label: l10n.mySongsTitle,
+            onTap: () => Navigator.of(context).push(CupertinoPageRoute(
+              settings: const RouteSettings(name: MySongsScreen.routeName),
+              builder: (_) => const MySongsScreen(),
+            )),
+          ),
         LibraryMenuItem(
           icon: CupertinoIcons.star_fill,
           label: 'Favorites',
