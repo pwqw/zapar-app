@@ -40,6 +40,7 @@ Future<T?> showFrostedContextMenu<T>({
   required BuildContext context,
   required Offset position,
   required List<FrostedMenuItem<T>> items,
+  Widget? header,
 }) {
   final completer = Completer<T?>();
   late OverlayEntry entry;
@@ -53,6 +54,7 @@ Future<T?> showFrostedContextMenu<T>({
     builder: (_) => _FrostedContextMenu<T>(
       anchor: position,
       items: items,
+      header: header,
       onSelect: (value) => close(value),
       onDismiss: () => close(null),
     ),
@@ -65,6 +67,7 @@ Future<T?> showFrostedContextMenu<T>({
 class _FrostedContextMenu<T> extends StatelessWidget {
   final Offset anchor;
   final List<FrostedMenuItem<T>> items;
+  final Widget? header;
   final ValueChanged<T> onSelect;
   final VoidCallback onDismiss;
 
@@ -72,6 +75,7 @@ class _FrostedContextMenu<T> extends StatelessWidget {
     Key? key,
     required this.anchor,
     required this.items,
+    required this.header,
     required this.onSelect,
     required this.onDismiss,
   }) : super(key: key);
@@ -84,9 +88,11 @@ class _FrostedContextMenu<T> extends StatelessWidget {
     return LayoutBuilder(
       builder: (context, constraints) {
         // Estimate to keep the menu inside the viewport. The menu's
-        // actual width is decided by IntrinsicWidth + minWidth.
-        const estimatedWidth = 180.0;
-        final estimatedHeight = items.length * 36.0 + 12;
+        // actual width is decided by IntrinsicWidth + minWidth, and a header
+        // can widen it up to the header's own cap plus its padding.
+        final estimatedWidth = header == null ? 180.0 : 264.0;
+        final estimatedHeight =
+            items.length * 36.0 + 12 + (header == null ? 0 : 44);
 
         var left = anchor.dx;
         var top = anchor.dy;
@@ -132,14 +138,26 @@ class _FrostedContextMenu<T> extends StatelessWidget {
                               child: Column(
                                 mainAxisSize: MainAxisSize.min,
                                 crossAxisAlignment: CrossAxisAlignment.stretch,
-                                children: items
-                                    .map(
-                                      (item) => _FrostedMenuRow<T>(
-                                        item: item,
-                                        onTap: () => onSelect(item.value),
+                                children: [
+                                  if (header != null) ...[
+                                    Padding(
+                                      padding: const EdgeInsets.fromLTRB(
+                                        20,
+                                        6,
+                                        20,
+                                        8,
                                       ),
-                                    )
-                                    .toList(),
+                                      child: header!,
+                                    ),
+                                    Divider(height: 1, color: dividerColor),
+                                  ],
+                                  ...items.map(
+                                    (item) => _FrostedMenuRow<T>(
+                                      item: item,
+                                      onTap: () => onSelect(item.value),
+                                    ),
+                                  ),
+                                ],
                               ),
                             ),
                           ),

@@ -1,3 +1,4 @@
+import 'package:app/l10n/generated/app_localizations.dart';
 import 'package:app/ui/theme_data.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -16,6 +17,9 @@ extension WidgetTesterExtension on WidgetTester {
       Builder(
         builder: (BuildContext context) {
           return MaterialApp(
+            locale: const Locale('en'),
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
             theme: themeData(context).copyWith(platform: TargetPlatform.iOS),
             navigatorObservers: [
               if (navigatorObserver != null) navigatorObserver,

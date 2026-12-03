@@ -314,6 +314,59 @@
           "lib/l10n/app_es.arb"
         ]
       }
+    },
+    {
+      "index": 6,
+      "ref": "feat/roles-visibility",
+      "counts": {
+        "paths": 30,
+        "added": 1287,
+        "deleted": 53
+      },
+      "conflictSurface": 900,
+      "deletedAtTip": 0,
+      "seamsTouched": [
+        "api-client",
+        "app-providers",
+        "l10n"
+      ],
+      "paths": {
+        "module": [
+          "lib/ui/widgets/verified_badge.dart",
+          "test/providers/data_provider_test.dart",
+          "test/providers/download_provider_test.dart",
+          "docs/zapar/features/06-roles-visibility.md"
+        ],
+        "central": [
+          "README.md",
+          "lib/models/song.dart",
+          "lib/models/user.dart",
+          "lib/providers/data_provider.dart",
+          "lib/providers/download_provider.dart",
+          "lib/providers/playable_provider.dart",
+          "lib/ui/screens/playable_action_sheet.dart",
+          "lib/ui/widgets/frosted_context_menu.dart",
+          "lib/ui/widgets/playable_cache_icon.dart",
+          "lib/ui/widgets/profile_avatar.dart",
+          "lib/ui/widgets/widgets.dart",
+          "test/extensions/widget_tester_extension.dart",
+          "test/models/song_test.dart",
+          "test/models/user_test.dart",
+          "test/providers/playable_provider_test.dart",
+          "test/ui/screens/playable_action_sheet_test.dart",
+          "test/ui/widgets/profile_avatar_test.dart",
+          "test/ui/widgets/song_cache_icon_test.dart",
+          "test/utils/api_request_test.dart",
+          "docs/zapar/README.md",
+          "docs/zapar/delivery.md",
+          "docs/zapar/mapping.md"
+        ],
+        "seam": [
+          "lib/l10n/app_en.arb",
+          "lib/l10n/app_es.arb",
+          "lib/app_providers.dart"
+        ]
+      }
     }
   ]
 }

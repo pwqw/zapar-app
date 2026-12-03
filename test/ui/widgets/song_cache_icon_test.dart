@@ -1,5 +1,11 @@
 import 'package:app/models/song.dart';
+import 'package:app/models/user.dart';
+import 'package:app/providers/auth_provider.dart';
+import 'package:app/providers/data_provider.dart';
 import 'package:app/providers/download_provider.dart';
+import 'package:app/providers/playable_provider.dart';
+import 'package:app/providers/playlist_folder_provider.dart';
+import 'package:app/providers/playlist_provider.dart';
 import 'package:app/ui/widgets/playable_cache_icon.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -39,10 +45,32 @@ void main() {
     ).thenAnswer((_) => downloadRemoved.stream);
   });
 
-  Future<void> _mount(WidgetTester tester) async {
+  Future<void> _mount(
+    WidgetTester tester, {
+    bool allowsDownload = true,
+    bool anonymous = false,
+  }) async {
+    final auth = AuthProvider();
+    if (anonymous) {
+      auth.setAuthUser(
+        User(id: 0, name: 'strange being', email: '', isAnonymous: true),
+      );
+    }
+
+    final playableProvider = PlayableProvider();
+    final dataProvider = DataProvider(
+      playlistProvider: PlaylistProvider(),
+      playlistFolderProvider: PlaylistFolderProvider(),
+      playableProvider: playableProvider,
+    )..setFlagsForTesting(allowsDownload: allowsDownload);
+
     await tester.pumpAppWidget(
-      Provider<DownloadProvider>.value(
-        value: downloadMock,
+      MultiProvider(
+        providers: [
+          Provider<DownloadProvider>.value(value: downloadMock),
+          Provider<AuthProvider>.value(value: auth),
+          ChangeNotifierProvider<DataProvider>.value(value: dataProvider),
+        ],
         child: PlayableCacheIcon(playable: song),
       ),
     );
@@ -118,5 +146,36 @@ void main() {
     downloadRemoved.add(song);
     await tester.pumpAndSettle();
     _assertCacheStatus(hasCache: false);
+  });
+
+  testWidgets('hides the download action when the server disallows downloads', (
+    WidgetTester tester,
+  ) async {
+    when(downloadMock.has(playable: song)).thenReturn(false);
+
+    await _mount(tester, allowsDownload: false);
+
+    expect(find.byIcon(CupertinoIcons.cloud_download_fill), findsNothing);
+    expect(find.byIcon(CupertinoIcons.checkmark_alt_circle_fill), findsNothing);
+  });
+
+  testWidgets('hides the download action for an anonymous session', (
+    WidgetTester tester,
+  ) async {
+    when(downloadMock.has(playable: song)).thenReturn(false);
+
+    await _mount(tester, anonymous: true);
+
+    expect(find.byIcon(CupertinoIcons.cloud_download_fill), findsNothing);
+  });
+
+  testWidgets('keeps the cached indicator when downloads are disabled', (
+    WidgetTester tester,
+  ) async {
+    when(downloadMock.has(playable: song)).thenReturn(true);
+
+    await _mount(tester, allowsDownload: false);
+
+    _assertCacheStatus(hasCache: true);
   });
 }
