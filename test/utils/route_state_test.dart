@@ -114,6 +114,10 @@ void main() {
         isA<SongsScreen>(),
       );
       expect(
+        RouteEntry(name: MySongsScreen.routeName).buildScreen(),
+        isA<MySongsScreen>(),
+      );
+      expect(
         RouteEntry(name: FavoritesScreen.routeName).buildScreen(),
         isA<FavoritesScreen>(),
       );

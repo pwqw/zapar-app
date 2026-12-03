@@ -22,6 +22,7 @@ class AppRouter {
     FavoritesScreen.routeName: (_) => const FavoritesScreen(),
     PlaylistsScreen.routeName: (_) => const PlaylistsScreen(),
     SongsScreen.routeName: (_) => const SongsScreen(),
+    MySongsScreen.routeName: (_) => const MySongsScreen(),
     ArtistsScreen.routeName: (_) => const ArtistsScreen(),
     AlbumsScreen.routeName: (_) => const AlbumsScreen(),
     AlbumDetailsScreen.routeName: (_) => const AlbumDetailsScreen(),
