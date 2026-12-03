@@ -72,6 +72,10 @@ dev_dependencies:
   quick_actions_platform_interface: ^1.1.0
   flutter_test:
     sdk: flutter
+  integration_test:
+    sdk: flutter
+  flutter_driver:
+    sdk: flutter
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec

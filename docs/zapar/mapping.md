@@ -23,12 +23,12 @@ area, and where an upstream conflict belongs.
 | 8 | `feat/welcome-message` | Welcome fetch, body/variables render, safe links, cache. | `08-welcome-message.md` |
 | 9 | `feat/radio-direct` | Radio URL, stream origins, now-playing, buffering/error. | `09-radio-direct.md` |
 | 10 | `feat/i18n-coverage` | ARB audit, ES/EN, dates/numbers, errors, language selector. | layer page |
-| 11 | `feat/screenshots` | `integration_test/`, journeys, matrix, artifacts. | layer page |
+| 11 | `feat/screenshots` | `integration_test/`, `test_driver/`, journeys, keys, matrix, artifacts. | `11-screenshots.md` |
 | 12 | `feat/trust-safety` | Report sheet, explicit label/filter, moderation state. | layer page |
 
 Layer pages live in `docs/zapar/features/` and are added with their layer. The folder has the base,
 logging, branding, consent, anonymous-session, Google Sign-In, roles/visibility, my-songs,
-welcome-message, radio-direct and i18n pages; each later layer adds `NN-<slug>.md`.
+welcome-message, radio-direct, i18n and screenshots pages; each later layer adds `NN-<slug>.md`.
 
 ## 2. Platform files
 
