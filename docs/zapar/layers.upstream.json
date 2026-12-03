@@ -141,6 +141,20 @@
         "platform-compat"
       ],
       "note": "Google Sign-In solo en Android con el ID token como credencial: servicio memoizado sobre el plugin, intercambio público sin bearer, consentimiento de primera vez con avatares y links legales resueltos contra el host, y rama de two-factor reutilizando la pantalla existente."
+    },
+    {
+      "index": 6,
+      "ref": "feat/roles-visibility",
+      "state": "delivered",
+      "pages": [
+        "docs/zapar/features/06-roles-visibility.md"
+      ],
+      "requires": [
+        "api-client",
+        "app-providers",
+        "l10n"
+      ],
+      "note": "Mapea rol y abilities del perfil, respeta la visibilidad de cada recurso, publica y privatiza canciones sin recargar, marca la cuenta verificada y corta las descargas cuando la instalación o la sesión anónima no las permiten; nunca vende Plus."
     }
   ]
 }

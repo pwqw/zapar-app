@@ -18,7 +18,7 @@ area, and where an upstream conflict belongs.
 | 3 | `feat/legal-consent` | Consent provider, blocking dialog/screen, 403 handling, legal links. | `03-legal-consent.md` |
 | 4 | `feat/anonymous-sessions` | Anonymous entry, locale name, expiry, restrictions, upgrade to login. | `04-anonymous-sessions.md` |
 | 5 | `feat/google-sso` | `google_sign_in`, token exchange, consent screen, avatar, errors. | `05-google-sso.md` |
-| 6 | `feat/roles-visibility` | Role/ability mapping, visibility, verified badge, downloads, Plus hiding. | layer page |
+| 6 | `feat/roles-visibility` | Role/ability mapping, visibility, verified badge, downloads, Plus hiding. | `06-roles-visibility.md` |
 | 7 | `feat/my-songs` | My-songs entry, cursor list, summary, queue, empty/error states. | layer page |
 | 8 | `feat/welcome-message` | Welcome fetch, body/variables render, safe links, cache. | layer page |
 | 9 | `feat/radio-direct` | Radio URL, stream origins, now-playing, buffering/error. | layer page |
@@ -27,8 +27,8 @@ area, and where an upstream conflict belongs.
 | 12 | `feat/trust-safety` | Report sheet, explicit label/filter, moderation state. | layer page |
 
 Layer pages live in `docs/zapar/features/` and are added with their layer. The folder has the base,
-logging, branding, consent, anonymous-session and Google Sign-In pages; each later layer adds
-`NN-<slug>.md`.
+logging, branding, consent, anonymous-session, Google Sign-In and roles/visibility pages; each later
+layer adds `NN-<slug>.md`.
 
 ## 2. Platform files
 
@@ -36,7 +36,7 @@ logging, branding, consent, anonymous-session and Google Sign-In pages; each lat
 |---|---|---|
 | Identity | `android/app/build.gradle`, `android/build.gradle`, `AndroidManifest.xml`, `MainActivity.kt`, `ios/Runner.xcodeproj/project.pbxproj`, `ios/Runner/Info.plist` | `base/zapar` |
 | Host and strings | `lib/constants/strings.dart`, `lib/constants/constants.dart` | `base/zapar`; branding edits the display name |
-| API client | `lib/utils/api_request.dart` | `base/zapar`; logging adds its hook, consent adds the 403 gate, anonymous sessions add the 401 expiry hook; every layer calls through it |
+| API client | `lib/utils/api_request.dart` | `base/zapar`; logging adds its hook, consent adds the 403 gate, anonymous sessions add the 401 expiry hook, Google SSO the `authenticated` flag, roles/visibility the empty-2xx rule; every layer calls through it |
 | Platform | `lib/utils/platform_compat.dart` | `base/zapar` |
 | Providers | `lib/app_providers.dart` | `base/zapar`; each layer registers its own |
 | Router | `lib/router.dart` | `base/zapar`; each screen layer registers its route; consent owns the navigator key |
