@@ -5,6 +5,7 @@ import 'package:app/app_state.dart';
 import 'package:app/extensions/extensions.dart';
 import 'package:app/models/models.dart';
 import 'package:app/providers/providers.dart';
+import 'package:app/services/log_service.dart';
 import 'package:app/utils/api_request.dart';
 import 'package:app/utils/features.dart';
 import 'package:app/utils/preferences.dart' as preferences;
@@ -106,7 +107,14 @@ class KoelAudioHandler extends BaseAudioHandler with QueueHandler, SeekHandler {
   void _subscribeToPlayerPlaybackEvents() {
     _player.playbackEventStream.listen(
       (_) => _emitPlaybackState(),
-      onError: (_, __) => _abandonSource(),
+      onError: (Object error, StackTrace stackTrace) {
+        LogService.instance.error(
+          'Playback event stream error',
+          error: error,
+          stackTrace: stackTrace,
+        );
+        _abandonSource();
+      },
     );
   }
 
@@ -171,7 +179,13 @@ class KoelAudioHandler extends BaseAudioHandler with QueueHandler, SeekHandler {
       },
       // This stream is derived from the playback event stream, so it relays the
       // same errors. They are already turned into an error state there.
-      onError: (_, __) {},
+      onError: (Object error, StackTrace stackTrace) {
+        LogService.instance.debug(
+          'Playback processing state stream error',
+          error: error,
+          stackTrace: stackTrace,
+        );
+      },
     );
   }
 
@@ -197,7 +211,12 @@ class KoelAudioHandler extends BaseAudioHandler with QueueHandler, SeekHandler {
           try {
             await _setPlayerSource(queuedMediaItem).timeout(sourceLoadTimeout);
             await player.seek(Duration(seconds: state.playbackPosition));
-          } catch (_) {
+          } catch (error, stackTrace) {
+            LogService.instance.warning(
+              'Could not restore the saved queue position',
+              error: error,
+              stackTrace: stackTrace,
+            );
             await _abandonSource();
           }
         }
@@ -229,8 +248,12 @@ class KoelAudioHandler extends BaseAudioHandler with QueueHandler, SeekHandler {
           setPlaybackPositionToState(_currentMediaItem.id, position.inSeconds);
         }
       });
-    } catch (e) {
-      print(e);
+    } catch (error, stackTrace) {
+      LogService.instance.error(
+        'Could not set up the saved queue',
+        error: error,
+        stackTrace: stackTrace,
+      );
     }
   }
 
@@ -369,8 +392,13 @@ class KoelAudioHandler extends BaseAudioHandler with QueueHandler, SeekHandler {
         'queue/playback-status',
         data: {'song': mediaItem.id, 'position': _player.position.inSeconds},
       );
-    } catch (error) {
+    } catch (error, stackTrace) {
       _errorCount++;
+      LogService.instance.error(
+        'Playback failed for ${mediaItem.id}',
+        error: error,
+        stackTrace: stackTrace,
+      );
       await _abandonSource();
 
       if (_shouldSkipPast(error)) await skipToNext();
