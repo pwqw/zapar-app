@@ -1,6 +1,8 @@
 export 'album.dart';
 export 'artist.dart';
 export 'branding_identity.dart';
+export 'consent_config.dart';
+export 'consent_status.dart';
 export 'episode.dart';
 export 'genre.dart';
 export 'interaction.dart';

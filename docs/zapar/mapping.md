@@ -15,7 +15,7 @@ area, and where an upstream conflict belongs.
 | 0 | `base/zapar` | Identity, platform seams, web dev, CI, guards, docs, archive. | `00-base.md` |
 | 1 | `feat/logging` | `LogService`, redaction, log screen and the 5-tap entry. | layer page |
 | 2 | `feat/branding` | Name, palette, icons, splash, notification channel, PWA, login look. | `02-branding.md` |
-| 3 | `feat/legal-consent` | Consent provider, blocking dialog/screen, 403 handling, legal links. | layer page |
+| 3 | `feat/legal-consent` | Consent provider, blocking dialog/screen, 403 handling, legal links. | `03-legal-consent.md` |
 | 4 | `feat/anonymous-sessions` | Anonymous entry, locale name, expiry, restrictions, upgrade to login. | layer page |
 | 5 | `feat/google-sso` | `google_sign_in`, token exchange, consent screen, avatar, errors. | layer page |
 | 6 | `feat/roles-visibility` | Role/ability mapping, visibility, verified badge, downloads, Plus hiding. | layer page |
@@ -27,7 +27,7 @@ area, and where an upstream conflict belongs.
 | 12 | `feat/trust-safety` | Report sheet, explicit label/filter, moderation state. | layer page |
 
 Layer pages live in `docs/zapar/features/` and are added with their layer. The folder has the base,
-logging and branding pages; each later layer adds `NN-<slug>.md`.
+logging, branding and consent pages; each later layer adds `NN-<slug>.md`.
 
 ## 2. Platform files
 
@@ -35,10 +35,10 @@ logging and branding pages; each later layer adds `NN-<slug>.md`.
 |---|---|---|
 | Identity | `android/app/build.gradle`, `android/build.gradle`, `AndroidManifest.xml`, `MainActivity.kt`, `ios/Runner.xcodeproj/project.pbxproj`, `ios/Runner/Info.plist` | `base/zapar` |
 | Host and strings | `lib/constants/strings.dart`, `lib/constants/constants.dart` | `base/zapar`; branding edits the display name |
-| API client | `lib/utils/api_request.dart` | `base/zapar`; logging adds its hook; every layer calls through it |
+| API client | `lib/utils/api_request.dart` | `base/zapar`; logging adds its hook, consent adds the 403 gate; every layer calls through it |
 | Platform | `lib/utils/platform_compat.dart` | `base/zapar` |
 | Providers | `lib/app_providers.dart` | `base/zapar`; each layer registers its own |
-| Router | `lib/router.dart` | `base/zapar`; each screen layer registers its route |
+| Router | `lib/router.dart` | `base/zapar`; each screen layer registers its route; consent owns the navigator key |
 | Theme | `lib/constants/colors.dart`, `lib/ui/theme_data.dart` | `base/zapar`; branding owns the palette |
 | Audio | `lib/audio_handler.dart`, `lib/audio_handler_stub.dart` | `base/zapar`; radio layer consumes it |
 | l10n | `lib/l10n/`, `l10n.yaml` | `base/zapar`; layer 10 completes coverage |
