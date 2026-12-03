@@ -43,6 +43,7 @@ Future<dynamic> request(
   HttpMethod method,
   String path, {
   Object data = const {},
+  bool authenticated = true,
 }) async {
   late Http.Response response;
 
@@ -53,7 +54,7 @@ Future<dynamic> request(
     'Content-Type': jsonMime,
     'Accept': jsonMime,
     'X-Api-Version': preferences.apiVersion,
-    if (preferences.apiToken != null)
+    if (authenticated && preferences.apiToken != null)
       'Authorization': 'Bearer ${preferences.apiToken}',
   };
 
@@ -146,16 +147,33 @@ void _notifyAnonymousSessionExpired(String body) {
   }
 }
 
-Future<dynamic> get(String path) async => request(HttpMethod.get, path);
+Future<dynamic> get(String path, {bool authenticated = true}) async =>
+    request(HttpMethod.get, path, authenticated: authenticated);
 
-Future<dynamic> post(String path, {Object data = const {}}) async =>
-    request(HttpMethod.post, path, data: data);
+Future<dynamic> post(
+  String path, {
+  Object data = const {},
+  bool authenticated = true,
+}) async =>
+    request(HttpMethod.post, path, data: data, authenticated: authenticated);
 
-Future<dynamic> patch(String path, {Object data = const {}}) async =>
-    request(HttpMethod.patch, path, data: data);
+Future<dynamic> patch(
+  String path, {
+  Object data = const {},
+  bool authenticated = true,
+}) async =>
+    request(HttpMethod.patch, path, data: data, authenticated: authenticated);
 
-Future<dynamic> put(String path, {Object data = const {}}) async =>
-    request(HttpMethod.put, path, data: data);
+Future<dynamic> put(
+  String path, {
+  Object data = const {},
+  bool authenticated = true,
+}) async =>
+    request(HttpMethod.put, path, data: data, authenticated: authenticated);
 
-Future<dynamic> delete(String path, {Object data = const {}}) async =>
-    request(HttpMethod.delete, path, data: data);
+Future<dynamic> delete(
+  String path, {
+  Object data = const {},
+  bool authenticated = true,
+}) async =>
+    request(HttpMethod.delete, path, data: data, authenticated: authenticated);

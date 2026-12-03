@@ -135,5 +135,61 @@
   "anonymousLinksUnavailable": "This document is not available yet.",
   "@anonymousLinksUnavailable": {
     "description": "Warning shown when a legal document link is missing or invalid in the anonymous dialog."
+  },
+  "googleContinue": "Continue with Google",
+  "@googleContinue": {
+    "description": "Button that starts the Android Google Sign-In flow on the login screen."
+  },
+  "googleConsentTitle": "Continue with Google",
+  "@googleConsentTitle": {
+    "description": "Title of the consent dialog for a first-time Google identity."
+  },
+  "googleConsentIntro": "This is the first time you sign in with this Google account. Accept the Terms of Service and the Privacy Policy to create your Zapar account.",
+  "@googleConsentIntro": {
+    "description": "Explanation shown above the Google consent checkboxes."
+  },
+  "googleConsentTerms": "I accept the Terms of Service",
+  "@googleConsentTerms": {
+    "description": "Checkbox label for accepting the terms of service during Google sign-in."
+  },
+  "googleConsentPrivacy": "I accept the Privacy Policy",
+  "@googleConsentPrivacy": {
+    "description": "Checkbox label for accepting the privacy policy during Google sign-in."
+  },
+  "googleConsentContinue": "Continue",
+  "@googleConsentContinue": {
+    "description": "Button that submits the Google consent and completes sign-in."
+  },
+  "googleConsentCancel": "Cancel",
+  "@googleConsentCancel": {
+    "description": "Button that closes the Google consent dialog without creating an account."
+  },
+  "googleErrorInvalidToken": "We couldn't verify your Google account. Please try again.",
+  "@googleErrorInvalidToken": {
+    "description": "Error shown when Google sign-in answers invalid_token."
+  },
+  "googleErrorEmailUnverified": "Your Google account has no verified email address.",
+  "@googleErrorEmailUnverified": {
+    "description": "Error shown when Google sign-in answers email_unverified."
+  },
+  "googleErrorConsentUnavailable": "The server has no legal documents configured yet. Please try again later.",
+  "@googleErrorConsentUnavailable": {
+    "description": "Error shown when Google sign-in answers consent_unavailable."
+  },
+  "googleErrorTooManyAttempts": "Too many attempts. Wait a minute and try again.",
+  "@googleErrorTooManyAttempts": {
+    "description": "Error shown when Google sign-in is rate limited with a 429."
+  },
+  "googleErrorGeneric": "We couldn't sign in with Google. Check your connection and try again.",
+  "@googleErrorGeneric": {
+    "description": "Fallback error shown when the Google sign-in request fails."
+  },
+  "googleSigningIn": "Signing in…",
+  "@googleSigningIn": {
+    "description": "Label shown on the Google button while the flow is running."
+  },
+  "googleAccountLabel": "Google account",
+  "@googleAccountLabel": {
+    "description": "Label above the Google name and email in the consent dialog."
   }
 }

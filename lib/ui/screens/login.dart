@@ -328,6 +328,12 @@ class _LoginScreenState extends State<LoginScreen> with StreamSubscriber {
                     ),
                     _authenticating
                         ? SizedBox()
+                        : GoogleSignInButton(
+                            host: _host,
+                            onAuthenticated: redirectToDataLoadingScreen,
+                          ),
+                    _authenticating
+                        ? SizedBox()
                         : QrLoginButton(
                             onResult:
                                 ({
