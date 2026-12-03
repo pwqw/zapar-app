@@ -21,7 +21,7 @@ class TwoFactorChallengeScreen extends StatefulWidget {
   const TwoFactorChallengeScreen({
     Key? key,
     required this.host,
-    required this.email,
+    this.email = '',
     required this.loginToken,
   }) : super(key: key);
 
@@ -102,7 +102,7 @@ class _TwoFactorChallengeScreenState extends State<TwoFactorChallengeScreen> {
 
     if (successful && mounted) {
       preferences.host = widget.host;
-      preferences.userEmail = widget.email;
+      if (widget.email.isNotEmpty) preferences.userEmail = widget.email;
       Navigator.of(
         context,
         rootNavigator: true,
