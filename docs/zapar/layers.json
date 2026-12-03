@@ -265,6 +265,52 @@
           "lib/l10n/app_es.arb"
         ]
       }
+    },
+    {
+      "index": 5,
+      "ref": "feat/google-sso",
+      "counts": {
+        "paths": 23,
+        "added": 1672,
+        "deleted": 203
+      },
+      "conflictSurface": 780,
+      "deletedAtTip": 0,
+      "seamsTouched": [
+        "api-client",
+        "l10n"
+      ],
+      "paths": {
+        "module": [
+          "lib/services/google_sign_in_service.dart",
+          "lib/models/google_sign_in.dart",
+          "lib/ui/widgets/google_sign_in_button.dart",
+          "lib/ui/widgets/google_consent_dialog.dart",
+          "lib/ui/widgets/google_sign_in_error.dart",
+          "test/services/google_sign_in_service_test.dart",
+          "test/ui/widgets/google_sign_in_button_test.dart",
+          "docs/zapar/features/05-google-sso.md"
+        ],
+        "central": [
+          "pubspec.yaml",
+          "README.md",
+          "lib/models/models.dart",
+          "lib/providers/auth_provider.dart",
+          "lib/ui/screens/login.dart",
+          "lib/ui/screens/two_factor_challenge.dart",
+          "lib/ui/widgets/widgets.dart",
+          "test/providers/auth_provider_test.dart",
+          "docs/zapar/README.md",
+          "docs/zapar/api-contract.md",
+          "docs/zapar/delivery.md",
+          "docs/zapar/mapping.md"
+        ],
+        "seam": [
+          "lib/utils/api_request.dart",
+          "lib/l10n/app_en.arb",
+          "lib/l10n/app_es.arb"
+        ]
+      }
     }
   ]
 }

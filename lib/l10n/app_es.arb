@@ -135,5 +135,61 @@
   "anonymousLinksUnavailable": "Este documento todavía no está disponible.",
   "@anonymousLinksUnavailable": {
     "description": "Aviso cuando falta un enlace legal o no es válido en el diálogo anónimo."
+  },
+  "googleContinue": "Continuar con Google",
+  "@googleContinue": {
+    "description": "Botón que inicia el flujo de Google Sign-In en Android desde el inicio de sesión."
+  },
+  "googleConsentTitle": "Continuar con Google",
+  "@googleConsentTitle": {
+    "description": "Título del diálogo de consentimiento para una identidad de Google nueva."
+  },
+  "googleConsentIntro": "Es la primera vez que ingresás con esta cuenta de Google. Aceptá los Términos del Servicio y la Política de Privacidad para crear tu cuenta de Zapar.",
+  "@googleConsentIntro": {
+    "description": "Explicación sobre las casillas de consentimiento de Google."
+  },
+  "googleConsentTerms": "Acepto los Términos del Servicio",
+  "@googleConsentTerms": {
+    "description": "Casilla para aceptar los términos del servicio durante el ingreso con Google."
+  },
+  "googleConsentPrivacy": "Acepto la Política de Privacidad",
+  "@googleConsentPrivacy": {
+    "description": "Casilla para aceptar la política de privacidad durante el ingreso con Google."
+  },
+  "googleConsentContinue": "Continuar",
+  "@googleConsentContinue": {
+    "description": "Botón que envía el consentimiento de Google y completa el ingreso."
+  },
+  "googleConsentCancel": "Cancelar",
+  "@googleConsentCancel": {
+    "description": "Botón que cierra el diálogo de consentimiento de Google sin crear una cuenta."
+  },
+  "googleErrorInvalidToken": "No pudimos verificar tu cuenta de Google. Intentá de nuevo.",
+  "@googleErrorInvalidToken": {
+    "description": "Error cuando el ingreso con Google responde invalid_token."
+  },
+  "googleErrorEmailUnverified": "Tu cuenta de Google no tiene un correo verificado.",
+  "@googleErrorEmailUnverified": {
+    "description": "Error cuando el ingreso con Google responde email_unverified."
+  },
+  "googleErrorConsentUnavailable": "El servidor todavía no tiene los documentos legales configurados. Intentá más tarde.",
+  "@googleErrorConsentUnavailable": {
+    "description": "Error cuando el ingreso con Google responde consent_unavailable."
+  },
+  "googleErrorTooManyAttempts": "Demasiados intentos. Esperá un minuto e intentá de nuevo.",
+  "@googleErrorTooManyAttempts": {
+    "description": "Error cuando el ingreso con Google recibe un 429."
+  },
+  "googleErrorGeneric": "No pudimos iniciar sesión con Google. Revisá tu conexión e intentá de nuevo.",
+  "@googleErrorGeneric": {
+    "description": "Error genérico cuando falla la solicitud de ingreso con Google."
+  },
+  "googleSigningIn": "Iniciando sesión…",
+  "@googleSigningIn": {
+    "description": "Texto del botón de Google mientras el flujo está en curso."
+  },
+  "googleAccountLabel": "Cuenta de Google",
+  "@googleAccountLabel": {
+    "description": "Etiqueta sobre el nombre y el correo de Google en el diálogo de consentimiento."
   }
 }

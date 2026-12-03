@@ -18,19 +18,31 @@ tree before implementing a layer and update this page with the new SHA and the e
 
 ## 2. Bootstrap and flags
 
-`GET /api/data` is the initial payload. The flags the app uses:
+`GET /api/data` is the initial payload and requires a token. The fields the app uses:
 
-| Flag | Meaning in the app |
+| Field | Meaning in the app |
 |---|---|
-| `allows_download` | Downloads are allowed by the installation policy. Anonymous sessions are denied regardless. |
-| `uses_radio` | Show radio surfaces; radio is available. |
+| `allows_download` | Installation policy for downloads (`koel.download.allow`), not a right of the account. |
+| `uses_radio` | Radio is enabled; when `false` every `/api/radio/*` route answers `404`. |
 | `uses_podcasts` | Show podcast surfaces if upstream renders them. |
+| `uses_last_fm` | Last.fm is configured on the server. |
+| `supports_transcoding` | The server can transcode; the app still plays the URL it is given. |
+| `supports_presigned_uploads` | The storage driver issues presigned upload URLs. |
+| `koel_plus.active` | A Plus license is active. With the role it decides whether upload is possible. |
 | `koel_plus.forced` | Plus is forced by license; there is no paid upsell. |
-| `ui.plus_*` | Commercial surface flags; the app hides upsells and never sells. |
+| `koel_plus.short_key`, `koel_plus.customer_name`, `koel_plus.customer_email` | License identity, informational. |
+| `ui.plus_upgrade`, `ui.plus_edition`, `ui.plus_attribution`, `ui.plus_support`, `ui.plus_sponsorship_bar`, `ui.plus_release_notice` | Commercial surfaces. `false` means hidden. |
+| `assignable_roles` | Roles the current user may assign; empty when the user cannot manage users. |
 | `current_version` | Server version, informational only. |
 
-The payload also carries the current user when authenticated and the settings the shell needs. Do not
-assume an unlisted field; read it from a real response and record it here.
+There is **no upload flag**. Upload is decided on the server (`POST /api/upload` answers `403`):
+Community needs `manage songs`; Plus allows any role but `guest`. The app derives the surface from
+`koel_plus.active` plus `role`/`abilities` and still handles the `403`.
+
+The payload also carries `current_user`, `playlists`, `playlist_folders`, `queue_state`, `settings`,
+`song_count`, `song_length`, `media_path_set`, `current_theme`, `storage_driver`, `cdn_url`,
+`latest_version` and the `uses_*` integration flags the shell needs. Do not assume an unlisted field;
+read it from a real response and record it here.
 
 ## 3. Consent
 
@@ -87,11 +99,14 @@ the package id.
 `GET /api/welcome-message`
 
 ```text
-{ body, variables }
+{ body, variables: [ { name, url } ] }
 ```
 
-- `body` is rendered with the resolved `variables`.
-- Links are opened safely; an absent or empty message renders nothing and does not break login.
+- `body` is server-owned HTML sanitized before it is stored; it can be `null`, and `variables[].url`
+  is the link a placeholder points at (absolute `http(s)` or a site-relative path).
+- There is no `locale` and no per-language or per-organization variant: one message per installation.
+- An empty message answers `200 { body: null, variables: [] }` and renders nothing; it does not break
+  login.
 - The message is cached per session and re-fetched when the session changes.
 
 ## 7. User profile
@@ -100,12 +115,12 @@ The current user carries:
 
 | Field | Use |
 |---|---|
-| `role` | `admin`, `manager`, `user` or `guest`; drives available surfaces. |
-| `abilities` | Named abilities the server grants. |
-| `permissions.edit`, `permissions.delete` | Per-resource action gates. |
+| `role` | `admin`, `manager`, `user` or `guest`; drives available surfaces. An anonymous session has no role and the accessor falls back to `user`, so never infer permissions from `role`. |
+| `abilities` | Permissions inherited from the role, nothing else: `manage settings`, `manage users`, `manage songs`, `manage radio stations`, `manage podcasts`. `admin` has all five; `manager` and `user` have the last four; `guest` and an anonymous session get `[]`. |
+| `permissions.edit`, `permissions.delete` | Always `false` on `GET /api/me`: the user policy excludes the account itself. The real edit/delete gates arrive with each content resource. |
 | `verified` | Verified badge; only a verified account publishes. |
 | `is_anonymous` | Anonymous session restrictions. |
-| `sso_provider` | Which provider linked the account, when any. |
+| `sso_provider` | `Google`, `OpenID Connect`, `Reverse Proxy`, a legacy provider name, or `null`. |
 | `two_factor` | Whether 2FA is enabled (upstream owns the flow). |
 
 The app renders only what the fields allow. A `403` from an action is shown as a clear error, not as a
@@ -113,33 +128,62 @@ missing button that pretends the action succeeded.
 
 ## 8. Content and radio
 
-- Songs, albums, artists and playlists expose `is_public`, `owner_id`, `permissions` and
-  `is_shareable` where applicable.
+| Resource | Visibility fields |
+|---|---|
+| Song | `is_public`, `owner_id`. No `permissions` and no `is_shareable`. |
+| Album, artist | `permissions.edit`, `is_shareable`. No `owner_id` and no `is_public`. |
+| Playlist | `owner_id` (plus legacy `user_id`) and `permissions.edit`/`permissions.delete`. No `is_public` or `is_shareable`. |
+| Radio station | `is_public`. No `owner_id`; see the resource below. |
+
+- `user` and `manager` hold `manage songs` and `manage radio stations`, so `permissions.edit` is `true`
+  on other people's content too. Never read it as "this is mine"; use it as the gate it is.
 - The app hides edit/delete/publish actions when the corresponding permission is absent. It does not
   render a disabled control for an action the role can never perform.
-- Radio stations expose `url` and `stream_origins`. The app streams directly from the host; there is
-  no proxy.
-- `GET /api/radio/stations/{id}/now-playing` returns the current metadata. It is polled only while the
-  station is playing.
-- Podcasts and episodes are public by design; do not apply the song visibility rule to them.
+- Podcasts and episodes carry no `is_public` or `owner_id`: access follows the podcast subscription,
+  not the song visibility rule.
+
+`RadioStationResource`:
+
+```text
+{ type, id, name, url, homepage_url, logo, description, is_public, created_at,
+  stream_origins[], favorite, permissions { edit, delete } }
+```
+
+- The app streams directly from `station.url`. There is no proxy: `/api/radio/stream/{id}` and
+  `stream-url` are not registered and answer `404`.
+- `GET /api/radio/stations/{id}/now-playing` returns `{ stream_title, updated_at }`, with both `null`
+  while the station reports no ICY metadata. The server caches it for 15 s: poll at most every 15 s
+  and only while the station is playing.
 
 ## 9. My songs
 
 | Method | Endpoint | Notes |
 |---|---|---|
-| GET | `/api/my-songs` | Cursor pagination, 50 per page. |
-| GET | `/api/my-songs/summary` | Totals for the screen header. |
-| GET | `/api/my-songs/queue` | The queue for the current list. |
+| GET | `/api/my-songs` | Cursor or offset pagination, 50 per page. |
+| GET | `/api/my-songs/summary` | `{ song_count, song_length }` for the screen header. |
+| GET | `/api/my-songs/queue` | A flat JSON array of songs, up to 500. |
 
-The list is the caller's own content and is gated by role on the server. The app does not filter a
-general song list to fake ownership.
+- The cursor is used **only when the query has the `cursor` key**, even with an empty value. The
+  response is `{ data, links, meta }` with `meta.next_cursor` (`null` at the end).
+- Without `cursor` the server falls back to `simplePaginate(50)` with `?page=`: the links are
+  `first`/`last`/`prev`/`next` and the meta is page-based.
+- `sort` is a comma-separated list of column names and is **not validated** on `/api/my-songs`: an
+  unknown value reaches the query builder and answers `500`. Send the alias keys `title`, `track`,
+  `length`, `created_at`, `disc`, `year`, `artist_name`, `album_name`, `genre`, `rating` (a raw column
+  name also passes).
+- `/api/my-songs/queue` requires `sort` unless `order=rand`, validates it against those columns plus
+  the podcast ones and `favorite`, takes `order` in `asc|desc|rand` and `limit` in `1..500`.
+- The list is the caller's own content and is gated by role on the server. The app does not filter a
+  general song list to fake ownership.
 
 ## 10. Downloads
 
 - Downloads require `allows_download` and a non-anonymous session.
-- The server policy decides; the app does not grant itself a download the API denies.
-- Hiding the download control for an anonymous user is a UX rule, not the authorization. The endpoint
-  still rejects it.
+- `allows_download` is an installation setting, not a per-user right. When it is off the server does
+  not register `GET /api/songs/{song}/download-url` at all, so the route answers `404`.
+- An anonymous session gets `403` even when the flag is on.
+- There is no batch endpoint: the app requests one signed URL per song and downloads it itself. `/api/data`
+  still reports `supports_batch_downloading` (the `zip` extension), but no batch route is registered.
 
 ## 11. Plus
 
@@ -220,7 +264,25 @@ The snapshot has no reports endpoint, no `is_explicit` field and no `moderation_
 C4 and C5, release 2. The app does not render a report button, an explicit label or a moderation state
 against this contract.
 
-## 14. Change protocol
+## 14. Error shapes
+
+- `401 { "error": "Unauthenticated." }` — no token, or a rejected token, on an `auth` route.
+- `403 { "message": "This action is unauthorized." }` — a policy denied the action.
+- `403 { "message": "<localized text>" }` — an anonymous session outside its allowance, including
+  downloads and uploads. The text is translated, so switch on the status, not on the string.
+- `403 { "message": ..., "code": "consent_required" }` — a mutation with a pending terms/privacy
+  acceptance.
+- `401 { "message": ..., "code": "anonymous_session_expired" }` — the guest session expired; return to
+  login and clear the token.
+- `404` with no body — radio disabled (`uses_radio` false), `download-url` not registered
+  (`allows_download` false), or an archived anonymous endpoint.
+- `422 { message, errors }` — validation failed.
+
+The app treats `401` as "sign in again" (or "restart the guest session" for `anonymous_session_expired`)
+and every other `4xx` as a visible error, never as a silent success. `code` appears only on the consent
+and anonymous-expiry cases; do not invent one elsewhere.
+
+## 15. Change protocol
 
 When a backend item lands:
 
