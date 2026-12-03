@@ -132,6 +132,27 @@ void main() {
       expect(result, isNull);
     });
 
+    test('returns null for an empty 2xx body without logging a decode failure',
+        () async {
+      CapturingClient()
+        ..willReturn(status: 204)
+        ..install();
+      final logs = <String>[];
+      final previousSink = api.apiLogSink;
+      api.apiLogSink = (message, {error, stackTrace}) => logs.add(message);
+      addTearDown(() => api.apiLogSink = previousSink);
+
+      final result = await api.put(
+        'songs/publicize',
+        data: {
+          'songs': ['song-1']
+        },
+      );
+
+      expect(result, isNull);
+      expect(logs, isEmpty);
+    });
+
     test('throws HttpResponseException on non-2xx', () async {
       CapturingClient()
         ..willReturn(status: 422, json: {'message': 'nope'})

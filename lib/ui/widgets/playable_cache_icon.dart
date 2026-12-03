@@ -70,16 +70,26 @@ class _PlayableCacheIconState extends State<PlayableCacheIcon>
     setState(() => _downloading = true);
     try {
       await downloadProvider.download(playable: widget.playable);
-      setState(() => _downloaded = true);
+      if (!mounted) return;
+      setState(
+        () => _downloaded = downloadProvider.has(playable: widget.playable),
+      );
     } catch (e) {
       debugPrint(e.toString());
     } finally {
-      setState(() => _downloading = false);
+      if (mounted) setState(() => _downloading = false);
     }
   }
 
   @override
   Widget build(BuildContext context) {
+    final allowsDownload = !context.watch<AuthProvider>().isAnonymous &&
+        context.watch<DataProvider>().allowsDownload;
+
+    if (this._downloaded != true && !allowsDownload) {
+      return const SizedBox.shrink();
+    }
+
     late final Widget icon;
     VoidCallback? action = null;
 

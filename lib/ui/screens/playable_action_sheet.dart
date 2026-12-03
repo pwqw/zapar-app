@@ -1,6 +1,7 @@
 import 'package:app/app_state.dart';
 import 'package:app/constants/constants.dart';
 import 'package:app/enums.dart';
+import 'package:app/l10n/generated/app_localizations.dart';
 import 'package:app/main.dart';
 import 'package:app/models/models.dart';
 import 'package:app/providers/providers.dart';
@@ -26,6 +27,7 @@ class PlayableActionSheet extends StatefulWidget {
 class _PlayableActionSheetState extends State<PlayableActionSheet> {
   var _queued = false;
   var _downloaded = false;
+  var _changingVisibility = false;
 
   initState() {
     super.initState();
@@ -38,11 +40,51 @@ class _PlayableActionSheetState extends State<PlayableActionSheet> {
         context.read<DownloadProvider>().has(playable: widget.playable);
   }
 
+  Future<void> _changeVisibility(
+    BuildContext context,
+    Song song, {
+    required bool isPublic,
+  }) async {
+    final l10n = AppLocalizations.of(context);
+
+    setState(() => _changingVisibility = true);
+    try {
+      await context
+          .read<PlayableProvider>()
+          .changeSongVisibility(song, isPublic: isPublic);
+      if (!mounted) return;
+      setState(() => _changingVisibility = false);
+    } catch (_) {
+      if (!mounted) return;
+      setState(() => _changingVisibility = false);
+      showOverlay(
+        context,
+        icon: CupertinoIcons.exclamationmark_triangle,
+        iconColor: AppColors.danger,
+        caption: l10n.visibilityUpdateFailed,
+      );
+    }
+  }
+
+  bool _canChangeVisibility(User? user, Song song) {
+    if (user == null || user.isAnonymous || !user.isVerified) return false;
+
+    return user.canManageSongs ||
+        (user.id != null && song.ownerId == user.id.toString());
+  }
+
   @override
   Widget build(BuildContext context) {
     final playable = widget.playable;
     final favoriteProvider = context.read<FavoriteProvider>();
-    final isAnonymous = context.read<AuthProvider>().isAnonymous;
+    final auth = context.read<AuthProvider>();
+    final authUser = auth.maybeAuthUser;
+    final isAnonymous = auth.isAnonymous;
+    final l10n = AppLocalizations.of(context);
+    final allowsDownload =
+        !isAnonymous && context.read<DataProvider>().allowsDownload;
+    final canChangeVisibility =
+        playable is Song && _canChangeVisibility(authUser, playable);
     final isCurrent = audioHandler.mediaItem.value != null &&
         audioHandler.mediaItem.value!.id == playable.id;
     final inOfflineMode =
@@ -128,7 +170,7 @@ class _PlayableActionSheetState extends State<PlayableActionSheet> {
                             showInfoSheet(context, playable: playable);
                           },
                         ),
-                        if (!isAnonymous) ...[
+                        if (allowsDownload) ...[
                           const PlayableQuickActionDivider(),
                           PlayableQuickAction(
                             label: _downloaded ? 'Remove' : 'Download',
@@ -209,6 +251,25 @@ class _PlayableActionSheetState extends State<PlayableActionSheet> {
                         },
                       ),
                     const Divider(indent: 16, endIndent: 16),
+                    if (playable is Song && canChangeVisibility)
+                      PlayableActionButton(
+                        enabled: !inOfflineMode && !_changingVisibility,
+                        text: playable.isPublic
+                            ? l10n.makePrivate
+                            : l10n.makePublic,
+                        icon: Icon(
+                          playable.isPublic
+                              ? CupertinoIcons.lock
+                              : CupertinoIcons.globe,
+                          color: Colors.white30,
+                        ),
+                        hideSheetOnTap: false,
+                        onTap: () => _changeVisibility(
+                          context,
+                          playable,
+                          isPublic: !playable.isPublic,
+                        ),
+                      ),
                     if (playable is Song)
                       PlayableActionButton(
                         enabled: !inOfflineMode,

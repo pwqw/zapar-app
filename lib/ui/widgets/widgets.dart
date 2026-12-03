@@ -44,3 +44,4 @@ export 'swipe_destructive_background.dart';
 export 'spinner.dart';
 export 'swipe_to_queue_dismissible.dart';
 export 'typography.dart';
+export 'verified_badge.dart';

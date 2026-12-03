@@ -104,6 +104,8 @@ Future<dynamic> request(
   }
 
   if (response.statusCode >= 200 && response.statusCode < 300) {
+    if (response.body.trim().isEmpty) return null;
+
     try {
       return json.decode(response.body);
     } catch (error, stackTrace) {

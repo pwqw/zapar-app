@@ -13,6 +13,11 @@ class User {
   /// `admin`, `manager`, `user` or `guest`.
   final String role;
 
+  /// Permissions inherited from the role, exactly as the server sends them:
+  /// `manage settings`, `manage users`, `manage songs`,
+  /// `manage radio stations` and `manage podcasts`.
+  final List<String> abilities;
+
   /// Whether the account is verified; only verified accounts publish.
   final bool verified;
 
@@ -27,11 +32,32 @@ class User {
     required this.email,
     this.isAnonymous = false,
     this.role = 'user',
+    this.abilities = const [],
     this.verified = false,
     this.homeBlocksOrder = const [],
   });
 
   bool get canMutate => !isAnonymous;
+
+  bool get isVerified => verified;
+
+  bool get isAdmin => role == 'admin';
+
+  bool get isManager => role == 'manager';
+
+  bool get isGuest => role == 'guest';
+
+  bool hasAbility(String ability) => abilities.contains(ability);
+
+  bool get canManageSongs => hasAbility('manage songs');
+
+  bool get canManageRadioStations => hasAbility('manage radio stations');
+
+  bool get canManageUsers => hasAbility('manage users');
+
+  bool get canManageSettings => hasAbility('manage settings');
+
+  bool get canManagePodcasts => hasAbility('manage podcasts');
 
   CachedNetworkImageProvider get avatar {
     String hash = md5(name.trim().toLowerCase());
@@ -45,6 +71,7 @@ class User {
     final preferences = json['preferences'];
     final order = preferences is Map ? preferences['home_blocks_order'] : null;
     final role = json['role'];
+    final rawAbilities = json['abilities'];
 
     return User(
       id: json['id'],
@@ -52,6 +79,13 @@ class User {
       email: json['email'] is String ? json['email'] as String : '',
       isAnonymous: json['is_anonymous'] == true,
       role: role is String && role.trim().isNotEmpty ? role.trim() : 'user',
+      abilities: rawAbilities is List
+          ? rawAbilities
+              .whereType<String>()
+              .map((ability) => ability.trim())
+              .where((ability) => ability.isNotEmpty)
+              .toList()
+          : const [],
       verified: json['verified'] == true,
       homeBlocksOrder:
           order is List ? order.whereType<String>().toList() : const [],

@@ -191,5 +191,21 @@
   "googleAccountLabel": "Cuenta de Google",
   "@googleAccountLabel": {
     "description": "Etiqueta sobre el nombre y el correo de Google en el diálogo de consentimiento."
+  },
+  "verifiedBadge": "Verificado",
+  "@verifiedBadge": {
+    "description": "Tooltip y etiqueta semántica de la marca de verificación junto al nombre del usuario."
+  },
+  "makePublic": "Hacer pública",
+  "@makePublic": {
+    "description": "Acción que publica una canción."
+  },
+  "makePrivate": "Hacer privada",
+  "@makePrivate": {
+    "description": "Acción que privatiza una canción."
+  },
+  "visibilityUpdateFailed": "No pudimos actualizar la visibilidad. Intentá de nuevo.",
+  "@visibilityUpdateFailed": {
+    "description": "Error cuando falla publicar o privatizar una canción."
   }
 }
