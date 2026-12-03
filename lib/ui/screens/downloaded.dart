@@ -35,7 +35,8 @@ class _DownloadedScreenState extends State<DownloadedScreen>
 
     subscribe(downloadProvider.downloadRemovedStream.listen((_) => refresh()));
     subscribe(downloadProvider.downloadsClearedStream.listen((_) => refresh()));
-    subscribe(downloadProvider.playableDownloadedStream.listen((_) => refresh()));
+    subscribe(
+        downloadProvider.playableDownloadedStream.listen((_) => refresh()));
   }
 
   @override
@@ -109,40 +110,40 @@ class _DownloadedScreenState extends State<DownloadedScreen>
                 provider.playables.$sort(sortConfig).$filter(_searchQuery);
 
             return CustomScrollView(
-                controller: _scrollController,
-                slivers: <Widget>[
-                  AppBar(
-                    headingText: 'Downloaded',
-                    backgroundImage: backgroundImageFromPlayables(
-                        provider.playables),
-                    actions: [
-                      SortButton(
-                        fields: ['title', 'artist_name', 'created_at'],
-                        currentField: sortConfig.field,
-                        currentOrder: sortConfig.order,
-                        onMenuItemSelected: (_sortConfig) {
-                          setState(() => sortConfig = _sortConfig);
-                          AppState.set('downloaded.sort', _sortConfig);
-                        },
-                      ),
-                    ],
-                  ),
-                  SliverToBoxAdapter(
-                    child: PlayableListHeader(
-                      playables: displayedPlayables,
-                      scrollController: _scrollController,
-                      onSearchQueryChanged: (String query) {
-                        setState(() => _searchQuery = query);
+              controller: _scrollController,
+              slivers: <Widget>[
+                AppBar(
+                  headingText: 'Downloaded',
+                  backgroundImage:
+                      backgroundImageFromPlayables(provider.playables),
+                  actions: [
+                    SortButton(
+                      fields: ['title', 'artist_name', 'created_at'],
+                      currentField: sortConfig.field,
+                      currentOrder: sortConfig.order,
+                      onMenuItemSelected: (_sortConfig) {
+                        setState(() => sortConfig = _sortConfig);
+                        AppState.set('downloaded.sort', _sortConfig);
                       },
                     ),
-                  ),
-                  SliverPlayableList(
+                  ],
+                ),
+                SliverToBoxAdapter(
+                  child: PlayableListHeader(
                     playables: displayedPlayables,
-                    listContext: PlayableListContext.downloads,
-                    onDismissed: provider.removeForPlayable,
+                    scrollController: _scrollController,
+                    onSearchQueryChanged: (String query) {
+                      setState(() => _searchQuery = query);
+                    },
                   ),
-                  const BottomSpace(),
-                ],
+                ),
+                SliverPlayableList(
+                  playables: displayedPlayables,
+                  listContext: PlayableListContext.downloads,
+                  onDismissed: provider.removeForPlayable,
+                ),
+                const BottomSpace(),
+              ],
             );
           },
         ),

@@ -51,8 +51,7 @@ void main() {
         child: FavoriteButton(song: song, inactiveColor: Colors.white54),
       );
 
-  testWidgets('shows a hollow star when the song is not liked',
-      (tester) async {
+  testWidgets('shows a hollow star when the song is not liked', (tester) async {
     final song = Song.fake(liked: false);
     await tester.pumpAppWidget(
       _button(song, _favoriteProvider()),

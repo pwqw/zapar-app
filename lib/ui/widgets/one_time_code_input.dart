@@ -59,11 +59,9 @@ class _OneTimeCodeInputState extends State<OneTimeCodeInput> {
 
     if (digits.length > 1) {
       for (var offset = 0; index + offset < widget.length; offset++) {
-        _setBox(index + offset,
-            offset < digits.length ? digits[offset] : '');
+        _setBox(index + offset, offset < digits.length ? digits[offset] : '');
       }
-      final focusIndex =
-          (index + digits.length).clamp(0, widget.length - 1);
+      final focusIndex = (index + digits.length).clamp(0, widget.length - 1);
       _focusNodes[focusIndex].requestFocus();
     } else {
       _setBox(index, digits);

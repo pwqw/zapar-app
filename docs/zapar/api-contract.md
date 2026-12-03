@@ -1,0 +1,189 @@
+---
+description: The backend contract the app consumes - endpoints, request and response fields, /api/data flags and the C1 Google pending item, based on web main 8b25f4ce1.
+---
+
+# API contract
+
+This page records what the app may consume. The snapshot is `web main` at
+`8b25f4ce1fdbfc5b02ed85bf24d4384438181b3a`. It is a base, not a live pin: reread the current `web`
+tree before implementing a layer and update this page with the new SHA and the exact fields.
+
+## 1. Versioning and gating
+
+- There is **no active API version**. `X-Api-Version: v6` is informational; `v6`, `v7` and a request
+  without the header behave identically. Never gate a feature on the header.
+- Feature flags come from `GET /api/data`. The app reads them from the data provider and
+  `lib/utils/features.dart`.
+- A missing flag is `false`; do not infer a capability from a server version.
+
+## 2. Bootstrap and flags
+
+`GET /api/data` is the initial payload. The flags the app uses:
+
+| Flag | Meaning in the app |
+|---|---|
+| `allows_download` | Downloads are allowed by the installation policy. Anonymous sessions are denied regardless. |
+| `uses_radio` | Show radio surfaces; radio is available. |
+| `uses_podcasts` | Show podcast surfaces if upstream renders them. |
+| `koel_plus.forced` | Plus is forced by license; there is no paid upsell. |
+| `ui.plus_*` | Commercial surface flags; the app hides upsells and never sells. |
+| `current_version` | Server version, informational only. |
+
+The payload also carries the current user when authenticated and the settings the shell needs. Do not
+assume an unlisted field; read it from a real response and record it here.
+
+## 3. Consent
+
+| Method | Endpoint | Request | Response |
+|---|---|---|---|
+| GET | `/api/consent/config` | — | Document config and legal URLs. |
+| GET | `/api/consent/status` | — | Whether the current user must accept. |
+| POST | `/api/consent/accept` | `{ terms, privacy }` | Accepted state. |
+
+- The app sends exactly `terms` and `privacy`. There is **no age field**: the age document is not in
+  the current contract (see [`decisions.md`](decisions.md) ADR 9).
+- A mutation blocked by consent returns `403 { code: "consent_required" }`. The app shows the
+  blocking dialog and retries after acceptance; it does not log the user out.
+- The legal URLs for the links come from `/api/consent/config`; do not hardcode them.
+
+## 4. Anonymous sessions
+
+`POST /api/me/anonymous`
+
+```text
+{ terms, privacy, locale }
+-> 200 { token, user }
+```
+
+- The localized display name is the server's (`strange being` / `extraño ser`); the app does not
+  invent it.
+- An expired session returns `401 { code: "anonymous_session_expired" }`. The app returns to login and
+  clears the stored token.
+- Anonymous users cannot download, edit a profile, change settings or manage users. The app hides those
+  surfaces and must not call the endpoints.
+
+## 5. Branding
+
+`GET /api/settings/branding-identity`
+
+| Field | Use |
+|---|---|
+| `name` | App and login title. |
+| `description` | Short product copy. |
+| `logo` | Primary logo. |
+| `cover` | Cover/login artwork. |
+| `favicon` | Web favicon. |
+| `share_image` | Share preview. |
+| `accent_color` | Accent token. |
+
+The app falls back to local assets when a field is missing or the request fails. Branding never changes
+the package id.
+
+## 6. Welcome message
+
+`GET /api/welcome-message`
+
+```text
+{ body, variables }
+```
+
+- `body` is rendered with the resolved `variables`.
+- Links are opened safely; an absent or empty message renders nothing and does not break login.
+- The message is cached per session and re-fetched when the session changes.
+
+## 7. User profile
+
+The current user carries:
+
+| Field | Use |
+|---|---|
+| `role` | `admin`, `manager`, `user` or `guest`; drives available surfaces. |
+| `abilities` | Named abilities the server grants. |
+| `permissions.edit`, `permissions.delete` | Per-resource action gates. |
+| `verified` | Verified badge; only a verified account publishes. |
+| `is_anonymous` | Anonymous session restrictions. |
+| `sso_provider` | Which provider linked the account, when any. |
+| `two_factor` | Whether 2FA is enabled (upstream owns the flow). |
+
+The app renders only what the fields allow. A `403` from an action is shown as a clear error, not as a
+missing button that pretends the action succeeded.
+
+## 8. Content and radio
+
+- Songs, albums, artists and playlists expose `is_public`, `owner_id`, `permissions` and
+  `is_shareable` where applicable.
+- The app hides edit/delete/publish actions when the corresponding permission is absent. It does not
+  render a disabled control for an action the role can never perform.
+- Radio stations expose `url` and `stream_origins`. The app streams directly from the host; there is
+  no proxy.
+- `GET /api/radio/stations/{id}/now-playing` returns the current metadata. It is polled only while the
+  station is playing.
+- Podcasts and episodes are public by design; do not apply the song visibility rule to them.
+
+## 9. My songs
+
+| Method | Endpoint | Notes |
+|---|---|---|
+| GET | `/api/my-songs` | Cursor pagination, 50 per page. |
+| GET | `/api/my-songs/summary` | Totals for the screen header. |
+| GET | `/api/my-songs/queue` | The queue for the current list. |
+
+The list is the caller's own content and is gated by role on the server. The app does not filter a
+general song list to fake ownership.
+
+## 10. Downloads
+
+- Downloads require `allows_download` and a non-anonymous session.
+- The server policy decides; the app does not grant itself a download the API denies.
+- Hiding the download control for an anonymous user is a UX rule, not the authorization. The endpoint
+  still rejects it.
+
+## 11. Plus
+
+`koel_plus.forced` and `ui.plus_*` are read so the app can hide the commercial surface. The app shows
+no upsell, no purchase button and no “upgrade” prompt. Plus capabilities that the server exposes to the
+account are used normally; the app never sells them.
+
+## 12. Google Sign-In — PENDING C1
+
+The mobile SSO contract does **not** exist in the `web main` snapshot. It is backend item C1; the app
+must not call the old `/api/me/google` shape from a predecessor branch. The target contract, once C1 is
+merged:
+
+```text
+POST /api/me/google
+  { id_token }
+  -> 200 { token, audio-token }
+  -> 200 { requires_consent: true,
+           sso_user: { provider, id, email, name, avatar },
+           legal_urls: { terms_url, privacy_url } }
+  -> 401 invalid_token | email_unverified
+  -> 429 lockout
+
+POST /api/me/google/consent
+  { id_token, terms, privacy }
+  -> 200 { token, audio-token }
+  -> 422 validation
+```
+
+`age` is not part of the payload. The app sends `id_token`; it does not send an `access_token`. The
+`serverClientId` must match `GOOGLE_SERVER_CLIENT_ID` in the app and `GOOGLE_MOBILE_CLIENT_ID` in
+`web`.
+
+## 13. Trust and safety — not available
+
+The snapshot has no reports endpoint, no `is_explicit` field and no `moderation_status`. Those are C3,
+C4 and C5, release 2. The app does not render a report button, an explicit label or a moderation state
+against this contract.
+
+## 14. Change protocol
+
+When a backend item lands:
+
+1. Record the new `web main` SHA at the top of this page.
+2. Add or update the endpoint table, request fields, response fields, status codes and error codes.
+3. Update the `/api/data` flag table if a flag was added or changed.
+4. Mark the item available in [`delivery.md`](delivery.md).
+5. Only then implement or unlock the app layer.
+
+A contract change is documented on both sides: the `web` layer page and this page.

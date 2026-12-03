@@ -273,7 +273,8 @@ class Song extends Playable<Song> {
 
   @override
   Comparable valueToCompare(PlayableSortConfig config) {
-    final discTrack = '${disc.toString().padLeft(6, '0')}${track.toString().padLeft(6, '0')}';
+    final discTrack =
+        '${disc.toString().padLeft(6, '0')}${track.toString().padLeft(6, '0')}';
 
     switch (config.field) {
       case 'title':

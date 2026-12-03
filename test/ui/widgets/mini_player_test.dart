@@ -16,7 +16,8 @@ import 'package:rxdart/rxdart.dart';
 import '../../extensions/widget_tester_extension.dart';
 import 'mini_player_test.mocks.dart';
 
-@GenerateMocks([KoelAudioHandler, PlayableProvider, RadioPlayerProvider, AudioPlayer])
+@GenerateMocks(
+    [KoelAudioHandler, PlayableProvider, RadioPlayerProvider, AudioPlayer])
 void main() {
   late MockKoelAudioHandler audioHandlerMock;
   late MockPlayableProvider playableProviderMock;
@@ -43,7 +44,8 @@ void main() {
         ));
 
     audioHandlerMock = MockKoelAudioHandler();
-    when(audioHandlerMock.playbackState).thenAnswer((_) => playbackStateSubject);
+    when(audioHandlerMock.playbackState)
+        .thenAnswer((_) => playbackStateSubject);
     when(audioHandlerMock.mediaItem).thenAnswer((_) => mediaItemSubject);
     when(audioHandlerMock.player).thenReturn(playerMock);
     app.audioHandler = audioHandlerMock;

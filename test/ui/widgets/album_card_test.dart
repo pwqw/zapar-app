@@ -15,7 +15,8 @@ import 'album_card_test.mocks.dart';
 
 Future<void> _pump(WidgetTester tester, Widget child, AlbumProvider provider) =>
     tester.pumpAppWidget(
-      ChangeNotifierProvider<AlbumProvider>.value(value: provider, child: child),
+      ChangeNotifierProvider<AlbumProvider>.value(
+          value: provider, child: child),
     );
 
 @GenerateMocks([AppRouter])

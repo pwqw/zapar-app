@@ -107,13 +107,13 @@ class _FormSheetState extends State<_FormSheet> {
                     Expanded(
                       child: CupertinoButton(
                         padding: const EdgeInsets.symmetric(vertical: 14),
-                        onPressed: _submitting
-                            ? null
-                            : () => Navigator.pop(context),
+                        onPressed:
+                            _submitting ? null : () => Navigator.pop(context),
                         child: Text(
                           'Cancel',
                           style: TextStyle(
-                            color: _submitting ? Colors.white24 : Colors.white54,
+                            color:
+                                _submitting ? Colors.white24 : Colors.white54,
                           ),
                         ),
                       ),

@@ -40,7 +40,8 @@ void main() {
       final request = client.requests.single;
       expect(request.url, 'https://koel.test/api/me');
       expect(request.method, 'POST');
-      expect(request.jsonBody, {'email': 'user@koel.test', 'password': 'secret'});
+      expect(
+          request.jsonBody, {'email': 'user@koel.test', 'password': 'secret'});
     });
 
     test('returns a challenge and stores no token when 2FA is required',

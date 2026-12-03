@@ -60,8 +60,7 @@ void main() {
         'album_artist_name': 'Artist',
       };
 
-      final jsonNotLiked = Map<String, dynamic>.from(jsonLiked)
-        ..['liked'] = 0;
+      final jsonNotLiked = Map<String, dynamic>.from(jsonLiked)..['liked'] = 0;
 
       expect(Song.fromJson(jsonLiked).liked, isTrue);
       expect(Song.fromJson(jsonNotLiked).liked, isFalse);
@@ -202,8 +201,7 @@ void main() {
     });
 
     test('returns title for title sort', () {
-      final config =
-          PlayableSortConfig(field: 'title', order: SortOrder.asc);
+      final config = PlayableSortConfig(field: 'title', order: SortOrder.asc);
       expect(song.valueToCompare(config), 'Test Title');
     });
 
@@ -222,8 +220,7 @@ void main() {
     });
 
     test('returns disc-track composite for track sort', () {
-      final config =
-          PlayableSortConfig(field: 'track', order: SortOrder.asc);
+      final config = PlayableSortConfig(field: 'track', order: SortOrder.asc);
       final value = song.valueToCompare(config) as String;
       final expected =
           '${song.disc.toString().padLeft(6, '0')}${song.track.toString().padLeft(6, '0')}';
@@ -237,8 +234,7 @@ void main() {
     });
 
     test('returns empty string for unknown field', () {
-      final config =
-          PlayableSortConfig(field: 'unknown', order: SortOrder.asc);
+      final config = PlayableSortConfig(field: 'unknown', order: SortOrder.asc);
       expect(song.valueToCompare(config), '');
     });
   });

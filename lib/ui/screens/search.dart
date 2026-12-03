@@ -215,8 +215,7 @@ class _SearchScreenState extends State<SearchScreen> with StreamSubscriber {
                           else
                             HorizontalCardScroller(
                               cards: _radioStations.map(
-                                (station) =>
-                                    RadioStationCard(station: station),
+                                (station) => RadioStationCard(station: station),
                               ),
                             ),
                         ],

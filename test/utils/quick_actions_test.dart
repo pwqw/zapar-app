@@ -59,7 +59,8 @@ void main() {
     });
 
     test('adds Play Most Recent with a subtitle when a track is known', () {
-      final items = KoelQuickActions.shortcutItems(recentSubtitle: 'Skid Row - 18 and Life');
+      final items = KoelQuickActions.shortcutItems(
+          recentSubtitle: 'Skid Row - 18 and Life');
 
       expect(items, hasLength(4));
       expect(items.last.type, KoelQuickActions.playRecent);
@@ -71,7 +72,8 @@ void main() {
   group('recentSubtitle', () {
     test('joins artist and title', () {
       expect(
-        KoelQuickActions.recentSubtitle(artist: 'Skid Row', title: '18 and Life'),
+        KoelQuickActions.recentSubtitle(
+            artist: 'Skid Row', title: '18 and Life'),
         'Skid Row - 18 and Life',
       );
     });

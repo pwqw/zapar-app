@@ -94,7 +94,8 @@ class RouteStateObserver extends NavigatorObserver {
     if (_isTracked(route)) {
       RouteState.addEntry(
         tabIndex,
-        RouteEntry(name: route.settings.name!, argument: route.settings.arguments),
+        RouteEntry(
+            name: route.settings.name!, argument: route.settings.arguments),
       );
     }
   }
@@ -135,6 +136,7 @@ class RouteState {
   static const _storageKey = 'routeState';
   static var _tabIndex = 0;
   static var _stacks = <int, List<RouteEntry>>{0: [], 1: [], 2: []};
+
   /// Set to false to disable storage persistence (e.g. in tests).
   static set persistEnabled(bool value) => _persistEnabled = value;
   static var _persistEnabled = true;

@@ -37,9 +37,8 @@ class GenreProvider with ChangeNotifier, StreamSubscriber {
 
   Future<void> fetch() async {
     final res = await get('genres');
-    final items = (res as List)
-        .map<Genre>((json) => Genre.fromJson(json))
-        .toList();
+    final items =
+        (res as List).map<Genre>((json) => Genre.fromJson(json)).toList();
 
     for (final genre in items) {
       final local = _vault[genre.id];

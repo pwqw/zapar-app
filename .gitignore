@@ -35,6 +35,9 @@
 # Web related
 lib/generated_plugin_registrant.dart
 
+# Generated localizations (flutter gen-l10n)
+lib/l10n/generated/
+
 # Symbolication related
 app.*.symbols
 
@@ -50,5 +53,12 @@ app.*.map.json
 # don't check in golden failure output
 **/failures/*.png
 
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+android/local.properties
 /android/key.properties
+*.jks
+*.keystore
 

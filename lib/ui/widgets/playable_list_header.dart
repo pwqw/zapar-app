@@ -119,7 +119,7 @@ class _PlayableListHeaderState extends State<PlayableListHeader>
                     searchButtonWidth + (totalWidth - searchButtonWidth) * t;
 
                 return ClipRect(
-                  child: Row(
+                    child: Row(
                   children: [
                     // Search button / expanded search pill
                     SizedBox(
@@ -175,8 +175,10 @@ class _PlayableListHeaderState extends State<PlayableListHeader>
                                     child: const Padding(
                                       padding:
                                           EdgeInsets.symmetric(horizontal: 12),
-                                      child: Icon(CupertinoIcons.xmark_circle_fill,
-                                          size: 18, color: Colors.white38),
+                                      child: Icon(
+                                          CupertinoIcons.xmark_circle_fill,
+                                          size: 18,
+                                          color: Colors.white38),
                                     ),
                                   ),
                                 ],
@@ -203,8 +205,7 @@ class _PlayableListHeaderState extends State<PlayableListHeader>
                                       size: 18, color: Colors.white70),
                                   const SizedBox(width: 8),
                                   Text('Play',
-                                      style: TextStyle(
-                                          color: Colors.white70)),
+                                      style: TextStyle(color: Colors.white70)),
                                 ],
                               ),
                             ),
@@ -229,8 +230,7 @@ class _PlayableListHeaderState extends State<PlayableListHeader>
                                       size: 18, color: Colors.white70),
                                   const SizedBox(width: 8),
                                   Text('Shuffle',
-                                      style: TextStyle(
-                                          color: Colors.white70)),
+                                      style: TextStyle(color: Colors.white70)),
                                 ],
                               ),
                             ),

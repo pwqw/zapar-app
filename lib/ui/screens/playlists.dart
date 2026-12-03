@@ -64,7 +64,8 @@ class _PlaylistsScreenState extends State<PlaylistsScreen> {
         data: const CupertinoThemeData(primaryColor: Colors.white),
         child: GradientDecoratedContainer(
           child: Consumer2<PlaylistProvider, PlaylistFolderProvider>(
-            builder: (context, playlistProvider, folderProvider, navigationBar) {
+            builder:
+                (context, playlistProvider, folderProvider, navigationBar) {
               final allPlaylists = playlistProvider.playlists;
               final folders = folderProvider.folders
                 ..sort((a, b) => a.name.compareTo(b.name));
@@ -104,7 +105,8 @@ class _PlaylistsScreenState extends State<PlaylistsScreen> {
                       child: Dismissible(
                         direction: DismissDirection.startToEnd,
                         confirmDismiss: (_) async {
-                          final playableProvider = context.read<PlayableProvider>();
+                          final playableProvider =
+                              context.read<PlayableProvider>();
                           final results = await Future.wait(
                             folderPlaylists.map((p) => playableProvider
                                 .fetchForPlaylist(p.id)
@@ -117,7 +119,9 @@ class _PlaylistsScreenState extends State<PlaylistsScreen> {
                             }
                             showOverlay(context, caption: 'Queued');
                           } else {
-                            showOverlay(context, caption: 'No songs found.', icon: CupertinoIcons.nosign);
+                            showOverlay(context,
+                                caption: 'No songs found.',
+                                icon: CupertinoIcons.nosign);
                           }
                           return false;
                         },
@@ -186,8 +190,7 @@ class _PlaylistsScreenState extends State<PlaylistsScreen> {
                 builder: (buttonContext) => IconButton(
                   icon: const Icon(CupertinoIcons.add_circled),
                   onPressed: () async {
-                    final box =
-                        buttonContext.findRenderObject() as RenderBox?;
+                    final box = buttonContext.findRenderObject() as RenderBox?;
                     final origin = box == null
                         ? Offset.zero
                         : box.localToGlobal(Offset.zero) +
@@ -249,7 +252,8 @@ class _PlaylistsScreenState extends State<PlaylistsScreen> {
             }
             showOverlay(context, caption: 'Queued');
           } else {
-            showOverlay(context, caption: 'No songs found.', icon: CupertinoIcons.nosign);
+            showOverlay(context,
+                caption: 'No songs found.', icon: CupertinoIcons.nosign);
           }
           return false;
         },
@@ -274,7 +278,6 @@ class _PlaylistsScreenState extends State<PlaylistsScreen> {
       ),
     );
   }
-
 }
 
 class _FolderRow extends StatelessWidget {

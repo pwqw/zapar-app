@@ -9,8 +9,7 @@ void main() {
   });
 
   test('parses multiple timestamps on the same line', () {
-    const lyrics =
-        '[00:05.50][00:07.10]Dual tag line\n[01:02.345]Another line';
+    const lyrics = '[00:05.50][00:07.10]Dual tag line\n[01:02.345]Another line';
 
     final lines = LrcParser.parse(lyrics);
 

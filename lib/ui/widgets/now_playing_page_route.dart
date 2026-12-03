@@ -3,8 +3,7 @@ import 'package:flutter/material.dart';
 class NowPlayingPageRoute<T> extends PageRoute<T> {
   final WidgetBuilder builder;
 
-  NowPlayingPageRoute({required this.builder})
-      : super(fullscreenDialog: true);
+  NowPlayingPageRoute({required this.builder}) : super(fullscreenDialog: true);
 
   @override
   Color? get barrierColor => null;

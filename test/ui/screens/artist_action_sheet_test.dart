@@ -126,8 +126,7 @@ void main() {
     testWidgets('tapping Favorite delegates to ArtistProvider.toggleFavorite',
         (tester) async {
       final artist = Artist.fake(name: 'Loved');
-      when(artistProviderMock.toggleFavorite(artist))
-          .thenAnswer((_) async {});
+      when(artistProviderMock.toggleFavorite(artist)).thenAnswer((_) async {});
 
       await mount(tester, artist);
       await tester.tap(find.text('Favorite'));

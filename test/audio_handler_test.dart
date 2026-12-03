@@ -203,8 +203,7 @@ void main() {
   test('play retries the current song after a failed load', () async {
     final song = registerSong();
     final firstAttempt = Completer<Duration?>();
-    when(player.setUrl(song.sourceUrl))
-        .thenAnswer((_) => firstAttempt.future);
+    when(player.setUrl(song.sourceUrl)).thenAnswer((_) => firstAttempt.future);
 
     await handler.replaceQueue([song]);
     expect(currentProcessingState(), AudioProcessingState.error);

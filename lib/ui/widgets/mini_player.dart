@@ -62,8 +62,7 @@ class _MiniPlayerState extends State<MiniPlayer> with StreamSubscriber {
 
   void _openRadioNowPlaying(BuildContext context) {
     Navigator.of(context, rootNavigator: true).push(
-      NowPlayingPageRoute(
-          builder: (_) => const RadioNowPlayingScreen()),
+      NowPlayingPageRoute(builder: (_) => const RadioNowPlayingScreen()),
     );
   }
 
@@ -175,8 +174,8 @@ class _MiniPlayerState extends State<MiniPlayer> with StreamSubscriber {
                       Text(
                         station.name,
                         overflow: TextOverflow.ellipsis,
-                        style:
-                            const TextStyle(fontSize: 12, color: Colors.white54),
+                        style: const TextStyle(
+                            fontSize: 12, color: Colors.white54),
                       ),
                   ],
                 ),
@@ -263,8 +262,7 @@ class _MiniPlayerState extends State<MiniPlayer> with StreamSubscriber {
                 ),
                 Expanded(
                   child: Padding(
-                    padding:
-                        const EdgeInsets.symmetric(horizontal: 16),
+                    padding: const EdgeInsets.symmetric(horizontal: 16),
                     child: MarqueeText(
                       text: playable.title,
                     ),
@@ -345,8 +343,8 @@ class _MiniPlayerProgressBarState extends State<MiniPlayerProgressBar>
   Widget build(BuildContext context) {
     if (_duration.inMilliseconds == 0) return SizedBox.shrink();
 
-    final progress = (_position.inMilliseconds / _duration.inMilliseconds)
-        .clamp(0.0, 1.0);
+    final progress =
+        (_position.inMilliseconds / _duration.inMilliseconds).clamp(0.0, 1.0);
 
     return Container(
       width: double.infinity,

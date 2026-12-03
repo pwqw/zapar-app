@@ -37,7 +37,8 @@ void main() {
       expect(find.text('Submit'), findsOneWidget);
 
       // Buttons must be within the visible screen bounds
-      final screenSize = tester.view.physicalSize / tester.view.devicePixelRatio;
+      final screenSize =
+          tester.view.physicalSize / tester.view.devicePixelRatio;
       final cancelRect = tester.getRect(find.text('Cancel'));
       final submitRect = tester.getRect(find.text('Submit'));
 
@@ -90,7 +91,8 @@ void main() {
       expect(find.text('Cancel'), findsOneWidget);
       expect(find.text('Save'), findsOneWidget);
 
-      final screenSize = tester.view.physicalSize / tester.view.devicePixelRatio;
+      final screenSize =
+          tester.view.physicalSize / tester.view.devicePixelRatio;
       final cancelRect = tester.getRect(find.text('Cancel'));
       final saveRect = tester.getRect(find.text('Save'));
 

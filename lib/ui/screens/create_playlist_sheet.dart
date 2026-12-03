@@ -31,7 +31,8 @@ Future<void> showCreatePlaylistDialog(BuildContext context) async {
         showOverlay(sheetContext, caption: 'Playlist added');
       } catch (_) {
         if (!sheetContext.mounted) return;
-        showOverlay(sheetContext,
+        showOverlay(
+          sheetContext,
           caption: 'Error',
           message: 'Could not create playlist.',
           icon: Icons.error_outline,
@@ -60,8 +61,9 @@ Future<void> showCreatePlaylistDialog(BuildContext context) async {
               items: [null, ...folders.map((f) => f.id)],
               labelBuilder: (id) {
                 if (id == null) return 'No folder';
-                final folder = folders.cast<dynamic>().firstWhere(
-                  (f) => f.id == id, orElse: () => null);
+                final folder = folders
+                    .cast<dynamic>()
+                    .firstWhere((f) => f.id == id, orElse: () => null);
                 return folder?.name ?? 'No folder';
               },
               placeholder: 'No folder',

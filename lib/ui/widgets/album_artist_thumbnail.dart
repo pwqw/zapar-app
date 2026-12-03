@@ -47,9 +47,8 @@ class AlbumArtistThumbnail extends StatelessWidget {
             imageUrl: imageUrl,
           );
 
-    final heroChild = asHero
-        ? Hero(tag: tagForEntity(entity), child: image)
-        : image;
+    final heroChild =
+        asHero ? Hero(tag: tagForEntity(entity), child: image) : image;
 
     if (entity is Artist) {
       return ClipOval(child: heroChild);

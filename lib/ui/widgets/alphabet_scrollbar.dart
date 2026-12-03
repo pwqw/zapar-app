@@ -139,7 +139,8 @@ class _AlphabetScrollbarState extends State<AlphabetScrollbar> {
                             height: 1,
                             fontWeight:
                                 isActive ? FontWeight.bold : FontWeight.normal,
-                            color: isActive ? AppColors.highlight : Colors.white,
+                            color:
+                                isActive ? AppColors.highlight : Colors.white,
                           ),
                         ),
                       ),

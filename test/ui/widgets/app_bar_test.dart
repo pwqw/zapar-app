@@ -62,8 +62,7 @@ void main() {
       );
     });
 
-    testWidgets('renders with background image and ShaderMask',
-        (tester) async {
+    testWidgets('renders with background image and ShaderMask', (tester) async {
       await tester.pumpWidget(MaterialApp(
         home: Scaffold(
           body: CustomScrollView(

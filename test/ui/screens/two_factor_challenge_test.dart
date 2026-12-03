@@ -53,10 +53,12 @@ void main() {
     await _mount(tester);
 
     expect(find.byType(OneTimeCodeInput), findsOneWidget);
-    expect(find.descendant(
-      of: find.byType(OneTimeCodeInput),
-      matching: find.byType(TextField),
-    ), findsNWidgets(6));
+    expect(
+        find.descendant(
+          of: find.byType(OneTimeCodeInput),
+          matching: find.byType(TextField),
+        ),
+        findsNWidgets(6));
     expect(find.text('Use a recovery code'), findsOneWidget);
   });
 

@@ -75,9 +75,8 @@ class RadioStationActionSheet extends StatelessWidget {
                       children: [
                         if (showFavorite) ...[
                           PlayableQuickAction(
-                            label: station.favorite
-                                ? 'Undo Favorite'
-                                : 'Favorite',
+                            label:
+                                station.favorite ? 'Undo Favorite' : 'Favorite',
                             icon: Icon(station.favorite
                                 ? CupertinoIcons.star_fill
                                 : CupertinoIcons.star),
@@ -114,9 +113,7 @@ class RadioStationActionSheet extends StatelessWidget {
                                 if (isStopButton) {
                                   radioPlayer.stop().catchError((_) {});
                                 } else {
-                                  radioPlayer
-                                      .play(station)
-                                      .catchError((_) {});
+                                  radioPlayer.play(station).catchError((_) {});
                                 }
                               },
                             );

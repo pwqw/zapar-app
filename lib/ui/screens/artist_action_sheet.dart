@@ -76,9 +76,8 @@ class _ArtistActionSheetState extends State<ArtistActionSheet> {
                       children: [
                         if (showFavorite) ...[
                           PlayableQuickAction(
-                            label: artist.favorite
-                                ? 'Undo Favorite'
-                                : 'Favorite',
+                            label:
+                                artist.favorite ? 'Undo Favorite' : 'Favorite',
                             icon: Icon(artist.favorite
                                 ? CupertinoIcons.star_fill
                                 : CupertinoIcons.star),
