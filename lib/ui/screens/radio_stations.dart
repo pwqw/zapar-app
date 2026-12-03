@@ -114,6 +114,7 @@ class _RadioStationsScreenState extends State<RadioStationsScreen> {
 
                             final card = Card(
                               child: _RadioStationRow(
+                                key: ValueKey('radio-${station.id}'),
                                 station: station,
                                 onTap: () => _playStation(station),
                               ),

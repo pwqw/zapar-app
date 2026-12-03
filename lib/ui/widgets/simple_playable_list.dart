@@ -39,7 +39,11 @@ class SimplePlayableList extends StatelessWidget {
                 child: Heading5(text: headingText),
               )),
         ...playables.map(
-          (playable) => PlayableRow(playable: playable, bordered: bordered),
+          (playable) => PlayableRow(
+            key: ValueKey('playable-${playable.id}'),
+            playable: playable,
+            bordered: bordered,
+          ),
         )
       ],
     );

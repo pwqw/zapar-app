@@ -53,6 +53,9 @@ app.*.map.json
 # don't check in golden failure output
 **/failures/*.png
 
+# Screenshot journey output, written by test_driver on a device run
+/integration_test/screenshots/
+
 # Local configuration and secrets
 .env
 .env.*
