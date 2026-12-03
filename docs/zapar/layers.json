@@ -85,6 +85,45 @@
           "docs/zapar/"
         ]
       }
+    },
+    {
+      "index": 1,
+      "ref": "feat/logging",
+      "counts": {
+        "paths": 15,
+        "added": 729,
+        "deleted": 14
+      },
+      "conflictSurface": 420,
+      "deletedAtTip": 0,
+      "seamsTouched": [
+        "logging",
+        "api-client",
+        "audio-engine",
+        "l10n",
+        "router"
+      ],
+      "paths": {
+        "module": [
+          "lib/services/log_service.dart",
+          "lib/ui/screens/log_screen.dart",
+          "docs/zapar/features/01-logging.md",
+          "test/services/log_service_test.dart",
+          "test/ui/screens/log_screen_test.dart"
+        ],
+        "central": [
+          "lib/main.dart",
+          "lib/router.dart",
+          "lib/ui/screens/login.dart",
+          "lib/ui/screens/screens.dart",
+          "lib/audio_handler_io.dart"
+        ],
+        "seam": [
+          "lib/l10n/app_en.arb",
+          "lib/l10n/app_es.arb",
+          "docs/zapar/"
+        ]
+      }
     }
   ]
 }
