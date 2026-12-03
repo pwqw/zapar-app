@@ -15,6 +15,10 @@ typedef ApiLogSink =
 /// tokens or request bodies.
 ApiLogSink? apiLogSink;
 
+/// Called when the API rejects a mutation because terms or privacy have not
+/// been accepted. The handler opens the consent gate; it never logs the body.
+void Function()? onConsentRequired;
+
 /// The HTTP client used by [request] and the per-method helpers below.
 /// Production code uses a single shared [Http.Client]. Tests can swap
 /// in their own client (typically a `MockClient` from
@@ -104,7 +108,22 @@ Future<dynamic> request(
     }
   }
 
+  if (response.statusCode == 403) {
+    _notifyConsentRequired(response.body);
+  }
+
   throw HttpResponseException.fromResponse(response);
+}
+
+void _notifyConsentRequired(String body) {
+  try {
+    final decoded = json.decode(body);
+    if (decoded is Map && decoded['code'] == 'consent_required') {
+      onConsentRequired?.call();
+    }
+  } catch (_) {
+    // A non-JSON 403 is an ordinary authorization failure.
+  }
 }
 
 Future<dynamic> get(String path) async => request(HttpMethod.get, path);

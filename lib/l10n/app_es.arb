@@ -51,5 +51,45 @@
   "logScreenErrorDetails": "Detalles del error",
   "@logScreenErrorDetails": {
     "description": "Encabezado sobre la traza expandible de una entrada."
+  },
+  "consentTitle": "Términos y privacidad",
+  "@consentTitle": {
+    "description": "Título de la pantalla de consentimiento bloqueante."
+  },
+  "consentIntro": "Para seguir escuchando y usando tu cuenta, revisá y aceptá los términos del servicio y la política de privacidad.",
+  "@consentIntro": {
+    "description": "Explicación sobre las casillas de consentimiento."
+  },
+  "consentTermsLabel": "Acepto los Términos del Servicio",
+  "@consentTermsLabel": {
+    "description": "Etiqueta de la casilla para aceptar los términos del servicio."
+  },
+  "consentPrivacyLabel": "Acepto la Política de Privacidad",
+  "@consentPrivacyLabel": {
+    "description": "Etiqueta de la casilla para aceptar la política de privacidad."
+  },
+  "consentAccept": "Aceptar y continuar",
+  "@consentAccept": {
+    "description": "Botón que envía ambas aceptaciones y cierra el bloqueo."
+  },
+  "consentRetry": "Reintentar",
+  "@consentRetry": {
+    "description": "Botón para reintentar la carga de la configuración o el estado."
+  },
+  "consentError": "No pudimos cargar o guardar tu consentimiento. Revisá tu conexión e intentá de nuevo.",
+  "@consentError": {
+    "description": "Error cuando falla la configuración, el estado o la aceptación."
+  },
+  "consentLinksUnavailable": "Este documento todavía no está disponible.",
+  "@consentLinksUnavailable": {
+    "description": "Aviso cuando falta una URL legal o no es válida."
+  },
+  "consentNotConfigured": "El servidor no configuró los documentos legales. No podés aceptarlos en este momento.",
+  "@consentNotConfigured": {
+    "description": "Aviso cuando la configuración informa configured: false."
+  },
+  "consentAccepted": "Gracias. Podés seguir usando Zapar.",
+  "@consentAccepted": {
+    "description": "Confirmación después de aceptar el consentimiento."
   }
 }
