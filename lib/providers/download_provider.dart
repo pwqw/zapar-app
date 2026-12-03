@@ -4,6 +4,7 @@ import 'package:app/mixins/stream_subscriber.dart';
 import 'package:app/models/models.dart';
 import 'package:app/providers/providers.dart';
 import 'package:app/services/download_storage.dart';
+import 'package:app/services/log_service.dart';
 import 'package:app/utils/crypto.dart';
 import 'package:app/utils/platform_compat.dart' as platform;
 import 'package:app/utils/preferences.dart' as preferences;
@@ -19,6 +20,8 @@ class Download {
 
 class DownloadProvider with StreamSubscriber {
   final PlayableProvider _playableProvider;
+  final bool Function()? _allowsDownload;
+  final bool Function()? _isAnonymousSession;
   final _downloads = <Download>[];
 
   List<Playable> get playables => _downloads.map((d) => d.playable).toList();
@@ -36,8 +39,13 @@ class DownloadProvider with StreamSubscriber {
   static const serializedPlayableContainer = 'Downloads';
   static final _playableStorage = GetStorage(serializedPlayableContainer);
 
-  DownloadProvider({required PlayableProvider playableProvider})
-      : _playableProvider = playableProvider {
+  DownloadProvider({
+    required PlayableProvider playableProvider,
+    bool Function()? allowsDownload,
+    bool Function()? isAnonymousSession,
+  })  : _playableProvider = playableProvider,
+        _allowsDownload = allowsDownload,
+        _isAnonymousSession = isAnonymousSession {
     subscribe(AuthProvider.userLoggedOutStream.listen((_) {
       _downloads.clear();
     }));
@@ -88,6 +96,20 @@ class DownloadProvider with StreamSubscriber {
 
   Future<void> download({required Playable playable}) async {
     if (!supportsDownloads) return;
+
+    if (_allowsDownload?.call() == false) {
+      LogService.instance.warning(
+        'Download skipped: the server does not allow downloads.',
+      );
+      return;
+    }
+
+    if (_isAnonymousSession?.call() == true) {
+      LogService.instance.warning(
+        'Download skipped: anonymous sessions cannot download.',
+      );
+      return;
+    }
 
     final directory = await downloadsDir;
     final path = downloadFilePath(directory, playable.cacheKey);

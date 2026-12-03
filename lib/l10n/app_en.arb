@@ -191,5 +191,21 @@
   "googleAccountLabel": "Google account",
   "@googleAccountLabel": {
     "description": "Label above the Google name and email in the consent dialog."
+  },
+  "verifiedBadge": "Verified",
+  "@verifiedBadge": {
+    "description": "Tooltip and semantic label of the verified mark next to the signed-in user's name."
+  },
+  "makePublic": "Make public",
+  "@makePublic": {
+    "description": "Action that publishes a song."
+  },
+  "makePrivate": "Make private",
+  "@makePrivate": {
+    "description": "Action that privatizes a song."
+  },
+  "visibilityUpdateFailed": "Couldn't update visibility. Please try again.",
+  "@visibilityUpdateFailed": {
+    "description": "Error shown when publishing or privatizing a song fails."
   }
 }

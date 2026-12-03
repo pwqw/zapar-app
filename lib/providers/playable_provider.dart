@@ -73,6 +73,43 @@ class PlayableProvider with ChangeNotifier, StreamSubscriber {
 
   Playable? byId(String id) => _vault[id];
 
+  /// Publishes or privatizes [song] while keeping the cached instance and the
+  /// caller's instance in sync. A failed request restores the previous state so
+  /// the UI never claims a visibility the server rejected.
+  Future<void> changeSongVisibility(
+    Song song, {
+    required bool isPublic,
+  }) async {
+    final cached = byId(song.id);
+    // `Playable` compares by id, so a set or a map would collapse two distinct
+    // instances of the same song and leave one of them stale.
+    final targets = <Song>[
+      song,
+      if (cached is Song && !identical(cached, song)) cached,
+    ];
+    final previous = targets.map((target) => target.isPublic).toList();
+
+    for (final target in targets) {
+      target.isPublic = isPublic;
+    }
+    notifyListeners();
+
+    try {
+      await put(
+        isPublic ? 'songs/publicize' : 'songs/privatize',
+        data: {
+          'songs': [song.id],
+        },
+      );
+    } catch (_) {
+      for (var index = 0; index < targets.length; index++) {
+        targets[index].isPublic = previous[index];
+      }
+      notifyListeners();
+      rethrow;
+    }
+  }
+
   Future<PaginationResult<Playable>> paginate(
     PlayablePaginationConfig config,
   ) async {

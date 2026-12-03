@@ -1,3 +1,4 @@
+import 'package:app/constants/colors.dart';
 import 'package:app/l10n/generated/app_localizations.dart';
 import 'package:app/main.dart';
 import 'package:app/providers/providers.dart';
@@ -60,6 +61,33 @@ class ProfileAvatar extends StatelessWidget {
 
           final auth = buttonContext.read<AuthProvider>();
           final l10n = AppLocalizations.of(buttonContext);
+          final authUser = auth.maybeAuthUser;
+          final header = authUser == null ||
+                  authUser.isAnonymous ||
+                  authUser.name.trim().isEmpty
+              ? null
+              : Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    ConstrainedBox(
+                      constraints: const BoxConstraints(maxWidth: 200),
+                      child: Text(
+                        authUser.name,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(
+                          color: AppColors.text,
+                          fontSize: 14,
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ),
+                    ),
+                    if (authUser.isVerified) ...[
+                      const SizedBox(width: 6),
+                      const VerifiedBadge(),
+                    ],
+                  ],
+                );
           final items = auth.isAnonymous
               ? <FrostedMenuItem<ProfileAvatarMenuItems>>[
                   FrostedMenuItem(
@@ -86,6 +114,7 @@ class ProfileAvatar extends StatelessWidget {
             context: buttonContext,
             position: origin,
             items: items,
+            header: header,
           );
           if (!buttonContext.mounted) return;
 

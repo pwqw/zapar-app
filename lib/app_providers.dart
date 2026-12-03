@@ -22,11 +22,27 @@ List<SingleChildWidget> buildKoelSingleChildProviders({
     ChangeNotifierProvider(create: (_) => ArtistProvider()),
     ChangeNotifierProvider(create: (context) => PlayableProvider()),
     Provider(create: (_) => MediaInfoProvider()),
+    ChangeNotifierProvider(
+      create: (context) => PlaylistProvider(),
+    ),
+    ChangeNotifierProvider(
+      create: (context) => PlaylistFolderProvider(),
+    ),
+    ChangeNotifierProvider(
+      create: (context) => DataProvider(
+        playlistProvider: context.read<PlaylistProvider>(),
+        playlistFolderProvider: context.read<PlaylistFolderProvider>(),
+        playableProvider: context.read<PlayableProvider>(),
+      ),
+    ),
     // Download files should always be available to adapt to login/logout and
     // offline mode.
     Provider(
         create: (context) => DownloadProvider(
               playableProvider: context.read<PlayableProvider>(),
+              allowsDownload: () => context.read<DataProvider>().allowsDownload,
+              isAnonymousSession: () =>
+                  context.read<AuthProvider>().isAnonymous,
             ),
         lazy: false),
     ChangeNotifierProvider(create: (context) => AlbumProvider()),
@@ -53,23 +69,10 @@ List<SingleChildWidget> buildKoelSingleChildProviders({
       lazy: false,
     ),
     ChangeNotifierProvider(
-      create: (context) => PlaylistProvider(),
-    ),
-    ChangeNotifierProvider(
-      create: (context) => PlaylistFolderProvider(),
-    ),
-    ChangeNotifierProvider(
       create: (context) => SearchProvider(
         playableProvider: context.read<PlayableProvider>(),
         artistProvider: context.read<ArtistProvider>(),
         albumProvider: context.read<AlbumProvider>(),
-      ),
-    ),
-    ChangeNotifierProvider(
-      create: (context) => DataProvider(
-        playlistProvider: context.read<PlaylistProvider>(),
-        playlistFolderProvider: context.read<PlaylistFolderProvider>(),
-        playableProvider: context.read<PlayableProvider>(),
       ),
     ),
     ChangeNotifierProvider(

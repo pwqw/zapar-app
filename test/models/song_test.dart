@@ -239,6 +239,57 @@ void main() {
     });
   });
 
+  group('Song visibility', () {
+    Map<String, dynamic> json({dynamic isPublic, dynamic ownerId}) => {
+          'id': 'abc-123',
+          'title': 'Test Song',
+          'length': 240,
+          'created_at': '2023-06-15T10:30:00.000Z',
+          'artist_id': 'a1',
+          'artist_name': 'Artist',
+          'album_id': 'b1',
+          'album_name': 'Album',
+          'album_cover': null,
+          'album_artist_id': 'a1',
+          'album_artist_name': 'Artist',
+          if (isPublic != null) 'is_public': isPublic,
+          if (ownerId != null) 'owner_id': ownerId,
+        };
+
+    test('parses is_public and owner_id', () {
+      final song = Song.fromJson(json(isPublic: true, ownerId: 'user-7'));
+
+      expect(song.isPublic, isTrue);
+      expect(song.ownerId, 'user-7');
+    });
+
+    test('defaults to private without an owner when the fields are absent', () {
+      final song = Song.fromJson(json());
+
+      expect(song.isPublic, isFalse);
+      expect(song.ownerId, isNull);
+    });
+
+    test('tolerates a non-boolean is_public and a numeric owner_id', () {
+      final song = Song.fromJson(json(isPublic: 'yes', ownerId: 7));
+
+      expect(song.isPublic, isFalse);
+      expect(song.ownerId, '7');
+    });
+
+    test('merge copies the visibility state', () {
+      final original = Song.fromJson(json(isPublic: false));
+      final updated = Song.fromJson(
+        json(isPublic: true, ownerId: 'user-7'),
+      );
+
+      original.merge(updated);
+
+      expect(original.isPublic, isTrue);
+      expect(original.ownerId, 'user-7');
+    });
+  });
+
   group('Song.merge', () {
     test('merges fields from another song', () {
       final original = Song.fake(title: 'Original', genre: 'Rock');

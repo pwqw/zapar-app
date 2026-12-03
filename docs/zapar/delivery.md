@@ -10,8 +10,8 @@ it are merged and its backend item (if any) is available.
 
 ## 1. Status
 
-Status as of 2026-12-03, in this checkout (`main` = the Google Sign-In layer, anchored at
-`feat/google-sso`):
+Status as of 2026-12-03, in this checkout (`main` = the roles/visibility layer, anchored at
+`feat/roles-visibility`):
 
 | Item | Repo | Status |
 |---|---|---|
@@ -22,7 +22,8 @@ Status as of 2026-12-03, in this checkout (`main` = the Google Sign-In layer, an
 | Layer 3 `feat/legal-consent` | `app` | Done: consent provider, blocking screen, boot gate and 403 mutation gate. |
 | Layer 4 `feat/anonymous-sessions` | `app` | Done: anonymous provider path, session expiry handler and read-only restrictions. |
 | Layer 5 `feat/google-sso` | `app` | Done: Android Google Sign-In, public token exchange, first-time consent and 2FA branch. |
-| Layers 6–12 | `app` | Pending. |
+| Layer 6 `feat/roles-visibility` | `app` | Done: role abilities, resource permissions, song visibility, verified badge and download gating. |
+| Layers 7–12 | `app` | Pending. |
 | C1 Google mobile SSO | `web` | Done: `POST /api/me/google` and `/consent` in `web main` @ `88e0cf300`. |
 | C2 Age 13+ | `web` | **Discarded.** No age verification, no `web` rewrite; the app uses `{terms, privacy}` only. |
 | C3 Reports | `web` | Release 2 / post-release. |
@@ -47,7 +48,7 @@ no age verification, no `web` rewrite, and the app carries two consent documents
 | 6 | Layer 4 `feat/anonymous-sessions` | `app` | 5 | Layer gates; expiry and restriction tests. |
 | 7 | C1 Google mobile SSO | `web` | — | C1 merged in `web main`; contract in `api-contract.md`. |
 | 8 | Layer 5 `feat/google-sso` | `app` | 7 | Layer gates against the merged C1 contract. |
-| 9 | Layers 6–11 | `app` | 8 | Each layer's gates; stack complete through 11. |
+| 9 | Layers 7–11 | `app` | 8 | Each layer's gates; stack complete through 11. |
 | 10 | Release 1 `zapar_v2.2.10-1` | `app` | 9 | Agent tag when gates are green (or local validated tag and reported block); Play internal and GitHub Release green. |
 | 11 | C3–C5 + layer 12 | `web` + `app` | 10 | Release 2 after release 1; never blocks layer 11 or release 1. |
 | 12 | C6 (optional) | `web` | — | Web-only; planned in `web`, never blocks the app. |
@@ -66,7 +67,7 @@ stays out of the release; the human decides the deployment.
 | 3 | `feat/legal-consent` | Accept terms/privacy and block mutations until accepted | Base, l10n seam | Consent endpoints | Done |
 | 4 | `feat/anonymous-sessions` | Listen without an account, with limits | 3 | Anonymous endpoint | Done |
 | 5 | `feat/google-sso` | Google Sign-In on Android with consent | 3, C1 | **C1** | Done |
-| 6 | `feat/roles-visibility` | Respect roles, privacy, verification and downloads | 3, 4 | Existing fields | Pending |
+| 6 | `feat/roles-visibility` | Respect roles, privacy, verification and downloads | 3, 4 | Existing fields | Done |
 | 7 | `feat/my-songs` | Artists and managers find their own songs | 6 | Existing endpoints | Pending |
 | 8 | `feat/welcome-message` | Configurable greeting on login | 2, 3 | Existing endpoint | Pending |
 | 9 | `feat/radio-direct` | Play radio directly from its host | Base | Existing fields | Pending |

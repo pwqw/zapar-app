@@ -28,6 +28,8 @@ class Song extends Playable<Song> {
   num? year;
   String genre;
   bool liked = false;
+  bool isPublic;
+  String? ownerId;
   int playCount = 0;
   DateTime createdAt;
 
@@ -53,6 +55,8 @@ class Song extends Playable<Song> {
     required this.genre,
     required this.liked,
     required this.createdAt,
+    this.isPublic = false,
+    this.ownerId,
   });
 
   @override
@@ -123,7 +127,9 @@ class Song extends Playable<Song> {
       ..disc = other.disc
       ..track = other.track
       ..genre = other.genre
-      ..year = other.year;
+      ..year = other.year
+      ..isPublic = other.isPublic
+      ..ownerId = other.ownerId;
 
     _cachedImage = null;
 
@@ -152,6 +158,8 @@ class Song extends Playable<Song> {
       year: json['year'] == null ? null : int.parse(json['year'].toString()),
       genre: json['genre'] ?? '',
       liked: favorite is bool ? favorite : (favorite ?? 0) != 0,
+      isPublic: json['is_public'] == true,
+      ownerId: json['owner_id'] == null ? null : json['owner_id'].toString(),
     );
   }
 
@@ -176,6 +184,8 @@ class Song extends Playable<Song> {
       'year': year,
       'genre': genre,
       'liked': liked,
+      'is_public': isPublic,
+      'owner_id': ownerId,
     };
   }
 
