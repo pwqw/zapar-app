@@ -287,5 +287,830 @@
   "radioLive": "Live",
   "@radioLive": {
     "description": "Badge shown while a radio stream is playing."
+  },
+  "commonError": "Error",
+  "@commonError": {
+    "description": "Generic error caption used by overlays and dialogs."
+  },
+  "commonCancel": "Cancel",
+  "@commonCancel": {
+    "description": "Generic cancel action."
+  },
+  "commonOk": "OK",
+  "@commonOk": {
+    "description": "Generic acknowledgement button."
+  },
+  "commonRetry": "Retry",
+  "@commonRetry": {
+    "description": "Generic retry button."
+  },
+  "commonSave": "Save",
+  "@commonSave": {
+    "description": "Generic save action in edit sheets."
+  },
+  "commonCreate": "Create",
+  "@commonCreate": {
+    "description": "Generic create action in form sheets."
+  },
+  "commonDelete": "Delete",
+  "@commonDelete": {
+    "description": "Generic destructive delete action."
+  },
+  "commonEdit": "Edit",
+  "@commonEdit": {
+    "description": "Short edit action used in a context menu."
+  },
+  "commonConfirm": "Confirm",
+  "@commonConfirm": {
+    "description": "Generic confirmation button."
+  },
+  "commonSelect": "Select",
+  "@commonSelect": {
+    "description": "Placeholder of a dropdown with no value selected."
+  },
+  "commonPlay": "Play",
+  "@commonPlay": {
+    "description": "Generic play action."
+  },
+  "commonShuffle": "Shuffle",
+  "@commonShuffle": {
+    "description": "Generic shuffle action."
+  },
+  "commonRemove": "Remove",
+  "@commonRemove": {
+    "description": "Action that removes a downloaded item."
+  },
+  "commonDownload": "Download",
+  "@commonDownload": {
+    "description": "Action that downloads an item for offline use."
+  },
+  "commonPlayAll": "Play All",
+  "@commonPlayAll": {
+    "description": "Action that plays every item of a collection."
+  },
+  "commonShuffleAll": "Shuffle All",
+  "@commonShuffleAll": {
+    "description": "Action that shuffles a whole collection."
+  },
+  "commonFavorite": "Favorite",
+  "@commonFavorite": {
+    "description": "Action that marks an entity as favorite."
+  },
+  "commonUndoFavorite": "Undo Favorite",
+  "@commonUndoFavorite": {
+    "description": "Action that removes an entity from favorites."
+  },
+  "commonPlayNext": "Play Next",
+  "@commonPlayNext": {
+    "description": "Action that queues an item right after the current one."
+  },
+  "commonPlayLast": "Play Last",
+  "@commonPlayLast": {
+    "description": "Action that queues an item at the bottom."
+  },
+  "commonQueued": "Queued",
+  "@commonQueued": {
+    "description": "Caption shown after an item is queued."
+  },
+  "commonQueuedNext": "To be played next.",
+  "@commonQueuedNext": {
+    "description": "Message under the queued caption when the item plays next."
+  },
+  "commonQueuedBottom": "Queued to bottom.",
+  "@commonQueuedBottom": {
+    "description": "Message under the queued caption when the item goes to the bottom."
+  },
+  "commonStop": "Stop",
+  "@commonStop": {
+    "description": "Action that stops playback."
+  },
+  "commonDetails": "Details",
+  "@commonDetails": {
+    "description": "Action that opens the info sheet."
+  },
+  "commonAdded": "Added",
+  "@commonAdded": {
+    "description": "Caption shown after an item is added."
+  },
+  "commonNoSongsFound": "No songs found.",
+  "@commonNoSongsFound": {
+    "description": "Overlay shown when a collection has nothing to queue."
+  },
+  "commonGoBack": "Go back",
+  "@commonGoBack": {
+    "description": "Button that pops the current screen."
+  },
+  "commonLogOut": "Log Out",
+  "@commonLogOut": {
+    "description": "Button that ends the session from the error box."
+  },
+  "loginErrorGeneric": "There was a problem logging in. Please try again.",
+  "@loginErrorGeneric": {
+    "description": "Generic login failure dialog body."
+  },
+  "loginInvalidCredentials": "Invalid email or password.",
+  "@loginInvalidCredentials": {
+    "description": "Login failure when the server answers 401."
+  },
+  "loginInvalidToken": "Invalid login token.",
+  "@loginInvalidToken": {
+    "description": "QR login failure when the server answers 401."
+  },
+  "loginFieldRequired": "This field is required",
+  "@loginFieldRequired": {
+    "description": "Form validator message for an empty login field."
+  },
+  "loginHostLabel": "Host",
+  "@loginHostLabel": {
+    "description": "Label of the server field on the login screen."
+  },
+  "loginHostHint": "https://zap.ar",
+  "@loginHostHint": {
+    "description": "Example value shown in the server field."
+  },
+  "loginEmailLabel": "Email",
+  "@loginEmailLabel": {
+    "description": "Label of the email field on the login screen."
+  },
+  "loginEmailHint": "you@zap.ar",
+  "@loginEmailHint": {
+    "description": "Example value shown in the email field."
+  },
+  "loginPasswordLabel": "Password",
+  "@loginPasswordLabel": {
+    "description": "Label of the password field on the login screen."
+  },
+  "loginSubmit": "Log In",
+  "@loginSubmit": {
+    "description": "Primary button that submits the login form."
+  },
+  "twoFactorTitle": "Two-Factor Authentication",
+  "@twoFactorTitle": {
+    "description": "Heading of the two-factor challenge screen."
+  },
+  "twoFactorErrorGeneric": "There was a problem verifying the code. Please try again.",
+  "@twoFactorErrorGeneric": {
+    "description": "Generic two-factor verification failure."
+  },
+  "twoFactorInvalidCode": "Invalid authentication code.",
+  "@twoFactorInvalidCode": {
+    "description": "Two-factor failure when the server answers 401."
+  },
+  "twoFactorVerify": "Verify",
+  "@twoFactorVerify": {
+    "description": "Button that submits the authentication code."
+  },
+  "twoFactorUseRecovery": "Use a recovery code",
+  "@twoFactorUseRecovery": {
+    "description": "Link that switches the challenge to a recovery code."
+  },
+  "twoFactorUseAuthenticator": "Use authenticator code instead",
+  "@twoFactorUseAuthenticator": {
+    "description": "Link that switches the challenge back to the authenticator code."
+  },
+  "twoFactorBackToLogin": "Back to login",
+  "@twoFactorBackToLogin": {
+    "description": "Link that leaves the two-factor screen."
+  },
+  "twoFactorEnterTotp": "Enter the code from your authenticator app.",
+  "@twoFactorEnterTotp": {
+    "description": "Instructions above the one-time code input."
+  },
+  "twoFactorEnterRecovery": "Enter one of your recovery codes.",
+  "@twoFactorEnterRecovery": {
+    "description": "Instructions above the recovery code input."
+  },
+  "twoFactorRecoveryHint": "Recovery code",
+  "@twoFactorRecoveryHint": {
+    "description": "Placeholder of the recovery code field."
+  },
+  "librarySongs": "Songs",
+  "@librarySongs": {
+    "description": "Library menu entry for every song."
+  },
+  "libraryFavorites": "Favorites",
+  "@libraryFavorites": {
+    "description": "Library menu entry for favorite songs."
+  },
+  "libraryPlaylists": "Playlists",
+  "@libraryPlaylists": {
+    "description": "Library menu entry for playlists."
+  },
+  "libraryArtists": "Artists",
+  "@libraryArtists": {
+    "description": "Library menu entry for artists."
+  },
+  "libraryAlbums": "Albums",
+  "@libraryAlbums": {
+    "description": "Library menu entry for albums."
+  },
+  "libraryGenres": "Genres",
+  "@libraryGenres": {
+    "description": "Library menu entry for genres."
+  },
+  "libraryPodcasts": "Podcasts",
+  "@libraryPodcasts": {
+    "description": "Library menu entry for podcasts."
+  },
+  "libraryRadio": "Radio",
+  "@libraryRadio": {
+    "description": "Library menu entry for radio stations."
+  },
+  "libraryDownloaded": "Downloaded",
+  "@libraryDownloaded": {
+    "description": "Library menu entry and heading for downloaded songs."
+  },
+  "libraryRecentlyAdded": "Recently added",
+  "@libraryRecentlyAdded": {
+    "description": "Library section heading for recently added songs."
+  },
+  "libraryMostPlayed": "Most played",
+  "@libraryMostPlayed": {
+    "description": "Library section heading for most played songs."
+  },
+  "homeLatestAlbums": "Latest Albums",
+  "@homeLatestAlbums": {
+    "description": "Home block heading for the most recent albums."
+  },
+  "homeYouMightAlsoLike": "You Might Also Like",
+  "@homeYouMightAlsoLike": {
+    "description": "Home block heading for similar songs."
+  },
+  "homeTopAlbums": "Top Albums",
+  "@homeTopAlbums": {
+    "description": "Home block heading for the most played albums."
+  },
+  "homeMostPlayed": "Most Played",
+  "@homeMostPlayed": {
+    "description": "Home block heading for the most played songs."
+  },
+  "homeTopArtists": "Top Artists",
+  "@homeTopArtists": {
+    "description": "Home block heading for the most played artists."
+  },
+  "homeNewSongs": "New Songs",
+  "@homeNewSongs": {
+    "description": "Home block heading for recently added songs."
+  },
+  "homeNewArtists": "New Artists",
+  "@homeNewArtists": {
+    "description": "Home block heading for recently added artists."
+  },
+  "homeHiddenGems": "Hidden Gems",
+  "@homeHiddenGems": {
+    "description": "Home block heading for the least played songs."
+  },
+  "homeRandomSongs": "Random Songs",
+  "@homeRandomSongs": {
+    "description": "Home block heading for random songs."
+  },
+  "homeRandomAlbums": "Random Albums",
+  "@homeRandomAlbums": {
+    "description": "Home block heading for random albums."
+  },
+  "homeRandomArtists": "Random Artists",
+  "@homeRandomArtists": {
+    "description": "Home block heading for random artists."
+  },
+  "homeEmptyTitle": "No activities… yet",
+  "@homeEmptyTitle": {
+    "description": "Empty home state heading."
+  },
+  "homeEmptyHint": "Pull down to refresh this screen.",
+  "@homeEmptyHint": {
+    "description": "Empty home state hint."
+  },
+  "favoritesEmptyTitle": "No favorites",
+  "@favoritesEmptyTitle": {
+    "description": "Empty favorites heading."
+  },
+  "emptyHintTapThe": "Tap the",
+  "@emptyHintTapThe": {
+    "description": "Prefix of the empty-state hint that points at an icon."
+  },
+  "favoritesEmptyHint": "icon in a song’s menu to mark it as favorite.",
+  "@favoritesEmptyHint": {
+    "description": "Suffix of the empty favorites hint."
+  },
+  "downloadedEmptyTitle": "No downloaded songs",
+  "@downloadedEmptyTitle": {
+    "description": "Empty downloaded heading."
+  },
+  "downloadedEmptyHint": "icon next to a song to download it for offline playback.",
+  "@downloadedEmptyHint": {
+    "description": "Suffix of the empty downloads hint."
+  },
+  "playlistsEmptyTitle": "No playlists",
+  "@playlistsEmptyTitle": {
+    "description": "Empty playlists heading."
+  },
+  "playlistsEmptyHint": "Create a playlist to organize your favorite songs.",
+  "@playlistsEmptyHint": {
+    "description": "Empty playlists hint."
+  },
+  "playlistsCreate": "Create Playlist",
+  "@playlistsCreate": {
+    "description": "Button that opens the create-playlist sheet."
+  },
+  "playlistsNew": "New Playlist",
+  "@playlistsNew": {
+    "description": "Title of the create-playlist sheet and menu entry."
+  },
+  "playlistsNewFolder": "New Folder",
+  "@playlistsNewFolder": {
+    "description": "Title of the create-folder sheet and menu entry."
+  },
+  "playlistsSmart": "Smart playlist",
+  "@playlistsSmart": {
+    "description": "Subtitle of a smart playlist row."
+  },
+  "playlistsStandard": "Standard playlist",
+  "@playlistsStandard": {
+    "description": "Subtitle of a standard playlist row."
+  },
+  "playlistsDeleteTitle": "Delete playlist?",
+  "@playlistsDeleteTitle": {
+    "description": "Title of the delete-playlist confirmation."
+  },
+  "playlistsDeleteMessage": "Delete \"{name}\"? This cannot be undone.",
+  "@playlistsDeleteMessage": {
+    "description": "Body of the delete-playlist confirmation.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "playlistsDeleted": "Playlist deleted",
+  "@playlistsDeleted": {
+    "description": "Overlay shown after deleting a playlist."
+  },
+  "playlistsFolderCount": "{count, plural, =1{1 playlist} other{{count} playlists}}",
+  "@playlistsFolderCount": {
+    "description": "Number of playlists inside a folder.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "playlistsEditTitle": "Edit Playlist",
+  "@playlistsEditTitle": {
+    "description": "Title of the edit-playlist sheet."
+  },
+  "playlistsNameField": "Playlist Name",
+  "@playlistsNameField": {
+    "description": "Placeholder of the playlist name field."
+  },
+  "playlistsDescriptionField": "Description (optional)",
+  "@playlistsDescriptionField": {
+    "description": "Placeholder of an optional description field."
+  },
+  "playlistsNoFolder": "No folder",
+  "@playlistsNoFolder": {
+    "description": "Option that leaves a playlist without a folder."
+  },
+  "playlistsCreated": "Playlist added",
+  "@playlistsCreated": {
+    "description": "Overlay shown after creating a playlist."
+  },
+  "playlistsUpdated": "Playlist updated",
+  "@playlistsUpdated": {
+    "description": "Overlay shown after updating a playlist."
+  },
+  "playlistsCreateError": "Could not create playlist.",
+  "@playlistsCreateError": {
+    "description": "Overlay shown when creating a playlist fails."
+  },
+  "playlistsUpdateError": "Could not update playlist.",
+  "@playlistsUpdateError": {
+    "description": "Overlay shown when updating a playlist fails."
+  },
+  "playlistsEmpty": "The playlist is empty.",
+  "@playlistsEmpty": {
+    "description": "Message shown in an empty playlist."
+  },
+  "folderCreated": "Folder created",
+  "@folderCreated": {
+    "description": "Overlay shown after creating a playlist folder."
+  },
+  "folderCreateError": "Could not create folder.",
+  "@folderCreateError": {
+    "description": "Overlay shown when creating a folder fails."
+  },
+  "folderNameField": "Folder Name",
+  "@folderNameField": {
+    "description": "Placeholder of the folder name field."
+  },
+  "addToPlaylistTitle": "Add to a Playlist",
+  "@addToPlaylistTitle": {
+    "description": "Title of the add-to-playlist screen."
+  },
+  "addToPlaylistAdded": "Item added to playlist.",
+  "@addToPlaylistAdded": {
+    "description": "Overlay message after adding an item to a playlist."
+  },
+  "podcastsEmptyTitle": "No podcasts",
+  "@podcastsEmptyTitle": {
+    "description": "Empty podcasts heading."
+  },
+  "podcastsEmptyHint": "Subscribe to a podcast and it'll show up here.",
+  "@podcastsEmptyHint": {
+    "description": "Empty podcasts hint."
+  },
+  "podcastsAdd": "Add a Podcast",
+  "@podcastsAdd": {
+    "description": "Button that opens the add-podcast sheet."
+  },
+  "addPodcastTitle": "Add Podcast",
+  "@addPodcastTitle": {
+    "description": "Title of the add-podcast sheet."
+  },
+  "addPodcastSubmit": "Add",
+  "@addPodcastSubmit": {
+    "description": "Submit button of the add-podcast sheet."
+  },
+  "addPodcastUrlField": "Podcast RSS URL",
+  "@addPodcastUrlField": {
+    "description": "Placeholder of the podcast feed URL field."
+  },
+  "podcastAdded": "Podcast added",
+  "@podcastAdded": {
+    "description": "Overlay shown after subscribing to a podcast."
+  },
+  "podcastAlreadySubscribed": "You are already subscribed to this podcast.",
+  "@podcastAlreadySubscribed": {
+    "description": "Add-podcast failure when the server answers 409."
+  },
+  "podcastAddError": "Something wrong happened. Please try again.",
+  "@podcastAddError": {
+    "description": "Generic add-podcast failure."
+  },
+  "podcastUnsubscribeTitle": "Unsubscribe?",
+  "@podcastUnsubscribeTitle": {
+    "description": "Title of the unsubscribe confirmation."
+  },
+  "podcastUnsubscribeMessage": "Unsubscribe from \"{title}\"?",
+  "@podcastUnsubscribeMessage": {
+    "description": "Body of the unsubscribe confirmation.",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "podcastUnsubscribe": "Unsubscribe",
+  "@podcastUnsubscribe": {
+    "description": "Action that unsubscribes from a podcast."
+  },
+  "podcastUnsubscribed": "Unsubscribed",
+  "@podcastUnsubscribed": {
+    "description": "Overlay shown after unsubscribing."
+  },
+  "podcastUnsubscribeError": "Could not unsubscribe.",
+  "@podcastUnsubscribeError": {
+    "description": "Overlay shown when unsubscribing fails."
+  },
+  "podcastFeedRefreshed": "Feed refreshed",
+  "@podcastFeedRefreshed": {
+    "description": "Overlay shown after refreshing a podcast feed."
+  },
+  "podcastRefreshFailed": "Refresh failed",
+  "@podcastRefreshFailed": {
+    "description": "Overlay shown when refreshing a podcast feed fails."
+  },
+  "podcastContinue": "Continue",
+  "@podcastContinue": {
+    "description": "Action that resumes the in-progress episode."
+  },
+  "podcastRefresh": "Refresh",
+  "@podcastRefresh": {
+    "description": "Action that refreshes a podcast feed."
+  },
+  "podcastRefreshing": "Refreshing…",
+  "@podcastRefreshing": {
+    "description": "Label shown while a podcast feed refreshes."
+  },
+  "radioEmptyTitle": "No radio stations",
+  "@radioEmptyTitle": {
+    "description": "Empty radio heading."
+  },
+  "radioEmptyHint": "No radio stations available.",
+  "@radioEmptyHint": {
+    "description": "Empty radio hint."
+  },
+  "radioPlayError": "Could not play station.",
+  "@radioPlayError": {
+    "description": "Overlay shown when a station fails to play."
+  },
+  "radioDeleteTitle": "Delete station?",
+  "@radioDeleteTitle": {
+    "description": "Title of the delete-station confirmation."
+  },
+  "radioDeleteMessage": "Delete \"{name}\"? This cannot be undone.",
+  "@radioDeleteMessage": {
+    "description": "Body of the delete-station confirmation.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "radioDeleted": "Station deleted",
+  "@radioDeleted": {
+    "description": "Overlay shown after deleting a station."
+  },
+  "radioEditTitle": "Edit Station",
+  "@radioEditTitle": {
+    "description": "Title of the edit-station sheet."
+  },
+  "radioUpdated": "Station updated",
+  "@radioUpdated": {
+    "description": "Overlay shown after updating a station."
+  },
+  "radioUpdateError": "Could not update station.",
+  "@radioUpdateError": {
+    "description": "Overlay shown when updating a station fails."
+  },
+  "radioNameField": "Station Name",
+  "@radioNameField": {
+    "description": "Placeholder of the station name field."
+  },
+  "radioUrlField": "Stream URL",
+  "@radioUrlField": {
+    "description": "Placeholder of the station stream URL field."
+  },
+  "radioConnecting": "Connecting…",
+  "@radioConnecting": {
+    "description": "Label shown while a radio stream connects."
+  },
+  "searchPlaceholder": "Search your library",
+  "@searchPlaceholder": {
+    "description": "Placeholder of the main search field."
+  },
+  "searchNoneFound": "None found.",
+  "@searchNoneFound": {
+    "description": "Placeholder shown under a search section with no results."
+  },
+  "searchRadioStations": "Radio Stations",
+  "@searchRadioStations": {
+    "description": "Search section heading for radio stations."
+  },
+  "songsTitle": "All songs",
+  "@songsTitle": {
+    "description": "Heading of the all-songs screen."
+  },
+  "genresUnknown": "Unknown Genre",
+  "@genresUnknown": {
+    "description": "Fallback label for a genre without a name."
+  },
+  "genresSongCount": "{count, plural, =1{1 song} other{{count} songs}}",
+  "@genresSongCount": {
+    "description": "Number of songs inside a genre.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "recentlyPlayedTitle": "Recently Played",
+  "@recentlyPlayedTitle": {
+    "description": "Heading of the recently played screen."
+  },
+  "recentlyPlayedEmpty": "You have not played any songs yet.",
+  "@recentlyPlayedEmpty": {
+    "description": "Empty recently played state."
+  },
+  "offlineTitle": "You are offline.",
+  "@offlineTitle": {
+    "description": "Offline screen heading."
+  },
+  "offlineHint": "Please connect to the internet and try again.",
+  "@offlineHint": {
+    "description": "Offline screen hint."
+  },
+  "offlineViewDownloads": "View downloaded songs",
+  "@offlineViewDownloads": {
+    "description": "Offline button that opens the downloaded songs."
+  },
+  "loadingSlow": "This is taking longer than usual…",
+  "@loadingSlow": {
+    "description": "Shown when the initial data load takes too long."
+  },
+  "loadingViewDownloads": "View Downloads",
+  "@loadingViewDownloads": {
+    "description": "Button that switches to offline downloads while loading."
+  },
+  "connectivityOffline": "No internet connection",
+  "@connectivityOffline": {
+    "description": "Banner shown while the device has no connectivity."
+  },
+  "connectivityRestored": "Connection restored! Tap to refresh.",
+  "@connectivityRestored": {
+    "description": "Banner shown when connectivity comes back."
+  },
+  "oopsTitle": "Oops!",
+  "@oopsTitle": {
+    "description": "Heading of the generic error box."
+  },
+  "oopsMessage": "The request cannot be completed. Please double-check if you are connected to the internet.",
+  "@oopsMessage": {
+    "description": "Default body of the generic error box."
+  },
+  "profileLogOutTitle": "Log out?",
+  "@profileLogOutTitle": {
+    "description": "Title of the logout confirmation."
+  },
+  "profileClearDownloads": "Clear downloads",
+  "@profileClearDownloads": {
+    "description": "Profile menu action that removes every download."
+  },
+  "profileLogOut": "Log out",
+  "@profileLogOut": {
+    "description": "Profile menu action that ends the session."
+  },
+  "sortCustomOrder": "Custom order",
+  "@sortCustomOrder": {
+    "description": "Sort option that keeps the server order."
+  },
+  "sortTrackNumber": "Track number",
+  "@sortTrackNumber": {
+    "description": "Sort option by track number."
+  },
+  "sortDiscNumber": "Disc number",
+  "@sortDiscNumber": {
+    "description": "Sort option by disc number."
+  },
+  "sortTitle": "Title",
+  "@sortTitle": {
+    "description": "Sort option by title."
+  },
+  "sortName": "Name",
+  "@sortName": {
+    "description": "Sort option by name."
+  },
+  "sortAlbumOrPodcast": "Album or podcast",
+  "@sortAlbumOrPodcast": {
+    "description": "Sort option by album or podcast title."
+  },
+  "sortArtist": "Artist",
+  "@sortArtist": {
+    "description": "Sort option by artist."
+  },
+  "sortRecentlyAdded": "Recently added",
+  "@sortRecentlyAdded": {
+    "description": "Sort option by creation date."
+  },
+  "sortLength": "Length",
+  "@sortLength": {
+    "description": "Sort option by track length."
+  },
+  "sortYear": "Year",
+  "@sortYear": {
+    "description": "Sort option by release year."
+  },
+  "sortLastPlayed": "Last played",
+  "@sortLastPlayed": {
+    "description": "Podcast sort option by last played date."
+  },
+  "sortSubscribed": "Subscribed",
+  "@sortSubscribed": {
+    "description": "Podcast sort option by subscription date."
+  },
+  "sortAuthor": "Author",
+  "@sortAuthor": {
+    "description": "Podcast sort option by author."
+  },
+  "editAlbumTitle": "Edit Album",
+  "@editAlbumTitle": {
+    "description": "Title of the edit-album sheet."
+  },
+  "albumUpdated": "Album updated",
+  "@albumUpdated": {
+    "description": "Overlay shown after updating an album."
+  },
+  "albumUpdateError": "Could not update album.",
+  "@albumUpdateError": {
+    "description": "Overlay shown when updating an album fails."
+  },
+  "albumNameField": "Album Name",
+  "@albumNameField": {
+    "description": "Placeholder of the album name field."
+  },
+  "albumYearField": "Year (optional)",
+  "@albumYearField": {
+    "description": "Placeholder of the optional album year field."
+  },
+  "editArtistTitle": "Edit Artist",
+  "@editArtistTitle": {
+    "description": "Title of the edit-artist sheet."
+  },
+  "artistUpdated": "Artist updated",
+  "@artistUpdated": {
+    "description": "Overlay shown after updating an artist."
+  },
+  "artistUpdateError": "Could not update artist.",
+  "@artistUpdateError": {
+    "description": "Overlay shown when updating an artist fails."
+  },
+  "artistNameField": "Artist Name",
+  "@artistNameField": {
+    "description": "Placeholder of the artist name field."
+  },
+  "actionGoToArtist": "Go to Artist",
+  "@actionGoToArtist": {
+    "description": "Action that opens the artist screen."
+  },
+  "actionGoToAlbum": "Go to Album",
+  "@actionGoToAlbum": {
+    "description": "Action that opens the album screen."
+  },
+  "actionGoToPodcast": "Go to Podcast",
+  "@actionGoToPodcast": {
+    "description": "Action that opens the podcast screen."
+  },
+  "actionAddToPlaylist": "Add to a Playlist…",
+  "@actionAddToPlaylist": {
+    "description": "Action that opens the add-to-playlist screen."
+  },
+  "actionRemoveFromQueue": "Remove from Queue",
+  "@actionRemoveFromQueue": {
+    "description": "Action that removes the playable from the queue."
+  },
+  "actionEdit": "Edit…",
+  "@actionEdit": {
+    "description": "Action that opens an edit sheet."
+  },
+  "actionRemoved": "Removed",
+  "@actionRemoved": {
+    "description": "Caption shown after removing an item from the queue."
+  },
+  "actionRemovedFromQueue": "Removed from queue.",
+  "@actionRemovedFromQueue": {
+    "description": "Message under the removed caption."
+  },
+  "infoLyrics": "Lyrics",
+  "@infoLyrics": {
+    "description": "Info sheet tab with the song lyrics."
+  },
+  "infoAlbum": "Album",
+  "@infoAlbum": {
+    "description": "Info sheet tab with album information."
+  },
+  "infoDescription": "Description",
+  "@infoDescription": {
+    "description": "Info sheet tab with the episode description."
+  },
+  "infoNoLyrics": "No lyrics available.",
+  "@infoNoLyrics": {
+    "description": "Shown when a song has no lyrics."
+  },
+  "infoNoAlbumInfo": "No album information available.",
+  "@infoNoAlbumInfo": {
+    "description": "Shown when an album has no extra information."
+  },
+  "infoNoArtistInfo": "No artist information available.",
+  "@infoNoArtistInfo": {
+    "description": "Shown when an artist has no extra information."
+  },
+  "queueClear": "Clear",
+  "@queueClear": {
+    "description": "Action that empties the playback queue."
+  },
+  "miniPlayerError": "Couldn't play this song",
+  "@miniPlayerError": {
+    "description": "Accessibility label of the failed playback icon."
+  },
+  "languageTitle": "Language",
+  "@languageTitle": {
+    "description": "Title of the language selector and tooltip of its button."
+  },
+  "languageSystem": "System",
+  "@languageSystem": {
+    "description": "Language option that follows the device language."
+  },
+  "languageEnglish": "English",
+  "@languageEnglish": {
+    "description": "Name of the English language, in English in every locale."
+  },
+  "languageSpanish": "Español",
+  "@languageSpanish": {
+    "description": "Name of the Spanish language, in Spanish in every locale."
+  },
+  "commonSearch": "Search",
+  "@commonSearch": {
+    "description": "Generic search action and placeholder hint."
+  },
+  "quickActionsPlayFavorites": "Play Favorite Songs",
+  "@quickActionsPlayFavorites": {
+    "description": "Home-screen shortcut that shuffles the favorite songs."
+  },
+  "quickActionsPlayDownloaded": "Play Downloaded",
+  "@quickActionsPlayDownloaded": {
+    "description": "Home-screen shortcut that shuffles the downloaded songs."
+  },
+  "quickActionsPlayRecent": "Play Most Recent",
+  "@quickActionsPlayRecent": {
+    "description": "Home-screen shortcut that resumes the most recent track."
   }
 }

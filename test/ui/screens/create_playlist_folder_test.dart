@@ -1,3 +1,4 @@
+import 'package:app/l10n/generated/app_localizations.dart';
 import 'package:app/models/playlist_folder.dart';
 import 'package:app/providers/playlist_folder_provider.dart';
 import 'package:app/ui/screens/create_playlist_folder_sheet.dart';
@@ -21,6 +22,8 @@ void main() {
     return ChangeNotifierProvider<PlaylistFolderProvider>.value(
       value: folderProviderMock,
       child: MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         home: Scaffold(
           body: Builder(
             builder: (context) => ElevatedButton(

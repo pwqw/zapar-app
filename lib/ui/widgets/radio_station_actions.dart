@@ -1,3 +1,4 @@
+import 'package:app/l10n/generated/app_localizations.dart';
 import 'package:app/models/models.dart';
 import 'package:app/providers/providers.dart';
 import 'package:app/ui/widgets/widgets.dart';
@@ -10,20 +11,22 @@ Future<bool> confirmDeleteRadioStation(
   BuildContext context, {
   required RadioStation station,
 }) async {
+  final l10n = AppLocalizations.of(context);
+
   final confirmed = await showCupertinoDialog<bool>(
     context: context,
     builder: (dialogContext) => CupertinoAlertDialog(
-      title: const Text('Delete station?'),
-      content: Text('Delete "${station.name}"? This cannot be undone.'),
+      title: Text(l10n.radioDeleteTitle),
+      content: Text(l10n.radioDeleteMessage(station.name)),
       actions: [
         CupertinoDialogAction(
           onPressed: () => Navigator.pop(dialogContext, false),
-          child: const Text('Cancel'),
+          child: Text(l10n.commonCancel),
         ),
         CupertinoDialogAction(
           isDestructiveAction: true,
           onPressed: () => Navigator.pop(dialogContext, true),
-          child: const Text('Delete'),
+          child: Text(l10n.commonDelete),
         ),
       ],
     ),
@@ -38,5 +41,5 @@ void deleteRadioStationWithFeedback(
   required RadioStation station,
 }) {
   context.read<RadioStationProvider>().remove(station);
-  showOverlay(context, caption: 'Station deleted');
+  showOverlay(context, caption: AppLocalizations.of(context).radioDeleted);
 }

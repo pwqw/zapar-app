@@ -1,3 +1,4 @@
+import 'package:app/l10n/generated/app_localizations.dart';
 import 'package:app/models/playlist.dart';
 import 'package:app/providers/playlist_folder_provider.dart';
 import 'package:app/providers/playlist_provider.dart';
@@ -31,7 +32,11 @@ void main() {
           value: folderProviderMock,
         ),
       ],
-      child: MaterialApp(home: Scaffold(body: child)),
+      child: MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: Scaffold(body: child),
+      ),
     );
   }
 

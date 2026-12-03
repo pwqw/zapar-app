@@ -1,3 +1,4 @@
+import 'package:app/l10n/generated/app_localizations.dart';
 import 'package:app/main.dart';
 import 'package:app/models/models.dart';
 import 'package:app/ui/widgets/widgets.dart';
@@ -24,6 +25,8 @@ class SwipeToQueueDismissible extends StatefulWidget {
 class _SwipeToQueueDismissibleState extends State<SwipeToQueueDismissible> {
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+
     return Dismissible(
       direction: DismissDirection.startToEnd,
       confirmDismiss: (_) async {
@@ -35,13 +38,13 @@ class _SwipeToQueueDismissibleState extends State<SwipeToQueueDismissible> {
             for (final song in songs) {
               await audioHandler.queueToBottom(song);
             }
-            if (mounted) showOverlay(context, caption: 'Queued');
+            if (mounted) showOverlay(context, caption: l10n.commonQueued);
           }
         } catch (e) {
           if (mounted) {
             showOverlay(
               context,
-              caption: 'Error',
+              caption: l10n.commonError,
               icon: CupertinoIcons.exclamationmark_triangle,
             );
           }

@@ -1,6 +1,7 @@
 import 'package:app/app_state.dart';
 import 'package:app/constants/constants.dart';
 import 'package:app/enums.dart';
+import 'package:app/l10n/generated/app_localizations.dart';
 import 'package:app/mixins/stream_subscriber.dart';
 import 'package:app/ui/screens/screens.dart';
 import 'package:app/ui/widgets/widgets.dart';
@@ -41,6 +42,8 @@ class _NoConnectionScreenState extends State<NoConnectionScreen>
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+
     subscribe(
       Connectivity().onConnectivityChanged.listen((event) {
         if (event != ConnectivityResult.none) {
@@ -71,10 +74,7 @@ class _NoConnectionScreenState extends State<NoConnectionScreen>
                   alignment: WrapAlignment.center,
                   spacing: 4.0,
                   crossAxisAlignment: WrapCrossAlignment.center,
-                  children: [
-                    Text('You are offline.'),
-                    Text('Please connect to the internet and try again.'),
-                  ],
+                  children: [Text(l10n.offlineTitle), Text(l10n.offlineHint)],
                 ),
                 ElevatedButton(
                   onPressed: () {
@@ -83,7 +83,7 @@ class _NoConnectionScreenState extends State<NoConnectionScreen>
                       context,
                     ).pushReplacementNamed(MainScreen.routeName);
                   },
-                  child: const Text('View downloaded songs'),
+                  child: Text(l10n.offlineViewDownloads),
                 ),
               ],
             ),

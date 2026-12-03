@@ -1,5 +1,6 @@
 import 'package:app/constants/constants.dart';
 import 'package:app/exceptions/exceptions.dart';
+import 'package:app/l10n/generated/app_localizations.dart';
 import 'package:app/providers/providers.dart';
 import 'package:app/ui/screens/screens.dart';
 import 'package:app/ui/widgets/widgets.dart';
@@ -51,17 +52,16 @@ class _TwoFactorChallengeScreenState extends State<TwoFactorChallengeScreen> {
   }
 
   Future<void> showErrorDialog(BuildContext context, {String? message}) async {
+    final l10n = AppLocalizations.of(context);
+
     await showDialog(
       context: context,
       builder: (BuildContext context) => AlertDialog(
-        title: const Text('Error'),
-        content: Text(
-          message ??
-              'There was a problem verifying the code. Please try again.',
-        ),
+        title: Text(l10n.commonError),
+        content: Text(message ?? l10n.twoFactorErrorGeneric),
         actions: <Widget>[
           TextButton(
-            child: const Text('OK'),
+            child: Text(l10n.commonOk),
             onPressed: () => Navigator.pop(context),
           ),
         ],
@@ -89,7 +89,7 @@ class _TwoFactorChallengeScreenState extends State<TwoFactorChallengeScreen> {
       await showErrorDialog(
         context,
         message: error.response.statusCode == 401
-            ? 'Invalid authentication code.'
+            ? AppLocalizations.of(context).twoFactorInvalidCode
             : null,
       );
     } catch (error) {
@@ -119,6 +119,8 @@ class _TwoFactorChallengeScreenState extends State<TwoFactorChallengeScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+
     return Scaffold(
       body: GradientDecoratedContainer(
         child: SafeArea(
@@ -133,7 +135,7 @@ class _TwoFactorChallengeScreenState extends State<TwoFactorChallengeScreen> {
                 children: <Widget>[
                   ...[
                     Text(
-                      'Two-Factor Authentication',
+                      l10n.twoFactorTitle,
                       textAlign: TextAlign.center,
                       style: Theme.of(context).textTheme.headlineSmall,
                     ),
@@ -149,14 +151,14 @@ class _TwoFactorChallengeScreenState extends State<TwoFactorChallengeScreen> {
                                 color: Colors.white,
                                 size: 16,
                               )
-                            : const Text('Verify'),
+                            : Text(l10n.twoFactorVerify),
                         onPressed: _verifying ? null : verify,
                       ),
                     ),
                     _FooterButton(
                       label: _mode == _CodeMode.totp
-                          ? 'Use a recovery code'
-                          : 'Use authenticator code instead',
+                          ? l10n.twoFactorUseRecovery
+                          : l10n.twoFactorUseAuthenticator,
                       onPressed: _verifying
                           ? null
                           : () => _switchMode(
@@ -166,7 +168,7 @@ class _TwoFactorChallengeScreenState extends State<TwoFactorChallengeScreen> {
                             ),
                     ),
                     _FooterButton(
-                      label: 'Back to login',
+                      label: l10n.twoFactorBackToLogin,
                       onPressed: _verifying
                           ? null
                           : () => Navigator.of(context).pop(),
@@ -183,10 +185,10 @@ class _TwoFactorChallengeScreenState extends State<TwoFactorChallengeScreen> {
 
   List<Widget> _buildTotpInput() {
     return [
-      const Text(
-        'Enter the code from your authenticator app.',
+      Text(
+        AppLocalizations.of(context).twoFactorEnterTotp,
         textAlign: TextAlign.center,
-        style: TextStyle(color: Colors.white70),
+        style: const TextStyle(color: Colors.white70),
       ),
       OneTimeCodeInput(
         key: ValueKey(_totpResetToken),
@@ -201,10 +203,10 @@ class _TwoFactorChallengeScreenState extends State<TwoFactorChallengeScreen> {
 
   List<Widget> _buildRecoveryInput() {
     return [
-      const Text(
-        'Enter one of your recovery codes.',
+      Text(
+        AppLocalizations.of(context).twoFactorEnterRecovery,
         textAlign: TextAlign.center,
-        style: TextStyle(color: Colors.white70),
+        style: const TextStyle(color: Colors.white70),
       ),
       TextField(
         autofocus: true,
@@ -216,7 +218,9 @@ class _TwoFactorChallengeScreenState extends State<TwoFactorChallengeScreen> {
         inputFormatters: [_UpperCaseFormatter()],
         onChanged: (value) => _code = value,
         onSubmitted: (_) => verify(),
-        decoration: const InputDecoration(hintText: 'Recovery code'),
+        decoration: InputDecoration(
+          hintText: AppLocalizations.of(context).twoFactorRecoveryHint,
+        ),
       ),
     ];
   }

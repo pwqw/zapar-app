@@ -1,5 +1,6 @@
 import 'package:app/constants/constants.dart';
 import 'package:app/enums.dart';
+import 'package:app/l10n/generated/app_localizations.dart';
 import 'package:app/values/values.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -12,16 +13,16 @@ class SortButton extends StatelessWidget {
   SortOrder currentOrder;
 
   static const sortFields = {
-    'position': 'Custom order',
-    'track': 'Track number',
-    'disc': 'Disc number',
-    'title': 'Title',
-    'name': 'Name',
-    'album_name': 'Album or podcast',
-    'artist_name': 'Artist',
-    'created_at': 'Recently added',
-    'length': 'Length',
-    'year': 'Year',
+    'position',
+    'track',
+    'disc',
+    'title',
+    'name',
+    'album_name',
+    'artist_name',
+    'created_at',
+    'length',
+    'year',
   };
 
   SortButton({
@@ -32,9 +33,22 @@ class SortButton extends StatelessWidget {
     this.onMenuItemSelected,
   }) : super(key: key) {
     assert(fields.isNotEmpty);
-    assert(fields.every((field) => sortFields.containsKey(field)));
+    assert(fields.every(sortFields.contains));
     assert(fields.contains(currentField));
   }
+
+  static Map<String, String> labels(AppLocalizations l10n) => {
+    'position': l10n.sortCustomOrder,
+    'track': l10n.sortTrackNumber,
+    'disc': l10n.sortDiscNumber,
+    'title': l10n.sortTitle,
+    'name': l10n.sortName,
+    'album_name': l10n.sortAlbumOrPodcast,
+    'artist_name': l10n.sortArtist,
+    'created_at': l10n.sortRecentlyAdded,
+    'length': l10n.sortLength,
+    'year': l10n.sortYear,
+  };
 
   PopupMenuItem<String> buildMenuItem(String field, String label) {
     final active = field == currentField;
@@ -59,6 +73,8 @@ class SortButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final sortLabels = labels(AppLocalizations.of(context));
+
     return PopupMenuButton<String>(
       offset: const Offset(-12, 48),
       icon: const Icon(CupertinoIcons.sort_down),
@@ -81,7 +97,7 @@ class SortButton extends StatelessWidget {
         return fields
             .expand<PopupMenuEntry<String>>(
               (field) => [
-                buildMenuItem(field, sortFields[field]!),
+                buildMenuItem(field, sortLabels[field]!),
                 const PopupMenuDivider(height: .5),
               ],
             )

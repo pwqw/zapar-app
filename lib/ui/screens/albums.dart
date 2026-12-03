@@ -1,13 +1,12 @@
 import 'package:app/app_state.dart';
 import 'package:app/constants/constants.dart';
-import 'package:app/enums.dart';
+import 'package:app/l10n/generated/app_localizations.dart';
 import 'package:app/models/models.dart';
 import 'package:app/providers/providers.dart';
 import 'package:app/router.dart';
 import 'package:app/ui/placeholders/placeholders.dart';
 import 'package:app/ui/screens/album_action_sheet.dart';
 import 'package:app/ui/widgets/widgets.dart';
-import 'package:app/values/values.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -113,7 +112,9 @@ class _AlbumsScreenState extends State<AlbumsScreen> {
                           CupertinoSliverNavigationBar(
                             backgroundColor:
                                 AppColors.staticScreenHeaderBackground,
-                            largeTitle: const LargeTitle(text: 'Albums'),
+                            largeTitle: LargeTitle(
+                              text: AppLocalizations.of(context).libraryAlbums,
+                            ),
                             trailing: Transform.scale(
                               scale: 0.8,
                               alignment: Alignment.centerRight,

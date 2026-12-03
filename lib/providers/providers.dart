@@ -9,6 +9,7 @@ export 'download_sync_provider.dart';
 export 'favorite_provider.dart';
 export 'genre_provider.dart';
 export 'interaction_provider.dart';
+export 'locale_provider.dart';
 export 'media_info_provider.dart';
 export 'my_songs_provider.dart';
 export 'overview_provider.dart';
