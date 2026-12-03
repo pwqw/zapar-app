@@ -82,6 +82,20 @@
         "l10n"
       ],
       "note": "Buffer de logs redactado, integración con API/audio y pantalla accesible por 5 taps en el logo del login."
+    },
+    {
+      "index": 2,
+      "ref": "feat/branding",
+      "state": "delivered",
+      "pages": [
+        "docs/zapar/features/02-branding.md"
+      ],
+      "requires": [
+        "identity",
+        "theme-tokens",
+        "l10n"
+      ],
+      "note": "Identidad Zapar: nombre, paleta, tema, iconos, splash, PWA, canal y branding público con fallback local."
     }
   ]
 }

@@ -48,6 +48,7 @@ backend. `versionName` stays `2.2.10`; rebuilds increment `Y`.
 |---|---|
 | [`features/00-base.md`](features/00-base.md) | The base layer: identity, platform, web dev, CI/CD, guards, docs and the seams it declares. |
 | [`features/01-logging.md`](features/01-logging.md) | The diagnostic log: redaction, API and audio hooks, log screen and five-tap entry. |
+| [`features/02-branding.md`](features/02-branding.md) | The Zapar name, palette, launcher/splash assets, PWA identity and branding provider. |
 | [`workflow.md`](workflow.md) | Layer model, anchors, where a change enters, rebuild, upstream sync and release. |
 | [`delivery.md`](delivery.md) | The ordered backlog of the app layers and the backend items C1–C6, with dependencies and gates. |
 | [`cross-repo.md`](cross-repo.md) | How to work in `../web`: access, rules, backups, gates, push and return. |

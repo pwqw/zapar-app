@@ -371,7 +371,7 @@
 				FLUTTER_BUILD_NAME = 2.1.0;
 				FLUTTER_BUILD_NUMBER = 20;
 				INFOPLIST_FILE = Runner/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = "Koel Player";
+				INFOPLIST_KEY_CFBundleDisplayName = Zapar;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.music";
 				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -516,7 +516,7 @@
 				FLUTTER_BUILD_NAME = 2.1.0;
 				FLUTTER_BUILD_NUMBER = 20;
 				INFOPLIST_FILE = Runner/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = "Koel Player Test";
+				INFOPLIST_KEY_CFBundleDisplayName = "Zapar Test";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.music";
 				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -550,7 +550,7 @@
 				FLUTTER_BUILD_NAME = 2.1.0;
 				FLUTTER_BUILD_NUMBER = 20;
 				INFOPLIST_FILE = Runner/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = "Koel Player";
+				INFOPLIST_KEY_CFBundleDisplayName = Zapar;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.music";
 				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
 				LD_RUNPATH_SEARCH_PATHS = (
