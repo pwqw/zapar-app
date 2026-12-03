@@ -1,6 +1,7 @@
 export 'album_provider.dart';
 export 'artist_provider.dart';
 export 'auth_provider.dart';
+export 'branding_provider.dart';
 export 'data_provider.dart';
 export 'download_provider.dart';
 export 'download_sync_provider.dart';

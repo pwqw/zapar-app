@@ -10,14 +10,16 @@ it are merged and its backend item (if any) is available.
 
 ## 1. Status
 
-Status as of 2026-12-03, in this checkout (`main` = `3ca081fc`, the base layer):
+Status as of 2026-12-03, in this checkout (`main` = `c3ad82a`, the logging layer; layer 2 is the next
+commit):
 
 | Item | Repo | Status |
 |---|---|---|
 | Phase 0 archive | `app` | Done: three archive tags, the bundle and the refs list exist. |
 | `base/zapar` (layer 0) | `app` | Done: `chore: lay the zapar platform foundation` at `3ca081fc`. |
 | Layer 1 `feat/logging` | `app` | Done: `LogService`, redaction, API/audio hooks and the log screen. |
-| Layers 2–12 | `app` | Pending. |
+| Layer 2 `feat/branding` | `app` | Done: Zapar name, palette, icons, splash, PWA and the branding provider. |
+| Layers 3–12 | `app` | Pending. |
 | C1 Google mobile SSO | `web` | Pending. |
 | C2 Age 13+ | `web` | **Discarded.** No age verification, no `web` rewrite; the app uses `{terms, privacy}` only. |
 | C3 Reports | `web` | Release 2 / post-release. |
@@ -57,7 +59,7 @@ stays out of the release; the human decides the deployment.
 |---|---|---|---|---|---|
 | 0 | `base/zapar` | Identity, platform seams, web dev, CI, guards and docs | — | None | Done |
 | 1 | `feat/logging` | Capture API/audio errors and diagnose in the app | Base | None | Done |
-| 2 | `feat/branding` | Complete Zapar identity on every surface | Base | Branding endpoint | Pending |
+| 2 | `feat/branding` | Complete Zapar identity on every surface | Base | Branding endpoint | Done |
 | 3 | `feat/legal-consent` | Accept terms/privacy and block mutations until accepted | Base, l10n seam | Consent endpoints | Pending |
 | 4 | `feat/anonymous-sessions` | Listen without an account, with limits | 3 | Anonymous endpoint | Pending |
 | 5 | `feat/google-sso` | Google Sign-In on Android with consent | 3, C1 | **C1** | Pending, blocked by C1 |
