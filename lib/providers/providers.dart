@@ -21,3 +21,4 @@ export 'radio_player_provider.dart';
 export 'radio_station_provider.dart';
 export 'recently_played_provider.dart';
 export 'search_provider.dart';
+export 'welcome_message_provider.dart';

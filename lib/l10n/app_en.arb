@@ -271,5 +271,9 @@
   "mySongsLoadingMore": "Loading more songs…",
   "@mySongsLoadingMore": {
     "description": "Footer shown while the next my-songs page is loading."
+  },
+  "welcomeMessageLabel": "Welcome message",
+  "@welcomeMessageLabel": {
+    "description": "Accessibility label for the server-provided greeting shown on the login screen."
   }
 }
