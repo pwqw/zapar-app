@@ -23,15 +23,15 @@ void main() {
   testWidgets('goes to Podcast Details when tapped', (tester) async {
     final router = MockAppRouter();
     final podcast = Podcast.fake(title: 'Tap Pod');
-    when(router.gotoPodcastDetailsScreen(any, podcastId: podcast.id))
-        .thenAnswer((_) async => null);
+    when(
+      router.gotoPodcastDetailsScreen(any, podcastId: podcast.id),
+    ).thenAnswer((_) async => null);
 
-    await tester.pumpAppWidget(
-      PodcastCard(podcast: podcast, router: router),
-    );
+    await tester.pumpAppWidget(PodcastCard(podcast: podcast, router: router));
 
     await tester.tap(find.text('Tap Pod'));
-    verify(router.gotoPodcastDetailsScreen(any, podcastId: podcast.id))
-        .called(1);
+    verify(
+      router.gotoPodcastDetailsScreen(any, podcastId: podcast.id),
+    ).called(1);
   });
 }

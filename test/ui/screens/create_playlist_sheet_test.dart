@@ -36,14 +36,16 @@ void main() {
   }
 
   testWidgets('shows create playlist sheet', (tester) async {
-    await tester.pumpWidget(buildTestApp(
-      child: Builder(
-        builder: (context) => ElevatedButton(
-          onPressed: () => showCreatePlaylistDialog(context),
-          child: const Text('Open'),
+    await tester.pumpWidget(
+      buildTestApp(
+        child: Builder(
+          builder: (context) => ElevatedButton(
+            onPressed: () => showCreatePlaylistDialog(context),
+            child: const Text('Open'),
+          ),
         ),
       ),
-    ));
+    );
 
     await tester.tap(find.text('Open'));
     await tester.pumpAndSettle();
@@ -55,48 +57,53 @@ void main() {
   });
 
   testWidgets('creates a playlist via sheet', (tester) async {
-    when(playlistProviderMock.create(
-      name: 'Best Bananas',
-      description: '',
-      folderId: null,
-    )).thenAnswer((_) async => Playlist.fake());
+    when(
+      playlistProviderMock.create(
+        name: 'Best Bananas',
+        description: '',
+        folderId: null,
+      ),
+    ).thenAnswer((_) async => Playlist.fake());
 
-    await tester.pumpWidget(buildTestApp(
-      child: Builder(
-        builder: (context) => ElevatedButton(
-          onPressed: () => showCreatePlaylistDialog(context),
-          child: const Text('Open'),
+    await tester.pumpWidget(
+      buildTestApp(
+        child: Builder(
+          builder: (context) => ElevatedButton(
+            onPressed: () => showCreatePlaylistDialog(context),
+            child: const Text('Open'),
+          ),
         ),
       ),
-    ));
+    );
 
     await tester.tap(find.text('Open'));
     await tester.pumpAndSettle();
 
-    await tester.enterText(
-      find.byType(TextField).first,
-      'Best Bananas',
-    );
+    await tester.enterText(find.byType(TextField).first, 'Best Bananas');
     await tester.pumpAndSettle();
     await tester.tap(find.text('Create'));
     await tester.pumpAndSettle(const Duration(seconds: 3));
 
-    verify(playlistProviderMock.create(
-      name: 'Best Bananas',
-      description: '',
-      folderId: null,
-    )).called(1);
+    verify(
+      playlistProviderMock.create(
+        name: 'Best Bananas',
+        description: '',
+        folderId: null,
+      ),
+    ).called(1);
   });
 
   testWidgets('cancel closes sheet without creating', (tester) async {
-    await tester.pumpWidget(buildTestApp(
-      child: Builder(
-        builder: (context) => ElevatedButton(
-          onPressed: () => showCreatePlaylistDialog(context),
-          child: const Text('Open'),
+    await tester.pumpWidget(
+      buildTestApp(
+        child: Builder(
+          builder: (context) => ElevatedButton(
+            onPressed: () => showCreatePlaylistDialog(context),
+            child: const Text('Open'),
+          ),
         ),
       ),
-    ));
+    );
 
     await tester.tap(find.text('Open'));
     await tester.pumpAndSettle();

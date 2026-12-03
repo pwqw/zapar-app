@@ -24,13 +24,10 @@ class QrLoginButton extends StatelessWidget {
             Codec<String, String> stringToBase64 = utf8.fuse(base64);
             var decodedPayload = stringToBase64.decode(payload);
             var payloadJson = jsonDecode(decodedPayload);
-            onResult(
-              host: payloadJson['host'],
-              token: payloadJson['token'],
-            );
+            onResult(host: payloadJson['host'], token: payloadJson['token']);
           }
         } catch (err) {
-          print(err);
+          debugPrint(err.toString());
         }
       },
     );

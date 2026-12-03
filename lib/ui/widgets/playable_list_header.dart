@@ -15,7 +15,7 @@ enum PlayableListContext {
   downloads,
   recentlyPlayed,
   podcast,
-  genre
+  genre,
 }
 
 class PlayableListHeader extends StatefulWidget {
@@ -94,15 +94,21 @@ class _PlayableListHeaderState extends State<PlayableListHeader>
 
   @override
   Widget build(BuildContext context) {
-    final onPlayPressed = widget.onPlayPressed ??
+    final onPlayPressed =
+        widget.onPlayPressed ??
         () => audioHandler.replaceQueue(widget.playables);
 
-    final onShufflePressed = widget.onShufflePressed ??
+    final onShufflePressed =
+        widget.onShufflePressed ??
         () => audioHandler.replaceQueue(widget.playables, shuffle: true);
 
     return Padding(
       padding: EdgeInsets.only(
-          left: 16, right: 16 + widget.rightPadding, top: 8, bottom: 8),
+        left: 16,
+        right: 16 + widget.rightPadding,
+        top: 8,
+        bottom: 8,
+      ),
       child: SizedBox(
         height: 48,
         child: LayoutBuilder(
@@ -120,126 +126,148 @@ class _PlayableListHeaderState extends State<PlayableListHeader>
 
                 return ClipRect(
                   child: Row(
-                  children: [
-                    // Search button / expanded search pill
-                    SizedBox(
-                      width: expandedWidth,
-                      height: 48,
-                      child: DecoratedBox(
-                        decoration: BoxDecoration(
-                          color: Color.fromRGBO(25, 0, 64, .5),
-                          borderRadius: BorderRadius.circular(100),
-                        ),
-                        child: t < 0.3
-                            ? Center(
-                                child: GestureDetector(
-                                  onTap: _openSearch,
-                                  behavior: HitTestBehavior.opaque,
-                                  child: const SizedBox(
-                                    width: 48,
-                                    height: 48,
-                                    child: Icon(CupertinoIcons.search,
-                                        size: 20, color: Colors.white70),
-                                  ),
-                                ),
-                              )
-                            : Row(
-                                children: [
-                                  const SizedBox(width: 14),
-                                  const Icon(CupertinoIcons.search,
-                                      size: 18, color: Colors.white38),
-                                  const SizedBox(width: 8),
-                                  Expanded(
-                                    child: TextField(
-                                      controller: _searchController,
-                                      focusNode: _focusNode,
-                                      style: const TextStyle(
-                                          color: Colors.white, fontSize: 16),
-                                      cursorColor: AppColors.highlight,
-                                      decoration: const InputDecoration(
-                                        hintText: 'Search',
-                                        hintStyle: TextStyle(
-                                            color: Colors.white30,
-                                            fontSize: 16),
-                                        border: InputBorder.none,
-                                        enabledBorder: InputBorder.none,
-                                        focusedBorder: InputBorder.none,
-                                        filled: false,
-                                        isDense: true,
-                                        contentPadding: EdgeInsets.zero,
+                    children: [
+                      // Search button / expanded search pill
+                      SizedBox(
+                        width: expandedWidth,
+                        height: 48,
+                        child: DecoratedBox(
+                          decoration: BoxDecoration(
+                            color: Color.fromRGBO(25, 0, 64, .5),
+                            borderRadius: BorderRadius.circular(100),
+                          ),
+                          child: t < 0.3
+                              ? Center(
+                                  child: GestureDetector(
+                                    onTap: _openSearch,
+                                    behavior: HitTestBehavior.opaque,
+                                    child: const SizedBox(
+                                      width: 48,
+                                      height: 48,
+                                      child: Icon(
+                                        CupertinoIcons.search,
+                                        size: 20,
+                                        color: Colors.white70,
                                       ),
                                     ),
                                   ),
-                                  GestureDetector(
-                                    onTap: _closeSearch,
-                                    child: const Padding(
-                                      padding:
-                                          EdgeInsets.symmetric(horizontal: 12),
-                                      child: Icon(CupertinoIcons.xmark_circle_fill,
-                                          size: 18, color: Colors.white38),
+                                )
+                              : Row(
+                                  children: [
+                                    const SizedBox(width: 14),
+                                    const Icon(
+                                      CupertinoIcons.search,
+                                      size: 18,
+                                      color: Colors.white38,
                                     ),
-                                  ),
-                                ],
-                              ),
+                                    const SizedBox(width: 8),
+                                    Expanded(
+                                      child: TextField(
+                                        controller: _searchController,
+                                        focusNode: _focusNode,
+                                        style: const TextStyle(
+                                          color: Colors.white,
+                                          fontSize: 16,
+                                        ),
+                                        cursorColor: AppColors.highlight,
+                                        decoration: const InputDecoration(
+                                          hintText: 'Search',
+                                          hintStyle: TextStyle(
+                                            color: Colors.white30,
+                                            fontSize: 16,
+                                          ),
+                                          border: InputBorder.none,
+                                          enabledBorder: InputBorder.none,
+                                          focusedBorder: InputBorder.none,
+                                          filled: false,
+                                          isDense: true,
+                                          contentPadding: EdgeInsets.zero,
+                                        ),
+                                      ),
+                                    ),
+                                    GestureDetector(
+                                      onTap: _closeSearch,
+                                      child: const Padding(
+                                        padding: EdgeInsets.symmetric(
+                                          horizontal: 12,
+                                        ),
+                                        child: Icon(
+                                          CupertinoIcons.xmark_circle_fill,
+                                          size: 18,
+                                          color: Colors.white38,
+                                        ),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                        ),
                       ),
-                    ),
-                    // Play and Shuffle buttons — fade and shrink as search expands
-                    if (t < 0.3) ...[
-                      SizedBox(width: gap * (1 - t)),
-                      Expanded(
-                        child: Opacity(
-                          opacity: (1 - t * 4).clamp(0.0, 1.0),
-                          child: SizedBox(
-                            height: 48,
-                            child: CupertinoButton(
-                              padding: EdgeInsets.zero,
-                              color: Color.fromRGBO(25, 0, 64, .5),
-                              borderRadius: BorderRadius.circular(100),
-                              onPressed: _searching ? null : onPlayPressed,
-                              child: Row(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: [
-                                  Icon(CupertinoIcons.play_fill,
-                                      size: 18, color: Colors.white70),
-                                  const SizedBox(width: 8),
-                                  Text('Play',
-                                      style: TextStyle(
-                                          color: Colors.white70)),
-                                ],
+                      // Play and Shuffle buttons — fade and shrink as search expands
+                      if (t < 0.3) ...[
+                        SizedBox(width: gap * (1 - t)),
+                        Expanded(
+                          child: Opacity(
+                            opacity: (1 - t * 4).clamp(0.0, 1.0),
+                            child: SizedBox(
+                              height: 48,
+                              child: CupertinoButton(
+                                padding: EdgeInsets.zero,
+                                color: Color.fromRGBO(25, 0, 64, .5),
+                                borderRadius: BorderRadius.circular(100),
+                                onPressed: _searching ? null : onPlayPressed,
+                                child: Row(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  children: [
+                                    Icon(
+                                      CupertinoIcons.play_fill,
+                                      size: 18,
+                                      color: Colors.white70,
+                                    ),
+                                    const SizedBox(width: 8),
+                                    Text(
+                                      'Play',
+                                      style: TextStyle(color: Colors.white70),
+                                    ),
+                                  ],
+                                ),
                               ),
                             ),
                           ),
                         ),
-                      ),
-                      SizedBox(width: gap * (1 - t)),
-                      Expanded(
-                        child: Opacity(
-                          opacity: (1 - t * 4).clamp(0.0, 1.0),
-                          child: SizedBox(
-                            height: 48,
-                            child: CupertinoButton(
-                              padding: EdgeInsets.zero,
-                              color: Color.fromRGBO(25, 0, 64, .5),
-                              borderRadius: BorderRadius.circular(100),
-                              onPressed: _searching ? null : onShufflePressed,
-                              child: Row(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: [
-                                  Icon(CupertinoIcons.shuffle,
-                                      size: 18, color: Colors.white70),
-                                  const SizedBox(width: 8),
-                                  Text('Shuffle',
-                                      style: TextStyle(
-                                          color: Colors.white70)),
-                                ],
+                        SizedBox(width: gap * (1 - t)),
+                        Expanded(
+                          child: Opacity(
+                            opacity: (1 - t * 4).clamp(0.0, 1.0),
+                            child: SizedBox(
+                              height: 48,
+                              child: CupertinoButton(
+                                padding: EdgeInsets.zero,
+                                color: Color.fromRGBO(25, 0, 64, .5),
+                                borderRadius: BorderRadius.circular(100),
+                                onPressed: _searching ? null : onShufflePressed,
+                                child: Row(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  children: [
+                                    Icon(
+                                      CupertinoIcons.shuffle,
+                                      size: 18,
+                                      color: Colors.white70,
+                                    ),
+                                    const SizedBox(width: 8),
+                                    Text(
+                                      'Shuffle',
+                                      style: TextStyle(color: Colors.white70),
+                                    ),
+                                  ],
+                                ),
                               ),
                             ),
                           ),
                         ),
-                      ),
+                      ],
                     ],
-                  ],
-                ));
+                  ),
+                );
               },
             );
           },

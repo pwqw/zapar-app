@@ -15,8 +15,9 @@ void main() {
   Finder heroWithTag(Object tag) =>
       find.byWidgetPredicate((widget) => widget is Hero && widget.tag == tag);
 
-  testWidgets('an album card omits the hero when asHero is false',
-      (tester) async {
+  testWidgets('an album card omits the hero when asHero is false', (
+    tester,
+  ) async {
     final album = Album.fake();
 
     await tester.pumpAppWidget(
@@ -29,8 +30,9 @@ void main() {
     expect(heroWithTag(AlbumArtistThumbnail.tagForEntity(album)), findsNothing);
   });
 
-  testWidgets('a repeated album yields a single hero tag across cards',
-      (tester) async {
+  testWidgets('a repeated album yields a single hero tag across cards', (
+    tester,
+  ) async {
     final album = Album.fake();
 
     await tester.pumpAppWidget(
@@ -53,8 +55,9 @@ void main() {
     );
   });
 
-  testWidgets('a repeated artist yields a single hero tag across cards',
-      (tester) async {
+  testWidgets('a repeated artist yields a single hero tag across cards', (
+    tester,
+  ) async {
     final artist = Artist.fake();
 
     await tester.pumpAppWidget(

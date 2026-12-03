@@ -15,11 +15,7 @@ class HorizontalCardScrollerPlaceholder extends StatelessWidget {
             left: AppDimensions.hPadding,
             bottom: 12.0,
           ),
-          child: Container(
-            height: 24,
-            width: 100,
-            color: Colors.white,
-          ),
+          child: Container(height: 24, width: 100, color: Colors.white),
         ),
         SingleChildScrollView(
           padding: const EdgeInsets.symmetric(

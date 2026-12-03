@@ -28,16 +28,14 @@ class OopsBox extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: <Widget>[
-            Text(
-              'Oops!',
-              style: Theme.of(context).textTheme.headlineSmall,
-            ),
+            Text('Oops!', style: Theme.of(context).textTheme.headlineSmall),
             Padding(
               padding: EdgeInsets.fromLTRB(24, 16, 24, 16),
               child: RichText(
                 textAlign: TextAlign.center,
                 text: TextSpan(
-                  text: message ??
+                  text:
+                      message ??
                       'The request cannot be completed. '
                           'Please double-check if you are '
                           'connected to the internet.',
@@ -45,35 +43,36 @@ class OopsBox extends StatelessWidget {
               ),
             ),
             Wrap(
-                alignment: WrapAlignment.center,
-                spacing: 8,
-                children: <Widget>[
-                  if (onRetry != null)
-                    ElevatedButton(
-                      key: retryButtonKey,
-                      onPressed: onRetry,
-                      child: const Text('Retry'),
+              alignment: WrapAlignment.center,
+              spacing: 8,
+              children: <Widget>[
+                if (onRetry != null)
+                  ElevatedButton(
+                    key: retryButtonKey,
+                    onPressed: onRetry,
+                    child: const Text('Retry'),
+                  ),
+                if (showLogOutButton)
+                  TextButton(
+                    key: logOutButtonKey,
+                    onPressed: () async {
+                      await auth.logout();
+                      RouteState.clear();
+                      await Navigator.of(
+                        context,
+                        rootNavigator: true,
+                      ).pushNamedAndRemoveUntil(
+                        LoginScreen.routeName,
+                        (_) => false,
+                      );
+                    },
+                    child: const Text(
+                      'Log Out',
+                      style: TextStyle(color: Colors.white60),
                     ),
-                  if (showLogOutButton)
-                    TextButton(
-                      key: logOutButtonKey,
-                      onPressed: () async {
-                        await auth.logout();
-                        RouteState.clear();
-                        await Navigator.of(
-                          context,
-                          rootNavigator: true,
-                        ).pushNamedAndRemoveUntil(
-                          LoginScreen.routeName,
-                          (_) => false,
-                        );
-                      },
-                      child: const Text(
-                        'Log Out',
-                        style: TextStyle(color: Colors.white60),
-                      ),
-                    ),
-                ])
+                  ),
+              ],
+            ),
           ],
         ),
       ),

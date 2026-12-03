@@ -10,8 +10,9 @@ Future<void> showEditAlbumDialog(
   required Album album,
 }) async {
   final nameController = TextEditingController(text: album.name);
-  final yearController =
-      TextEditingController(text: album.year?.toString() ?? '');
+  final yearController = TextEditingController(
+    text: album.year?.toString() ?? '',
+  );
   final albumProvider = context.read<AlbumProvider>();
 
   await showFormSheet(

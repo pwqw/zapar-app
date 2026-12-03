@@ -14,10 +14,7 @@ class DecoratedImageBox extends StatelessWidget {
   Widget build(BuildContext context) {
     return DecoratedBox(
       decoration: BoxDecoration(
-        image: DecorationImage(
-          image: image,
-          fit: BoxFit.cover,
-        ),
+        image: DecorationImage(image: image, fit: BoxFit.cover),
         borderRadius: BorderRadius.all(Radius.circular(borderRadius)),
       ),
     );

@@ -1,5 +1,3 @@
-import 'dart:io';
-
 import 'package:app/app_state.dart';
 import 'package:app/constants/constants.dart';
 import 'package:app/enums.dart';
@@ -9,6 +7,7 @@ import 'package:app/models/models.dart';
 import 'package:app/providers/providers.dart';
 import 'package:app/ui/screens/screens.dart';
 import 'package:app/ui/widgets/widgets.dart';
+import 'package:app/utils/platform_compat.dart';
 import 'package:app/utils/quick_actions.dart';
 import 'package:app/utils/route_state.dart';
 import 'package:audio_service/audio_service.dart';
@@ -32,10 +31,7 @@ class _MainScreenState extends State<MainScreen> with StreamSubscriber {
   late int _selectedIndex;
   var _isOffline = AppState.get('mode', AppMode.online) == AppMode.offline;
 
-  final _navigatorKeys = List.generate(
-    3,
-    (_) => GlobalKey<NavigatorState>(),
-  );
+  final _navigatorKeys = List.generate(3, (_) => GlobalKey<NavigatorState>());
 
   late final List<RouteStateObserver> _routeObservers;
 
@@ -60,10 +56,7 @@ class _MainScreenState extends State<MainScreen> with StreamSubscriber {
 
     RouteState.load();
     _selectedIndex = RouteState.tabIndex;
-    _routeObservers = List.generate(
-      3,
-      (i) => RouteStateObserver(tabIndex: i),
-    );
+    _routeObservers = List.generate(3, (i) => RouteStateObserver(tabIndex: i));
 
     audioHandler.init(
       playableProvider: context.read<PlayableProvider>(),
@@ -131,7 +124,8 @@ class _MainScreenState extends State<MainScreen> with StreamSubscriber {
   }
 
   Future<void> _shufflePlay(
-      Future<List<Playable>> Function() loadPlayables) async {
+    Future<List<Playable>> Function() loadPlayables,
+  ) async {
     try {
       final playables = await loadPlayables();
       if (playables.isNotEmpty) {
@@ -149,7 +143,10 @@ class _MainScreenState extends State<MainScreen> with StreamSubscriber {
       if (audioHandler.queue.value.isEmpty) {
         await audioHandler.queue
             .firstWhere((items) => items.isNotEmpty)
-            .timeout(const Duration(seconds: 5), onTimeout: () => <MediaItem>[]);
+            .timeout(
+              const Duration(seconds: 5),
+              onTimeout: () => <MediaItem>[],
+            );
       }
 
       if (audioHandler.queue.value.isNotEmpty) await audioHandler.play();
@@ -180,10 +177,15 @@ class _MainScreenState extends State<MainScreen> with StreamSubscriber {
           continue;
         }
 
-        navigator.push(CupertinoPageRoute(
-          settings: RouteSettings(name: entry.name, arguments: entry.argument),
-          builder: (_) => screen,
-        ));
+        navigator.push(
+          CupertinoPageRoute(
+            settings: RouteSettings(
+              name: entry.name,
+              arguments: entry.argument,
+            ),
+            builder: (_) => screen,
+          ),
+        );
       }
     }
   }
@@ -231,9 +233,10 @@ class _MainScreenState extends State<MainScreen> with StreamSubscriber {
                 CupertinoTabScaffold(
                   tabBuilder: (_, index) {
                     return CupertinoTabView(
-                        navigatorKey: _navigatorKeys[index],
-                        navigatorObservers: [_routeObservers[index]],
-                        builder: (_) => _widgetOptions[index]);
+                      navigatorKey: _navigatorKeys[index],
+                      navigatorObservers: [_routeObservers[index]],
+                      builder: (_) => _widgetOptions[index],
+                    );
                   },
                   tabBar: CupertinoTabBar(
                     backgroundColor: Colors.black12,
@@ -247,10 +250,7 @@ class _MainScreenState extends State<MainScreen> with StreamSubscriber {
                         title: 'Home',
                         icon: CupertinoIcons.house_fill,
                       ),
-                      tabBarItem(
-                        title: 'Search',
-                        icon: CupertinoIcons.search,
-                      ),
+                      tabBarItem(title: 'Search', icon: CupertinoIcons.search),
                       tabBarItem(
                         title: 'Library',
                         icon: CupertinoIcons.music_albums_fill,
@@ -261,8 +261,7 @@ class _MainScreenState extends State<MainScreen> with StreamSubscriber {
                   ),
                 ),
                 Positioned(
-                  bottom:
-                      tabBarHeight + MediaQuery.of(context).padding.bottom,
+                  bottom: tabBarHeight + MediaQuery.of(context).padding.bottom,
                   width: MediaQuery.of(context).size.width,
                   child: const MiniPlayer(),
                 ),
@@ -287,9 +286,11 @@ class _ConnectivityInfoBoxState extends State<ConnectivityInfoBox>
   void initState() {
     super.initState();
 
-    subscribe(Connectivity().onConnectivityChanged.listen((event) {
-      setState(() => _offline = event == ConnectivityResult.none);
-    }));
+    subscribe(
+      Connectivity().onConnectivityChanged.listen((event) {
+        setState(() => _offline = event == ConnectivityResult.none);
+      }),
+    );
   }
 
   @override
@@ -300,7 +301,7 @@ class _ConnectivityInfoBoxState extends State<ConnectivityInfoBox>
 
   @override
   Widget build(BuildContext context) {
-    var padding = EdgeInsets.only(top: 16, bottom: Platform.isIOS ? 32 : 16);
+    var padding = EdgeInsets.only(top: 16, bottom: isIOSPlatform ? 32 : 16);
 
     return FrostedGlassBackground(
       child: Container(
@@ -309,20 +310,21 @@ class _ConnectivityInfoBoxState extends State<ConnectivityInfoBox>
             ? Container(
                 padding: padding,
                 child: Wrap(
-                    spacing: 8.0,
-                    crossAxisAlignment: WrapCrossAlignment.center,
-                    alignment: WrapAlignment.center,
-                    children: [
-                      const Icon(
-                        CupertinoIcons.wifi_slash,
-                        color: Colors.white54,
-                        size: 20,
-                      ),
-                      const Text(
-                        'No internet connection',
-                        style: TextStyle(color: Colors.white54),
-                      ),
-                    ]),
+                  spacing: 8.0,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  alignment: WrapAlignment.center,
+                  children: [
+                    const Icon(
+                      CupertinoIcons.wifi_slash,
+                      color: Colors.white54,
+                      size: 20,
+                    ),
+                    const Text(
+                      'No internet connection',
+                      style: TextStyle(color: Colors.white54),
+                    ),
+                  ],
+                ),
               )
             : Container(
                 width: double.infinity,
@@ -334,9 +336,9 @@ class _ConnectivityInfoBoxState extends State<ConnectivityInfoBox>
                   ),
                   onPressed: () {
                     AppState.delete('mode');
-                    Navigator.of(context).pushReplacementNamed(
-                      InitialScreen.routeName,
-                    );
+                    Navigator.of(
+                      context,
+                    ).pushReplacementNamed(InitialScreen.routeName);
                   },
                   icon: const Icon(
                     CupertinoIcons.wifi,

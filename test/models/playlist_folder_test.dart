@@ -4,10 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 void main() {
   group('PlaylistFolder.fromJson', () {
     test('parses all fields', () {
-      final json = {
-        'id': 'folder-uuid-1',
-        'name': 'Rock Collection',
-      };
+      final json = {'id': 'folder-uuid-1', 'name': 'Rock Collection'};
 
       final folder = PlaylistFolder.fromJson(json);
 

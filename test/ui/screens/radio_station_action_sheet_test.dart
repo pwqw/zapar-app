@@ -62,8 +62,7 @@ void main() {
       expect(find.text('Smooth jazz all day'), findsOneWidget);
     });
 
-    testWidgets('renders Favorite + Play quick row by default',
-        (tester) async {
+    testWidgets('renders Favorite + Play quick row by default', (tester) async {
       await mount(tester, RadioStation.fake(name: 'A'));
 
       expect(find.text('Favorite'), findsOneWidget);
@@ -71,16 +70,18 @@ void main() {
       expect(find.text('Stop'), findsNothing);
     });
 
-    testWidgets('shows "Undo Favorite" when station.favorite is true',
-        (tester) async {
+    testWidgets('shows "Undo Favorite" when station.favorite is true', (
+      tester,
+    ) async {
       await mount(tester, RadioStation.fake(name: 'Loved', favorite: true));
 
       expect(find.text('Undo Favorite'), findsOneWidget);
       expect(find.text('Favorite'), findsNothing);
     });
 
-    testWidgets('hides Favorite when koel version is below 7.11.0',
-        (tester) async {
+    testWidgets('hides Favorite when koel version is below 7.11.0', (
+      tester,
+    ) async {
       AppState.set(['app', 'apiVersion'], Version.parse('7.10.0'));
 
       await mount(tester, RadioStation.fake(name: 'A'));
@@ -116,48 +117,45 @@ void main() {
   });
 
   group('Play/Stop reactivity', () {
-    testWidgets(
-      'shows Stop when this station is the current playing station',
-      (tester) async {
-        final station = RadioStation.fake(id: 'me');
-        when(radioPlayerMock.currentStation).thenReturn(station);
-        when(radioPlayerMock.playing).thenReturn(true);
+    testWidgets('shows Stop when this station is the current playing station', (
+      tester,
+    ) async {
+      final station = RadioStation.fake(id: 'me');
+      when(radioPlayerMock.currentStation).thenReturn(station);
+      when(radioPlayerMock.playing).thenReturn(true);
 
-        await mount(tester, station);
+      await mount(tester, station);
 
-        expect(find.text('Stop'), findsOneWidget);
-        expect(find.text('Play'), findsNothing);
-      },
-    );
+      expect(find.text('Stop'), findsOneWidget);
+      expect(find.text('Play'), findsNothing);
+    });
 
-    testWidgets(
-      'shows Stop when this station is the current loading station',
-      (tester) async {
-        final station = RadioStation.fake(id: 'me');
-        when(radioPlayerMock.currentStation).thenReturn(station);
-        when(radioPlayerMock.playing).thenReturn(false);
-        when(radioPlayerMock.loading).thenReturn(true);
+    testWidgets('shows Stop when this station is the current loading station', (
+      tester,
+    ) async {
+      final station = RadioStation.fake(id: 'me');
+      when(radioPlayerMock.currentStation).thenReturn(station);
+      when(radioPlayerMock.playing).thenReturn(false);
+      when(radioPlayerMock.loading).thenReturn(true);
 
-        await mount(tester, station);
+      await mount(tester, station);
 
-        expect(find.text('Stop'), findsOneWidget);
-      },
-    );
+      expect(find.text('Stop'), findsOneWidget);
+    });
 
-    testWidgets(
-      'shows Play when a *different* station is current',
-      (tester) async {
-        final me = RadioStation.fake(id: 'me');
-        final other = RadioStation.fake(id: 'other');
-        when(radioPlayerMock.currentStation).thenReturn(other);
-        when(radioPlayerMock.playing).thenReturn(true);
+    testWidgets('shows Play when a *different* station is current', (
+      tester,
+    ) async {
+      final me = RadioStation.fake(id: 'me');
+      final other = RadioStation.fake(id: 'other');
+      when(radioPlayerMock.currentStation).thenReturn(other);
+      when(radioPlayerMock.playing).thenReturn(true);
 
-        await mount(tester, me);
+      await mount(tester, me);
 
-        expect(find.text('Play'), findsOneWidget);
-        expect(find.text('Stop'), findsNothing);
-      },
-    );
+      expect(find.text('Play'), findsOneWidget);
+      expect(find.text('Stop'), findsNothing);
+    });
   });
 
   group('actions', () {
@@ -165,8 +163,9 @@ void main() {
       'tapping Favorite delegates to RadioStationProvider.toggleFavorite',
       (tester) async {
         final station = RadioStation.fake(name: 'Loved');
-        when(stationProviderMock.toggleFavorite(station))
-            .thenAnswer((_) async {});
+        when(
+          stationProviderMock.toggleFavorite(station),
+        ).thenAnswer((_) async {});
 
         await mount(tester, station);
         await tester.tap(find.text('Favorite'));
@@ -176,36 +175,34 @@ void main() {
       },
     );
 
-    testWidgets(
-      'tapping Play delegates to RadioPlayerProvider.play',
-      (tester) async {
-        final station = RadioStation.fake(name: 'Jazz FM');
-        when(radioPlayerMock.play(station)).thenAnswer((_) async {});
+    testWidgets('tapping Play delegates to RadioPlayerProvider.play', (
+      tester,
+    ) async {
+      final station = RadioStation.fake(name: 'Jazz FM');
+      when(radioPlayerMock.play(station)).thenAnswer((_) async {});
 
-        await mount(tester, station);
-        await tester.tap(find.text('Play'));
-        await tester.pump();
+      await mount(tester, station);
+      await tester.tap(find.text('Play'));
+      await tester.pump();
 
-        verify(radioPlayerMock.play(station)).called(1);
-        verifyNever(radioPlayerMock.stop());
-      },
-    );
+      verify(radioPlayerMock.play(station)).called(1);
+      verifyNever(radioPlayerMock.stop());
+    });
 
-    testWidgets(
-      'tapping Stop delegates to RadioPlayerProvider.stop',
-      (tester) async {
-        final station = RadioStation.fake(name: 'Jazz FM');
-        when(radioPlayerMock.currentStation).thenReturn(station);
-        when(radioPlayerMock.playing).thenReturn(true);
-        when(radioPlayerMock.stop()).thenAnswer((_) async {});
+    testWidgets('tapping Stop delegates to RadioPlayerProvider.stop', (
+      tester,
+    ) async {
+      final station = RadioStation.fake(name: 'Jazz FM');
+      when(radioPlayerMock.currentStation).thenReturn(station);
+      when(radioPlayerMock.playing).thenReturn(true);
+      when(radioPlayerMock.stop()).thenAnswer((_) async {});
 
-        await mount(tester, station);
-        await tester.tap(find.text('Stop'));
-        await tester.pump();
+      await mount(tester, station);
+      await tester.tap(find.text('Stop'));
+      await tester.pump();
 
-        verify(radioPlayerMock.stop()).called(1);
-        verifyNever(radioPlayerMock.play(any));
-      },
-    );
+      verify(radioPlayerMock.stop()).called(1);
+      verifyNever(radioPlayerMock.play(any));
+    });
   });
 }

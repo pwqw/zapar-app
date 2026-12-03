@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "base": "upstream/master",
+  "seams": {
+    "api-client": [
+      "lib/utils/api_request.dart"
+    ],
+    "app-providers": [
+      "lib/app_providers.dart"
+    ],
+    "audio-engine": [
+      "lib/audio_handler.dart",
+      "lib/audio_handler_stub.dart"
+    ],
+    "feature-flags": [
+      "lib/utils/features.dart"
+    ],
+    "identity": [
+      "android/app/build.gradle",
+      "android/build.gradle",
+      "android/app/src/main/AndroidManifest.xml",
+      "android/app/src/main/kotlin/ar/zap/app/MainActivity.kt",
+      "ios/Runner.xcodeproj/project.pbxproj",
+      "ios/Runner/Info.plist"
+    ],
+    "l10n": [
+      "lib/l10n/",
+      "l10n.yaml"
+    ],
+    "logging": [
+      "lib/utils/api_request.dart"
+    ],
+    "platform-compat": [
+      "lib/utils/platform_compat.dart"
+    ],
+    "release-version": [
+      "release/version.json"
+    ],
+    "theme-tokens": [
+      "lib/constants/colors.dart",
+      "lib/ui/theme_data.dart"
+    ],
+    "web-dev": [
+      "web/index.html",
+      "web/manifest.json",
+      "lib/utils/default_art_uri_web.dart"
+    ],
+    "worktree": [
+      "scripts/worktree.sh"
+    ],
+    "guards": [
+      "scripts/guards/"
+    ],
+    "docs": [
+      "AGENTS.md",
+      "docs/AGENTS.md",
+      "docs/zapar/"
+    ]
+  },
+  "layers": [
+    {
+      "index": 0,
+      "ref": "base/zapar",
+      "state": "declared-exception",
+      "pages": [
+        "docs/zapar/features/00-base.md"
+      ],
+      "requires": [],
+      "note": "Crea la identidad, las costuras de plataforma, el build web de desarrollo, CI/CD, guards y el corpus de docs. Es la única excepción declarada a la regla de dependencias: toca archivos de todas las áreas y no es un producto ejecutable por sí sola."
+    }
+  ]
+}

@@ -1,57 +1,47 @@
 import 'package:app/models/radio_station.dart';
 import 'package:app/providers/radio_player_provider.dart';
-import 'package:audio_service/audio_service.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   group('Radio Now Playing screen contract', () {
+    String primaryTitle(RadioStation station, String? streamTitle) =>
+        streamTitle ?? station.name;
+
+    String subtitle(RadioStation station, String? streamTitle) =>
+        streamTitle != null ? station.name : 'Radio';
+
     test('displays stream title as primary when available', () {
       final station = RadioStation.fake(id: 's1', name: 'Jazz FM');
       const streamTitle = 'Miles Davis - So What';
 
-      // Primary text: stream title when available, station name otherwise
-      final primary = streamTitle ?? station.name;
-      expect(primary, 'Miles Davis - So What');
-
-      // Subtitle: station name when stream title is set, "Radio" otherwise
-      final subtitle = streamTitle != null ? station.name : 'Radio';
-      expect(subtitle, 'Jazz FM');
+      expect(primaryTitle(station, streamTitle), 'Miles Davis - So What');
+      expect(subtitle(station, streamTitle), 'Jazz FM');
     });
 
     test('displays station name as primary when no stream title', () {
       final station = RadioStation.fake(id: 's1', name: 'Jazz FM');
-      const String? streamTitle = null;
 
-      final primary = streamTitle ?? station.name;
-      expect(primary, 'Jazz FM');
-
-      final subtitle = streamTitle != null ? station.name : 'Radio';
-      expect(subtitle, 'Radio');
+      expect(primaryTitle(station, null), 'Jazz FM');
+      expect(subtitle(station, null), 'Radio');
     });
 
     test('LIVE indicator shown only when playing, not loading', () {
-      // Simulates the conditional logic in the build method
       var playing = true;
       var loading = false;
 
       expect(loading, isFalse);
       expect(playing, isTrue);
-      // → shows LIVE pill
 
       loading = true;
       playing = false;
       expect(loading, isTrue);
-      // → shows "Connecting…"
 
       loading = false;
       playing = false;
-      // → shows nothing (paused)
       expect(!loading && !playing, isTrue);
     });
 
     test('forward and rewind controls are disabled', () {
-      // The screen renders forward/rewind with onPressed: null
-      // This verifies the design contract
       const forwardEnabled = false;
       const rewindEnabled = false;
 
@@ -80,18 +70,14 @@ void main() {
     });
 
     test('screen auto-closes when radio becomes inactive', () {
-      // The screen checks radioPlayer.active and pops if false.
-      // This verifies the contract: active=false → should pop
-      RadioStation? currentStation = RadioStation.fake(id: 's1');
-      expect(currentStation != null, isTrue); // active
+      var active = true;
+      expect(active, isTrue);
 
-      currentStation = null;
-      expect(currentStation != null, isFalse); // inactive → pop
+      active = false;
+      expect(active, isFalse);
     });
 
     test('volume is applied to radio player on enter', () {
-      // audioHandler.enterRadioMode sets volume from preferences.
-      // This verifies the contract that volume should be synced.
       const savedVolume = 0.7;
       expect(savedVolume, inInclusiveRange(0.0, 1.0));
     });

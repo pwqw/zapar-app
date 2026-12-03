@@ -12,11 +12,13 @@ class PlayableProvider with ChangeNotifier, StreamSubscriber {
   final _vault = <String, Playable>{};
 
   PlayableProvider() {
-    subscribe(AuthProvider.userLoggedOutStream.listen((_) {
-      playables.clear();
-      _vault.clear();
-      notifyListeners();
-    }));
+    subscribe(
+      AuthProvider.userLoggedOutStream.listen((_) {
+        playables.clear();
+        _vault.clear();
+        notifyListeners();
+      }),
+    );
 
     subscribe(AlbumProvider.renamedStream.listen(_onAlbumRenamed));
     subscribe(ArtistProvider.renamedStream.listen(_onArtistRenamed));
@@ -83,8 +85,9 @@ class PlayableProvider with ChangeNotifier, StreamSubscriber {
       '&order=${config.sortOrder.value}',
     );
 
-    final items =
-        res['data'].map<Playable>((j) => Playable.fromJson(j)).toList();
+    final items = res['data']
+        .map<Playable>((j) => Playable.fromJson(j))
+        .toList();
     final synced = syncWithVault(items);
 
     playables = [...playables, ...synced].toSet().toList();
@@ -92,8 +95,9 @@ class PlayableProvider with ChangeNotifier, StreamSubscriber {
 
     return new PaginationResult(
       items: synced,
-      nextPage:
-          res['links']['next'] == null ? null : ++res['meta']['current_page'],
+      nextPage: res['links']['next'] == null
+          ? null
+          : ++res['meta']['current_page'],
     );
   }
 
@@ -103,10 +107,10 @@ class PlayableProvider with ChangeNotifier, StreamSubscriber {
   }) async {
     if (forceRefresh) AppState.delete(['artist.songs', artistId]);
 
-    return _stateAwareFetch(
-      'artists/$artistId/songs',
-      ['artist.songs', artistId],
-    );
+    return _stateAwareFetch('artists/$artistId/songs', [
+      'artist.songs',
+      artistId,
+    ]);
   }
 
   Future<PaginationResult<Playable>> paginateByGenre(
@@ -122,14 +126,16 @@ class PlayableProvider with ChangeNotifier, StreamSubscriber {
       '&order=${order.value}',
     );
 
-    final items =
-        res['data'].map<Playable>((j) => Playable.fromJson(j)).toList();
+    final items = res['data']
+        .map<Playable>((j) => Playable.fromJson(j))
+        .toList();
     final synced = syncWithVault(items);
 
     return PaginationResult(
       items: synced,
-      nextPage:
-          res['links']['next'] == null ? null : ++res['meta']['current_page'],
+      nextPage: res['links']['next'] == null
+          ? null
+          : ++res['meta']['current_page'],
     );
   }
 
@@ -139,10 +145,7 @@ class PlayableProvider with ChangeNotifier, StreamSubscriber {
   }) async {
     if (forceRefresh) AppState.delete(['album.songs', albumId]);
 
-    return _stateAwareFetch(
-      'albums/$albumId/songs',
-      ['album.songs', albumId],
-    );
+    return _stateAwareFetch('albums/$albumId/songs', ['album.songs', albumId]);
   }
 
   Future<List<Playable>> fetchForPlaylist(
@@ -151,10 +154,10 @@ class PlayableProvider with ChangeNotifier, StreamSubscriber {
   }) async {
     if (forceRefresh) AppState.delete(['playlist.playables', playlistId]);
 
-    return _stateAwareFetch(
-      'playlists/$playlistId/songs',
-      ['playlist.playables', playlistId],
-    );
+    return _stateAwareFetch('playlists/$playlistId/songs', [
+      'playlist.playables',
+      playlistId,
+    ]);
   }
 
   Future<List<Playable>> fetchForPodcast(
@@ -220,17 +223,15 @@ class PlayablePaginationConfig {
     String sortField = 'title',
     SortOrder sortOrder = SortOrder.asc,
     this.page = 1,
-  })  : _sortField = sortField,
-        _sortOrder = sortOrder;
+  }) : _sortField = sortField,
+       _sortOrder = sortOrder;
 
   String get sortField => _sortField;
 
   SortOrder get sortOrder => _sortOrder;
 
-  PlayableSortConfig get sortConfig => PlayableSortConfig(
-        field: _sortField,
-        order: _sortOrder,
-      );
+  PlayableSortConfig get sortConfig =>
+      PlayableSortConfig(field: _sortField, order: _sortOrder);
 
   set sortField(String field) {
     if (field != _sortField) {

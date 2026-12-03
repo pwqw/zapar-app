@@ -9,10 +9,12 @@ class PlaylistProvider with ChangeNotifier, StreamSubscriber {
   var _playlists = <Playlist>[];
 
   PlaylistProvider() {
-    subscribe(AuthProvider.userLoggedOutStream.listen((_) {
-      _playlists.clear();
-      notifyListeners();
-    }));
+    subscribe(
+      AuthProvider.userLoggedOutStream.listen((_) {
+        _playlists.clear();
+        notifyListeners();
+      }),
+    );
   }
 
   Future<void> init(List<dynamic> playlistData) async {
@@ -31,19 +33,24 @@ class PlaylistProvider with ChangeNotifier, StreamSubscriber {
   }) async {
     assert(!playlist.isSmart, 'Cannot manually mutate smart playlists.');
 
-    await post('playlists/${playlist.id}/songs', data: {
-      'songs': [playable.id],
-    });
+    await post(
+      'playlists/${playlist.id}/songs',
+      data: {
+        'songs': [playable.id],
+      },
+    );
 
-    final cachedPlayables =
-        AppState.get<List<Playable>>(['playlist.playables', playlist.id]);
+    final cachedPlayables = AppState.get<List<Playable>>([
+      'playlist.playables',
+      playlist.id,
+    ]);
 
     if (cachedPlayables != null && !cachedPlayables.contains(playable)) {
       // add the song into the playlist's songs cache
-      AppState.set(
-        ['playlist.playables', playlist.id],
-        cachedPlayables..add(playable),
-      );
+      AppState.set([
+        'playlist.playables',
+        playlist.id,
+      ], cachedPlayables..add(playable));
     }
   }
 
@@ -53,26 +60,37 @@ class PlaylistProvider with ChangeNotifier, StreamSubscriber {
   }) async {
     assert(!playlist.isSmart, 'Cannot manually mutate smart playlists.');
 
-    await delete('playlists/${playlist.id}/songs', data: {
-      'songs': [playable.id],
-    });
+    await delete(
+      'playlists/${playlist.id}/songs',
+      data: {
+        'songs': [playable.id],
+      },
+    );
 
-    final cachedPlayables =
-        AppState.get<List<Playable>>(['playlist.playables', playlist.id]);
+    final cachedPlayables = AppState.get<List<Playable>>([
+      'playlist.playables',
+      playlist.id,
+    ]);
 
     if (cachedPlayables != null && cachedPlayables.contains(playable)) {
       // remove the song from the playlist's songs cache
-      AppState.set(
-        ['playlist.playables', playlist.id],
-        cachedPlayables..remove(playable),
-      );
+      AppState.set([
+        'playlist.playables',
+        playlist.id,
+      ], cachedPlayables..remove(playable));
     }
   }
 
-  Future<void> addToFolder(Playlist playlist, {required String folderId}) async {
-    await post('playlist-folders/$folderId/playlists', data: {
-      'playlists': [playlist.id],
-    });
+  Future<void> addToFolder(
+    Playlist playlist, {
+    required String folderId,
+  }) async {
+    await post(
+      'playlist-folders/$folderId/playlists',
+      data: {
+        'playlists': [playlist.id],
+      },
+    );
     playlist.folderId = folderId;
     notifyListeners();
   }
@@ -82,12 +100,15 @@ class PlaylistProvider with ChangeNotifier, StreamSubscriber {
     String? description,
     String? folderId,
   }) async {
-    final json = await post('playlists', data: {
-      'name': name,
-      if (description != null && description.isNotEmpty)
-        'description': description,
-      if (folderId != null) 'folder_id': folderId,
-    });
+    final json = await post(
+      'playlists',
+      data: {
+        'name': name,
+        if (description != null && description.isNotEmpty)
+          'description': description,
+        if (folderId != null) 'folder_id': folderId,
+      },
+    );
 
     Playlist playlist = Playlist.fromJson(json);
     _playlists.add(playlist);
@@ -102,11 +123,14 @@ class PlaylistProvider with ChangeNotifier, StreamSubscriber {
     String? description,
     String? folderId,
   }) async {
-    await put('playlists/${playlist.id}', data: {
-      'name': name,
-      'description': description ?? '',
-      'folder_id': folderId,
-    });
+    await put(
+      'playlists/${playlist.id}',
+      data: {
+        'name': name,
+        'description': description ?? '',
+        'folder_id': folderId,
+      },
+    );
 
     playlist
       ..name = name

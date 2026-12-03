@@ -1,5 +1,3 @@
-import 'dart:ui';
-
 import 'package:app/app_state.dart';
 import 'package:app/enums.dart';
 import 'package:app/extensions/extensions.dart';
@@ -29,12 +27,14 @@ class _PodcastDetailsScreen extends State<PodcastDetailsScreen> {
     bool forceRefresh = false,
   }) {
     return Future.wait([
-      context
-          .read<PodcastProvider>()
-          .resolve(podcastId, forceRefresh: forceRefresh),
-      context
-          .read<PlayableProvider>()
-          .fetchForPodcast(podcastId, forceRefresh: forceRefresh),
+      context.read<PodcastProvider>().resolve(
+        podcastId,
+        forceRefresh: forceRefresh,
+      ),
+      context.read<PlayableProvider>().fetchForPodcast(
+        podcastId,
+        forceRefresh: forceRefresh,
+      ),
     ]);
   }
 
@@ -63,27 +63,28 @@ class _PodcastDetailsScreen extends State<PodcastDetailsScreen> {
           builder: (_, __, ___) => FutureBuilder(
             future: buildRequest(podcastId),
             builder: (_, AsyncSnapshot<List<Object>> snapshot) {
-            if (!snapshot.hasData ||
-                snapshot.connectionState == ConnectionState.active)
-              return const PlayableListScreenPlaceholder();
+              if (!snapshot.hasData ||
+                  snapshot.connectionState == ConnectionState.active)
+                return const PlayableListScreenPlaceholder();
 
-            if (snapshot.hasError)
-              return OopsBox(onRetry: () => setState(() {}));
+              if (snapshot.hasError)
+                return OopsBox(onRetry: () => setState(() {}));
 
-            final songs = snapshot.data == null
-                ? <Song>[]
-                : snapshot.requireData[1] as List<Playable>;
+              final songs = snapshot.data == null
+                  ? <Song>[]
+                  : snapshot.requireData[1] as List<Playable>;
 
-            final podcast = snapshot.requireData[0] as Podcast;
-            final displayedPlayables =
-                songs.$sort(sortConfig).$filter(_searchQuery);
+              final podcast = snapshot.requireData[0] as Podcast;
+              final displayedPlayables = songs
+                  .$sort(sortConfig)
+                  .$filter(_searchQuery);
 
-            return PullToRefresh(
-              onRefresh: () async {
-                await buildRequest(podcastId, forceRefresh: true);
-                if (mounted) setState(() {});
-              },
-              child: CustomScrollView(
+              return PullToRefresh(
+                onRefresh: () async {
+                  await buildRequest(podcastId, forceRefresh: true);
+                  if (mounted) setState(() {});
+                },
+                child: CustomScrollView(
                   controller: _scrollController,
                   slivers: <Widget>[
                     AppBar(
@@ -130,8 +131,8 @@ class _PodcastDetailsScreen extends State<PodcastDetailsScreen> {
                     ),
                     const BottomSpace(),
                   ],
-              ),
-            );
+                ),
+              );
             },
           ),
         ),

@@ -1,0 +1,15 @@
+{
+  "@@locale": "es",
+  "tabHome": "Inicio",
+  "@tabHome": {
+    "description": "Etiqueta de la barra de navegación inferior para la pestaña de inicio."
+  },
+  "tabSearch": "Buscar",
+  "@tabSearch": {
+    "description": "Etiqueta de la barra de navegación inferior para la pestaña de búsqueda."
+  },
+  "tabLibrary": "Biblioteca",
+  "@tabLibrary": {
+    "description": "Etiqueta de la barra de navegación inferior para la pestaña de biblioteca."
+  }
+}

@@ -60,8 +60,7 @@ void main() {
         'album_artist_name': 'Artist',
       };
 
-      final jsonNotLiked = Map<String, dynamic>.from(jsonLiked)
-        ..['liked'] = 0;
+      final jsonNotLiked = Map<String, dynamic>.from(jsonLiked)..['liked'] = 0;
 
       expect(Song.fromJson(jsonLiked).liked, isTrue);
       expect(Song.fromJson(jsonNotLiked).liked, isFalse);
@@ -202,28 +201,30 @@ void main() {
     });
 
     test('returns title for title sort', () {
-      final config =
-          PlayableSortConfig(field: 'title', order: SortOrder.asc);
+      final config = PlayableSortConfig(field: 'title', order: SortOrder.asc);
       expect(song.valueToCompare(config), 'Test Title');
     });
 
     test('returns composite for album_name sort', () {
-      final config =
-          PlayableSortConfig(field: 'album_name', order: SortOrder.asc);
+      final config = PlayableSortConfig(
+        field: 'album_name',
+        order: SortOrder.asc,
+      );
       final value = song.valueToCompare(config) as String;
       expect(value, contains('Test Album'));
     });
 
     test('returns composite for artist_name sort', () {
-      final config =
-          PlayableSortConfig(field: 'artist_name', order: SortOrder.asc);
+      final config = PlayableSortConfig(
+        field: 'artist_name',
+        order: SortOrder.asc,
+      );
       final value = song.valueToCompare(config) as String;
       expect(value, contains('Test Artist'));
     });
 
     test('returns disc-track composite for track sort', () {
-      final config =
-          PlayableSortConfig(field: 'track', order: SortOrder.asc);
+      final config = PlayableSortConfig(field: 'track', order: SortOrder.asc);
       final value = song.valueToCompare(config) as String;
       final expected =
           '${song.disc.toString().padLeft(6, '0')}${song.track.toString().padLeft(6, '0')}';
@@ -231,14 +232,15 @@ void main() {
     });
 
     test('returns createdAt for created_at sort', () {
-      final config =
-          PlayableSortConfig(field: 'created_at', order: SortOrder.asc);
+      final config = PlayableSortConfig(
+        field: 'created_at',
+        order: SortOrder.asc,
+      );
       expect(song.valueToCompare(config), song.createdAt);
     });
 
     test('returns empty string for unknown field', () {
-      final config =
-          PlayableSortConfig(field: 'unknown', order: SortOrder.asc);
+      final config = PlayableSortConfig(field: 'unknown', order: SortOrder.asc);
       expect(song.valueToCompare(config), '');
     });
   });
@@ -271,10 +273,7 @@ void main() {
 
     test('respects custom parameters', () {
       final artist = Artist.fake(name: 'Custom Artist');
-      final song = Song.fake(
-        title: 'Custom Title',
-        artist: artist,
-      );
+      final song = Song.fake(title: 'Custom Title', artist: artist);
 
       expect(song.title, 'Custom Title');
       expect(song.artistName, 'Custom Artist');

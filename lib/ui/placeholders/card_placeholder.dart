@@ -17,16 +17,8 @@ class CardPlaceholder extends StatelessWidget {
             borderRadius: BorderRadius.circular(8),
           ),
         ),
-        Container(
-          width: 96,
-          height: 14,
-          color: Colors.white,
-        ),
-        Container(
-          width: 64,
-          height: 12,
-          color: Colors.white54,
-        ),
+        Container(width: 96, height: 14, color: Colors.white),
+        Container(width: 64, height: 12, color: Colors.white54),
       ],
     );
   }

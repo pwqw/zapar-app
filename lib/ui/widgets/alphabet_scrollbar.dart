@@ -109,12 +109,9 @@ class _AlphabetScrollbarState extends State<AlphabetScrollbar> {
                 if (index >= 0 && index < letters.length) {
                   _scrollToLetter(letters[index], letterIndex);
                   setState(() => _activeLetter = letters[index]);
-                  Future.delayed(
-                    const Duration(milliseconds: 300),
-                    () {
-                      if (mounted) setState(() => _activeLetter = null);
-                    },
-                  );
+                  Future.delayed(const Duration(milliseconds: 300), () {
+                    if (mounted) setState(() => _activeLetter = null);
+                  });
                 }
               },
               child: Container(
@@ -137,9 +134,12 @@ class _AlphabetScrollbarState extends State<AlphabetScrollbar> {
                           style: TextStyle(
                             fontSize: 12,
                             height: 1,
-                            fontWeight:
-                                isActive ? FontWeight.bold : FontWeight.normal,
-                            color: isActive ? AppColors.highlight : Colors.white,
+                            fontWeight: isActive
+                                ? FontWeight.bold
+                                : FontWeight.normal,
+                            color: isActive
+                                ? AppColors.highlight
+                                : Colors.white,
                           ),
                         ),
                       ),

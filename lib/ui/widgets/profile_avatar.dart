@@ -7,10 +7,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-enum ProfileAvatarMenuItems {
-  clearDownloads,
-  logout,
-}
+enum ProfileAvatarMenuItems { clearDownloads, logout }
 
 class ProfileAvatar extends StatelessWidget {
   const ProfileAvatar({Key? key}) : super(key: key);
@@ -56,8 +53,7 @@ class ProfileAvatar extends StatelessWidget {
               ? Offset.zero
               : box.localToGlobal(Offset.zero) + Offset(0, box.size.height);
 
-          final selected =
-              await showFrostedContextMenu<ProfileAvatarMenuItems>(
+          final selected = await showFrostedContextMenu<ProfileAvatarMenuItems>(
             context: buttonContext,
             position: origin,
             items: const [

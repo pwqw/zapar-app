@@ -12,7 +12,7 @@ class RadioStationCard extends StatefulWidget {
   final VoidCallback? onTap;
 
   const RadioStationCard({Key? key, required this.station, this.onTap})
-      : super(key: key);
+    : super(key: key);
 
   @override
   _RadioStationCardState createState() => _RadioStationCardState();
@@ -28,7 +28,8 @@ class _RadioStationCardState extends State<RadioStationCard> {
       onTapDown: (_) => setState(() => _opacity = 0.4),
       onTapUp: (_) => setState(() => _opacity = 1.0),
       onTapCancel: () => setState(() => _opacity = 1.0),
-      onTap: widget.onTap ??
+      onTap:
+          widget.onTap ??
           () => context.read<RadioPlayerProvider>().play(widget.station),
       onLongPress: () =>
           showRadioStationActionSheet(context, station: widget.station),
@@ -39,10 +40,7 @@ class _RadioStationCardState extends State<RadioStationCard> {
         child: Column(
           children: <Widget>[
             ClipSmoothRect(
-              radius: SmoothBorderRadius(
-                cornerRadius: 16,
-                cornerSmoothing: .8,
-              ),
+              radius: SmoothBorderRadius(cornerRadius: 16, cornerSmoothing: .8),
               child: SizedBox(
                 width: _cardWidth,
                 height: _cardWidth,

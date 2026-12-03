@@ -87,8 +87,9 @@ class _RadioStationsScreenState extends State<RadioStationsScreen> {
                               const SizedBox(height: 16),
                               Text(
                                 'No radio stations',
-                                style:
-                                    Theme.of(context).textTheme.headlineSmall,
+                                style: Theme.of(
+                                  context,
+                                ).textTheme.headlineSmall,
                               ),
                               const SizedBox(height: 8),
                               const Text(
@@ -101,40 +102,36 @@ class _RadioStationsScreenState extends State<RadioStationsScreen> {
                       )
                     else if (stations.isNotEmpty)
                       SliverList(
-                        delegate: SliverChildBuilderDelegate(
-                          (context, index) {
-                            if (index >= stations.length) return null;
-                            final station = stations[index];
+                        delegate: SliverChildBuilderDelegate((context, index) {
+                          if (index >= stations.length) return null;
+                          final station = stations[index];
 
-                            final card = Card(
-                              child: _RadioStationRow(
-                                station: station,
-                                onTap: () => _playStation(station),
-                              ),
-                            );
+                          final card = Card(
+                            child: _RadioStationRow(
+                              station: station,
+                              onTap: () => _playStation(station),
+                            ),
+                          );
 
-                            if (!station.canDelete) return card;
+                          if (!station.canDelete) return card;
 
-                            return Dismissible(
-                              key: ValueKey(station.id),
-                              direction: DismissDirection.endToStart,
-                              background: const SizedBox.shrink(),
-                              secondaryBackground:
-                                  const SwipeDestructiveBackground(),
-                              confirmDismiss: (_) => confirmDeleteRadioStation(
-                                context,
-                                station: station,
-                              ),
-                              onDismissed: (_) =>
-                                  deleteRadioStationWithFeedback(
-                                context,
-                                station: station,
-                              ),
-                              child: card,
-                            );
-                          },
-                          childCount: stations.length,
-                        ),
+                          return Dismissible(
+                            key: ValueKey(station.id),
+                            direction: DismissDirection.endToStart,
+                            background: const SizedBox.shrink(),
+                            secondaryBackground:
+                                const SwipeDestructiveBackground(),
+                            confirmDismiss: (_) => confirmDeleteRadioStation(
+                              context,
+                              station: station,
+                            ),
+                            onDismissed: (_) => deleteRadioStationWithFeedback(
+                              context,
+                              station: station,
+                            ),
+                            child: card,
+                          );
+                        }, childCount: stations.length),
                       ),
                     if (_loading)
                       SliverToBoxAdapter(
@@ -168,18 +165,14 @@ class _RadioStationsScreenState extends State<RadioStationsScreen> {
       }
     }
   }
-
 }
 
 class _RadioStationRow extends StatefulWidget {
   final RadioStation station;
   final VoidCallback onTap;
 
-  const _RadioStationRow({
-    Key? key,
-    required this.station,
-    required this.onTap,
-  }) : super(key: key);
+  const _RadioStationRow({Key? key, required this.station, required this.onTap})
+    : super(key: key);
 
   @override
   State<_RadioStationRow> createState() => _RadioStationRowState();
@@ -201,10 +194,7 @@ class _RadioStationRowState extends State<_RadioStationRow> {
           child: ListTile(
             shape: Border(bottom: Divider.createBorderSide(context)),
             leading: ClipSmoothRect(
-              radius: SmoothBorderRadius(
-                cornerRadius: 8,
-                cornerSmoothing: .8,
-              ),
+              radius: SmoothBorderRadius(cornerRadius: 8, cornerSmoothing: .8),
               child: SizedBox(
                 width: 40,
                 height: 40,
@@ -224,14 +214,15 @@ class _RadioStationRowState extends State<_RadioStationRow> {
                       Container(
                         width: 40,
                         height: 40,
-                        color: const Color(0xFF410928).withOpacity(.7),
+                        color: const Color(0xFF410928).withValues(alpha: .7),
                       ),
                       if (radioPlayer.loading || radioPlayer.playing)
                         Center(
                           child: SizedBox.square(
                             dimension: 16,
                             child: Image.asset(
-                                'assets/images/loading-animation.gif'),
+                              'assets/images/loading-animation.gif',
+                            ),
                           ),
                         ),
                     ],
@@ -246,8 +237,8 @@ class _RadioStationRowState extends State<_RadioStationRow> {
                   ? const TextStyle(color: AppColors.highlight)
                   : null,
             ),
-            subtitle: station.description != null &&
-                    station.description!.isNotEmpty
+            subtitle:
+                station.description != null && station.description!.isNotEmpty
                 ? Text(
                     station.description!,
                     overflow: TextOverflow.ellipsis,

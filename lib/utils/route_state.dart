@@ -12,9 +12,9 @@ class RouteEntry {
   const RouteEntry({required this.name, this.argument});
 
   Map<String, dynamic> toJson() => {
-        'name': name,
-        'argument': _serializeArgument(),
-      };
+    'name': name,
+    'argument': _serializeArgument(),
+  };
 
   factory RouteEntry.fromJson(Map<String, dynamic> json) {
     return RouteEntry(
@@ -94,7 +94,10 @@ class RouteStateObserver extends NavigatorObserver {
     if (_isTracked(route)) {
       RouteState.addEntry(
         tabIndex,
-        RouteEntry(name: route.settings.name!, argument: route.settings.arguments),
+        RouteEntry(
+          name: route.settings.name!,
+          argument: route.settings.arguments,
+        ),
       );
     }
   }
@@ -135,6 +138,7 @@ class RouteState {
   static const _storageKey = 'routeState';
   static var _tabIndex = 0;
   static var _stacks = <int, List<RouteEntry>>{0: [], 1: [], 2: []};
+
   /// Set to false to disable storage persistence (e.g. in tests).
   static set persistEnabled(bool value) => _persistEnabled = value;
   static var _persistEnabled = true;
@@ -174,10 +178,8 @@ class RouteState {
     final data = {
       'tabIndex': _tabIndex,
       'stacks': _stacks.map(
-        (tab, entries) => MapEntry(
-          tab.toString(),
-          entries.map((e) => e.toJson()).toList(),
-        ),
+        (tab, entries) =>
+            MapEntry(tab.toString(), entries.map((e) => e.toJson()).toList()),
       ),
     };
     preferences.storage.write(_storageKey, jsonEncode(data));

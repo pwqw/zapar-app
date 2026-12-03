@@ -26,10 +26,7 @@ void main() {
       await api.get('songs/42');
 
       expect(http.requests, hasLength(1));
-      expect(
-        http.requests.single.url,
-        'https://koel.test/api/songs/42',
-      );
+      expect(http.requests.single.url, 'https://koel.test/api/songs/42');
     });
   });
 
@@ -75,11 +72,18 @@ void main() {
     test('DELETE sends a JSON body when one is provided', () async {
       final http = CapturingClient()..install();
 
-      await api.delete('queue/items', data: {'ids': [1, 2]});
+      await api.delete(
+        'queue/items',
+        data: {
+          'ids': [1, 2],
+        },
+      );
 
       final req = http.requests.single;
       expect(req.method, 'DELETE');
-      expect(req.jsonBody, {'ids': [1, 2]});
+      expect(req.jsonBody, {
+        'ids': [1, 2],
+      });
     });
   });
 
@@ -120,7 +124,9 @@ void main() {
     });
 
     test('returns null when 2xx body is not JSON', () async {
-      CapturingClient()..willReturnRaw(body: 'not-json')..install();
+      CapturingClient()
+        ..willReturnRaw(body: 'not-json')
+        ..install();
 
       final result = await api.get('hello');
       expect(result, isNull);

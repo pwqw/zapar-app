@@ -77,11 +77,7 @@ class PlayableQuickActionDivider extends StatelessWidget {
         gradient: LinearGradient(
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
-          colors: [
-            Colors.transparent,
-            dividerColor,
-            Colors.transparent,
-          ],
+          colors: [Colors.transparent, dividerColor, Colors.transparent],
         ),
       ),
     );

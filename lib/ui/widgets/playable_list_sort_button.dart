@@ -64,8 +64,9 @@ class SortButton extends StatelessWidget {
       icon: const Icon(CupertinoIcons.sort_down),
       onSelected: (item) {
         if (item == currentField) {
-          currentOrder =
-              currentOrder == SortOrder.asc ? SortOrder.desc : SortOrder.asc;
+          currentOrder = currentOrder == SortOrder.asc
+              ? SortOrder.desc
+              : SortOrder.asc;
         } else {
           currentOrder = SortOrder.asc;
         }
@@ -78,10 +79,12 @@ class SortButton extends StatelessWidget {
       },
       itemBuilder: (_) {
         return fields
-            .expand<PopupMenuEntry<String>>((field) => [
-                  buildMenuItem(field, sortFields[field]!),
-                  const PopupMenuDivider(height: .5),
-                ])
+            .expand<PopupMenuEntry<String>>(
+              (field) => [
+                buildMenuItem(field, sortFields[field]!),
+                const PopupMenuDivider(height: .5),
+              ],
+            )
             .toList()
           ..removeLast();
       },

@@ -40,11 +40,13 @@ void main() {
     when(audioHandlerMock.queued(any)).thenAnswer((_) async => false);
     when(audioHandlerMock.queueAfterCurrent(any)).thenAnswer((_) async {});
     when(audioHandlerMock.queueToBottom(any)).thenAnswer((_) async {});
-    when(audioHandlerMock.replaceQueue(
-      any,
-      shuffle: anyNamed('shuffle'),
-      autoPlay: anyNamed('autoPlay'),
-    )).thenAnswer((_) async {});
+    when(
+      audioHandlerMock.replaceQueue(
+        any,
+        shuffle: anyNamed('shuffle'),
+        autoPlay: anyNamed('autoPlay'),
+      ),
+    ).thenAnswer((_) async {});
 
     app.audioHandler = audioHandlerMock;
   });
@@ -87,8 +89,9 @@ void main() {
       expect(find.text('Shuffle All'), findsOneWidget);
     });
 
-    testWidgets('shows "Undo Favorite" when album.favorite is true',
-        (tester) async {
+    testWidgets('shows "Undo Favorite" when album.favorite is true', (
+      tester,
+    ) async {
       await mount(tester, Album.fake(name: 'Loved', favorite: true));
 
       expect(find.text('Undo Favorite'), findsOneWidget);
@@ -105,8 +108,7 @@ void main() {
       expect(find.text('Edit…'), findsNothing);
     });
 
-    testWidgets('hides Go to Artist for Unknown Artist albums',
-        (tester) async {
+    testWidgets('hides Go to Artist for Unknown Artist albums', (tester) async {
       final album = Album.fake(
         name: 'Mystery',
         artist: Artist.fake(name: 'Unknown Artist'),
@@ -115,8 +117,9 @@ void main() {
       expect(find.text('Go to Artist'), findsNothing);
     });
 
-    testWidgets('hides Go to Artist for Various Artists albums',
-        (tester) async {
+    testWidgets('hides Go to Artist for Various Artists albums', (
+      tester,
+    ) async {
       final album = Album.fake(
         name: 'Compilation',
         artist: Artist.fake(name: 'Various Artists'),
@@ -134,25 +137,25 @@ void main() {
       expect(find.text('Go to Artist'), findsOneWidget);
     });
 
-    testWidgets(
-      'hides Favorite when the koel version is below 7.11.0',
-      (tester) async {
-        AppState.set(['app', 'apiVersion'], Version.parse('7.10.0'));
+    testWidgets('hides Favorite when the koel version is below 7.11.0', (
+      tester,
+    ) async {
+      AppState.set(['app', 'apiVersion'], Version.parse('7.10.0'));
 
-        await mount(tester, Album.fake(name: 'A'));
+      await mount(tester, Album.fake(name: 'A'));
 
-        expect(find.text('Favorite'), findsNothing);
-        expect(find.text('Undo Favorite'), findsNothing);
-        // The other two stay.
-        expect(find.text('Play All'), findsOneWidget);
-        expect(find.text('Shuffle All'), findsOneWidget);
-      },
-    );
+      expect(find.text('Favorite'), findsNothing);
+      expect(find.text('Undo Favorite'), findsNothing);
+      // The other two stay.
+      expect(find.text('Play All'), findsOneWidget);
+      expect(find.text('Shuffle All'), findsOneWidget);
+    });
   });
 
   group('actions', () {
-    testWidgets('tapping Favorite delegates to AlbumProvider.toggleFavorite',
-        (tester) async {
+    testWidgets('tapping Favorite delegates to AlbumProvider.toggleFavorite', (
+      tester,
+    ) async {
       final album = Album.fake(name: 'Loved');
       when(albumProviderMock.toggleFavorite(album)).thenAnswer((_) async {});
 
@@ -163,12 +166,14 @@ void main() {
       verify(albumProviderMock.toggleFavorite(album)).called(1);
     });
 
-    testWidgets('tapping Play All replaces the queue without shuffling',
-        (tester) async {
+    testWidgets('tapping Play All replaces the queue without shuffling', (
+      tester,
+    ) async {
       final album = Album.fake(name: 'A');
       final songs = Song.fakeMany(3);
-      when(playableProviderMock.fetchForAlbum(album.id))
-          .thenAnswer((_) async => songs);
+      when(
+        playableProviderMock.fetchForAlbum(album.id),
+      ).thenAnswer((_) async => songs);
 
       await mount(tester, album);
       await tester.tap(find.text('Play All'));
@@ -180,12 +185,14 @@ void main() {
       verify(audioHandlerMock.replaceQueue(songs)).called(1);
     });
 
-    testWidgets('tapping Shuffle All replaces the queue with shuffle',
-        (tester) async {
+    testWidgets('tapping Shuffle All replaces the queue with shuffle', (
+      tester,
+    ) async {
       final album = Album.fake(name: 'A');
       final songs = Song.fakeMany(3);
-      when(playableProviderMock.fetchForAlbum(album.id))
-          .thenAnswer((_) async => songs);
+      when(
+        playableProviderMock.fetchForAlbum(album.id),
+      ).thenAnswer((_) async => songs);
 
       await mount(tester, album);
       await tester.tap(find.text('Shuffle All'));
@@ -201,8 +208,9 @@ void main() {
       (tester) async {
         final album = Album.fake(name: 'A');
         final songs = Song.fakeMany(3);
-        when(playableProviderMock.fetchForAlbum(album.id))
-            .thenAnswer((_) async => songs);
+        when(
+          playableProviderMock.fetchForAlbum(album.id),
+        ).thenAnswer((_) async => songs);
 
         await mount(tester, album);
         await tester.tap(find.text('Play Next'));
@@ -223,26 +231,26 @@ void main() {
       },
     );
 
-    testWidgets(
-      'tapping Play Last appends songs in album order',
-      (tester) async {
-        final album = Album.fake(name: 'A');
-        final songs = Song.fakeMany(3);
-        when(playableProviderMock.fetchForAlbum(album.id))
-            .thenAnswer((_) async => songs);
+    testWidgets('tapping Play Last appends songs in album order', (
+      tester,
+    ) async {
+      final album = Album.fake(name: 'A');
+      final songs = Song.fakeMany(3);
+      when(
+        playableProviderMock.fetchForAlbum(album.id),
+      ).thenAnswer((_) async => songs);
 
-        await mount(tester, album);
-        await tester.tap(find.text('Play Last'));
-        await tester.pumpAndSettle();
-        await tester.pump(const Duration(seconds: 3));
+      await mount(tester, album);
+      await tester.tap(find.text('Play Last'));
+      await tester.pumpAndSettle();
+      await tester.pump(const Duration(seconds: 3));
 
-        verifyInOrder([
-          audioHandlerMock.queueToBottom(songs[0]),
-          audioHandlerMock.queueToBottom(songs[1]),
-          audioHandlerMock.queueToBottom(songs[2]),
-        ]);
-        verifyNever(audioHandlerMock.queueAfterCurrent(any));
-      },
-    );
+      verifyInOrder([
+        audioHandlerMock.queueToBottom(songs[0]),
+        audioHandlerMock.queueToBottom(songs[1]),
+        audioHandlerMock.queueToBottom(songs[2]),
+      ]);
+      verifyNever(audioHandlerMock.queueAfterCurrent(any));
+    });
   });
 }

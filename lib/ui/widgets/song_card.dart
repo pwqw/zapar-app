@@ -18,8 +18,11 @@ class SongCard extends StatefulWidget {
   }) : super(key: key);
 
   /// Convenience constructor for backward compatibility.
-  SongCard.fromSong({Key? key, required Song song, AppRouter router = const AppRouter()})
-      : this(key: key, playable: song, router: router);
+  SongCard.fromSong({
+    Key? key,
+    required Song song,
+    AppRouter router = const AppRouter(),
+  }) : this(key: key, playable: song, router: router);
 
   @override
   _SongCardState createState() => _SongCardState();
@@ -48,8 +51,10 @@ class _SongCardState extends State<SongCard> {
         },
         onLongPress: () {
           HapticFeedback.mediumImpact();
-          widget.router
-              .showPlayableActionSheet(context, playable: widget.playable);
+          widget.router.showPlayableActionSheet(
+            context,
+            playable: widget.playable,
+          );
         },
         behavior: HitTestBehavior.opaque,
         child: AnimatedOpacity(

@@ -8,10 +8,7 @@ class Track {
   Track({required this.title, required this.length});
 
   factory Track.fromJson(json) {
-    return Track(
-      title: json['title'],
-      length: json['length'],
-    );
+    return Track(title: json['title'], length: json['length']);
   }
 }
 
@@ -26,10 +23,7 @@ class AlbumInfo {
         .map((json) => Track.fromJson(json))
         .toList();
 
-    return AlbumInfo(
-      information: json['wiki']['full'],
-      tracks: tracks,
-    );
+    return AlbumInfo(information: json['wiki']['full'], tracks: tracks);
   }
 }
 

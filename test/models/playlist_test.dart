@@ -19,11 +19,7 @@ void main() {
     });
 
     test('parses smart playlist', () {
-      final json = {
-        'id': 'smart-1',
-        'name': 'Top Rated',
-        'is_smart': true,
-      };
+      final json = {'id': 'smart-1', 'name': 'Top Rated', 'is_smart': true};
 
       final playlist = Playlist.fromJson(json);
       expect(playlist.isSmart, isTrue);
@@ -97,8 +93,7 @@ void main() {
       expect(playlist.canDelete, isFalse);
     });
 
-    test('defaults canEdit/canDelete to false when permissions is absent',
-        () {
+    test('defaults canEdit/canDelete to false when permissions is absent', () {
       // Older koel (< 9.2.0) doesn't include the permissions key. The
       // client should still parse the resource and treat both actions
       // as not permitted so the UI hides them.
@@ -113,8 +108,7 @@ void main() {
       expect(playlist.canDelete, isFalse);
     });
 
-    test('defaults to false when permissions keys are missing or non-bool',
-        () {
+    test('defaults to false when permissions keys are missing or non-bool', () {
       final json = {
         'id': 'playlist-partial',
         'name': 'Partial',

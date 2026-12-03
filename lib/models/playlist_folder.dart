@@ -7,10 +7,7 @@ class PlaylistFolder {
   PlaylistFolder({required this.id, required this.name});
 
   factory PlaylistFolder.fromJson(Map<String, dynamic> json) {
-    return PlaylistFolder(
-      id: json['id'],
-      name: json['name'],
-    );
+    return PlaylistFolder(id: json['id'], name: json['name']);
   }
 
   factory PlaylistFolder.fake({String? id, String? name}) {

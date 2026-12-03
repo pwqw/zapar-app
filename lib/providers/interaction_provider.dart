@@ -15,40 +15,44 @@ class InteractionProvider with ChangeNotifier, StreamSubscriber {
     required PlayableProvider playableProvider,
     required RecentlyPlayedProvider recentlyPlayedProvider,
     required DownloadProvider downloadProvider,
-  })  : _playableProvider = playableProvider,
-        _recentlyPlayedProvider = recentlyPlayedProvider,
-        _downloadProvider = downloadProvider {
+  }) : _playableProvider = playableProvider,
+       _recentlyPlayedProvider = recentlyPlayedProvider,
+       _downloadProvider = downloadProvider {
     _subscribeToAudioEvents();
   }
 
   _subscribeToAudioEvents() {
-    subscribe(audioHandler.playbackState.listen((state) {
-      if (audioHandler.mediaItem.value == null) return;
-      // every time the song completes, reset the play count registered flag
-      // so that next time the song is played, the count will be registered again.
-      if (state.processingState == AudioProcessingState.completed) {
-        final playable = _playableProvider.byId(
-          audioHandler.mediaItem.value!.id,
-        );
+    subscribe(
+      audioHandler.playbackState.listen((state) {
+        if (audioHandler.mediaItem.value == null) return;
+        // every time the song completes, reset the play count registered flag
+        // so that next time the song is played, the count will be registered again.
+        if (state.processingState == AudioProcessingState.completed) {
+          final playable = _playableProvider.byId(
+            audioHandler.mediaItem.value!.id,
+          );
 
-        if (playable == null) return; // should never happen
+          if (playable == null) return; // should never happen
 
-        playable.playCountRegistered = false;
-      }
-    }));
+          playable.playCountRegistered = false;
+        }
+      }),
+    );
 
-    subscribe(audioHandler.player.positionStream.listen((duration) {
-      if (audioHandler.mediaItem.value == null) return;
-      final song = _playableProvider.byId(audioHandler.mediaItem.value!.id);
+    subscribe(
+      audioHandler.player.positionStream.listen((duration) {
+        if (audioHandler.mediaItem.value == null) return;
+        final song = _playableProvider.byId(audioHandler.mediaItem.value!.id);
 
-      if (song != null &&
-          !song.playCountRegistered &&
-          duration.inSeconds / song.length > .25) {
-        song.playCountRegistered = true;
-        _recentlyPlayedProvider.add(song);
-        _registerPlayCount(playable: song);
-      }
-    }));
+        if (song != null &&
+            !song.playCountRegistered &&
+            duration.inSeconds / song.length > .25) {
+          song.playCountRegistered = true;
+          _recentlyPlayedProvider.add(song);
+          _registerPlayCount(playable: song);
+        }
+      }),
+    );
   }
 
   Future<void> _like({required Song song}) async {

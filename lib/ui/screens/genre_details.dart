@@ -50,11 +50,11 @@ class _GenreDetailsScreenState extends State<GenreDetailsScreen> {
 
     try {
       final result = await context.read<PlayableProvider>().paginateByGenre(
-            _genre.id,
-            page: _nextPage!,
-            sort: _sortConfig.field,
-            order: _sortConfig.order,
-          );
+        _genre.id,
+        page: _nextPage!,
+        sort: _sortConfig.field,
+        order: _sortConfig.order,
+      );
 
       if (!mounted) return;
 
@@ -80,11 +80,11 @@ class _GenreDetailsScreenState extends State<GenreDetailsScreen> {
 
     try {
       final result = await context.read<PlayableProvider>().paginateByGenre(
-            _genre.id,
-            page: 1,
-            sort: _sortConfig.field,
-            order: _sortConfig.order,
-          );
+        _genre.id,
+        page: 1,
+        sort: _sortConfig.field,
+        order: _sortConfig.order,
+      );
 
       if (!mounted) return;
 
@@ -152,16 +152,13 @@ class _GenreDetailsScreenState extends State<GenreDetailsScreen> {
                   controller: _scrollController,
                   slivers: <Widget>[
                     AppBar(
-                      headingText:
-                          _genre.name.isEmpty ? 'Unknown Genre' : _genre.name,
+                      headingText: _genre.name.isEmpty
+                          ? 'Unknown Genre'
+                          : _genre.name,
                       backgroundImage: backgroundImageFromPlayables(_songs),
                       actions: [
                         SortButton(
-                          fields: const [
-                            'title',
-                            'artist_name',
-                            'album_name',
-                          ],
+                          fields: const ['title', 'artist_name', 'album_name'],
                           currentField: _sortConfig.field,
                           currentOrder: _sortConfig.order,
                           onMenuItemSelected: (config) {
@@ -182,7 +179,9 @@ class _GenreDetailsScreenState extends State<GenreDetailsScreen> {
                           : PlayableListHeader(
                               playables: displayedSongs,
                               scrollController: _scrollController,
-                              rightPadding: showScrollbar ? alphabetScrollbarWidth * 0.75 : 0,
+                              rightPadding: showScrollbar
+                                  ? alphabetScrollbarWidth * 0.75
+                                  : 0,
                               onSearchQueryChanged: (query) {
                                 setState(() => _searchQuery = query);
                               },
@@ -191,7 +190,9 @@ class _GenreDetailsScreenState extends State<GenreDetailsScreen> {
                     SliverPlayableList(
                       playables: displayedSongs,
                       listContext: PlayableListContext.genre,
-                      rightPadding: showScrollbar ? alphabetScrollbarWidth * 0.75 : 0,
+                      rightPadding: showScrollbar
+                          ? alphabetScrollbarWidth * 0.75
+                          : 0,
                     ),
                     if (_loading)
                       SliverToBoxAdapter(

@@ -26,11 +26,13 @@ class GenreProvider with ChangeNotifier, StreamSubscriber {
   }
 
   GenreProvider() {
-    subscribe(AuthProvider.userLoggedOutStream.listen((_) {
-      genres.clear();
-      _vault.clear();
-      notifyListeners();
-    }));
+    subscribe(
+      AuthProvider.userLoggedOutStream.listen((_) {
+        genres.clear();
+        _vault.clear();
+        notifyListeners();
+      }),
+    );
   }
 
   Genre? byId(String id) => _vault[id];

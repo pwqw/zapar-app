@@ -48,9 +48,10 @@ class _PlaylistDetailsScreen extends State<PlaylistDetailsScreen> {
     var playlistId, {
     bool forceRefresh = false,
   }) {
-    return context
-        .read<PlayableProvider>()
-        .fetchForPlaylist(playlistId, forceRefresh: forceRefresh);
+    return context.read<PlayableProvider>().fetchForPlaylist(
+      playlistId,
+      forceRefresh: forceRefresh,
+    );
   }
 
   @override
@@ -77,13 +78,19 @@ class _PlaylistDetailsScreen extends State<PlaylistDetailsScreen> {
             if (snapshot.hasError)
               return OopsBox(onRetry: () => setState(() {}));
 
-            final playables =
-                snapshot.data == null ? <Playable>[] : snapshot.requireData;
+            final playables = snapshot.data == null
+                ? <Playable>[]
+                : snapshot.requireData;
 
-            final displayedPlayables =
-                playables.$sort(sortConfig).$filter(_searchQuery);
+            final displayedPlayables = playables
+                .$sort(sortConfig)
+                .$filter(_searchQuery);
 
-            final showScrollbar = AlphabetScrollbar.shouldShow(itemCount: displayedPlayables.length, sortField: sortConfig.field, nameSortField: 'title');
+            final showScrollbar = AlphabetScrollbar.shouldShow(
+              itemCount: displayedPlayables.length,
+              sortField: sortConfig.field,
+              nameSortField: 'title',
+            );
 
             return PullToRefresh(
               onRefresh: () async {
@@ -93,72 +100,79 @@ class _PlaylistDetailsScreen extends State<PlaylistDetailsScreen> {
               child: PrimaryScrollController(
                 controller: _scrollController,
                 child: Stack(
-                children: [
-                CustomScrollView(
-                controller: _scrollController,
-                physics: const AlwaysScrollableScrollPhysics(),
-                slivers: <Widget>[
-                  AppBar(
-                    headingText: playlist.name,
-                    backgroundImage: _buildBackgroundImage(playlist, playables),
-                    actions: [
-                      SortButton(
-                        fields: [
-                          if (supportsCustomOrder) 'position',
-                          'title',
-                          'artist_name',
-                          'created_at'
-                        ],
-                        currentField: sortConfig.field,
-                        currentOrder: sortConfig.order,
-                        onMenuItemSelected: (_sortConfig) {
-                          setState(() => sortConfig = _sortConfig);
-                          AppState.set('playlist.sort', _sortConfig);
-                        },
-                      ),
-                    ],
-                  ),
-                  SliverToBoxAdapter(
-                    child: playables.isEmpty
-                        ? const SizedBox.shrink()
-                        : PlayableListHeader(
-                            playables: displayedPlayables,
-                            scrollController: _scrollController,
-                            rightPadding: showScrollbar ? alphabetScrollbarWidth * 0.75 : 0,
-                            onSearchQueryChanged: (query) {
-                              setState(() => _searchQuery = query);
-                            },
+                  children: [
+                    CustomScrollView(
+                      controller: _scrollController,
+                      physics: const AlwaysScrollableScrollPhysics(),
+                      slivers: <Widget>[
+                        AppBar(
+                          headingText: playlist.name,
+                          backgroundImage: _buildBackgroundImage(
+                            playlist,
+                            playables,
                           ),
-                  ),
-                  if (playables.isEmpty)
-                    SliverToBoxAdapter(
-                      child: const Padding(
-                        padding: EdgeInsets.only(top: 32),
-                        child: Center(
-                          child: Text(
-                            'The playlist is empty.',
-                            style: TextStyle(color: Colors.white54),
-                          ),
+                          actions: [
+                            SortButton(
+                              fields: [
+                                if (supportsCustomOrder) 'position',
+                                'title',
+                                'artist_name',
+                                'created_at',
+                              ],
+                              currentField: sortConfig.field,
+                              currentOrder: sortConfig.order,
+                              onMenuItemSelected: (_sortConfig) {
+                                setState(() => sortConfig = _sortConfig);
+                                AppState.set('playlist.sort', _sortConfig);
+                              },
+                            ),
+                          ],
                         ),
-                      ),
-                    )
-                  else
-                    SliverPlayableList(
-                      playables: displayedPlayables,
-                      rightPadding: showScrollbar ? alphabetScrollbarWidth * 0.75 : 0,
+                        SliverToBoxAdapter(
+                          child: playables.isEmpty
+                              ? const SizedBox.shrink()
+                              : PlayableListHeader(
+                                  playables: displayedPlayables,
+                                  scrollController: _scrollController,
+                                  rightPadding: showScrollbar
+                                      ? alphabetScrollbarWidth * 0.75
+                                      : 0,
+                                  onSearchQueryChanged: (query) {
+                                    setState(() => _searchQuery = query);
+                                  },
+                                ),
+                        ),
+                        if (playables.isEmpty)
+                          SliverToBoxAdapter(
+                            child: const Padding(
+                              padding: EdgeInsets.only(top: 32),
+                              child: Center(
+                                child: Text(
+                                  'The playlist is empty.',
+                                  style: TextStyle(color: Colors.white54),
+                                ),
+                              ),
+                            ),
+                          )
+                        else
+                          SliverPlayableList(
+                            playables: displayedPlayables,
+                            rightPadding: showScrollbar
+                                ? alphabetScrollbarWidth * 0.75
+                                : 0,
+                          ),
+                        const BottomSpace(),
+                      ],
                     ),
-                  const BottomSpace(),
-                ],
-              ),
-              if (showScrollbar)
-                AlphabetScrollbar(
-                  labels: displayedPlayables.map((s) => s.title).toList(),
-                  scrollController: _scrollController,
-                  itemCount: displayedPlayables.length,
-                  scrollOffset: 250,
+                    if (showScrollbar)
+                      AlphabetScrollbar(
+                        labels: displayedPlayables.map((s) => s.title).toList(),
+                        scrollController: _scrollController,
+                        itemCount: displayedPlayables.length,
+                        scrollOffset: 250,
+                      ),
+                  ],
                 ),
-              ],
-              ),
               ),
             );
           },
@@ -169,12 +183,13 @@ class _PlaylistDetailsScreen extends State<PlaylistDetailsScreen> {
 }
 
 void gotoDetailsScreen(BuildContext context, {required Playlist playlist}) {
-  Navigator.of(context).push(CupertinoPageRoute(
-    settings: RouteSettings(
-      name: PlaylistDetailsScreen.routeName,
-      arguments: playlist,
+  Navigator.of(context).push(
+    CupertinoPageRoute(
+      settings: RouteSettings(
+        name: PlaylistDetailsScreen.routeName,
+        arguments: playlist,
+      ),
+      builder: (_) => const PlaylistDetailsScreen(),
     ),
-    builder: (_) => const PlaylistDetailsScreen(),
-  ));
+  );
 }
-

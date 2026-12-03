@@ -11,29 +11,33 @@ void main() {
   tearDown(tearDownApiTest);
 
   group('RadioStationProvider.toggleFavorite', () {
-    test('flips optimistically, posts the right body, persists on 200',
-        () async {
-      final http = CapturingClient()..install();
+    test(
+      'flips optimistically, posts the right body, persists on 200',
+      () async {
+        final http = CapturingClient()..install();
 
-      final station = RadioStation.fake(id: 's-1', favorite: false);
-      final provider = RadioStationProvider();
+        final station = RadioStation.fake(id: 's-1', favorite: false);
+        final provider = RadioStationProvider();
 
-      var notifyCount = 0;
-      provider.addListener(() => notifyCount++);
+        var notifyCount = 0;
+        provider.addListener(() => notifyCount++);
 
-      await provider.toggleFavorite(station);
+        await provider.toggleFavorite(station);
 
-      final req = http.requests.single;
-      expect(req.method, 'POST');
-      expect(req.url, 'https://koel.test/api/favorites/toggle');
-      expect(req.jsonBody, {'type': 'radio-station', 'id': 's-1'});
+        final req = http.requests.single;
+        expect(req.method, 'POST');
+        expect(req.url, 'https://koel.test/api/favorites/toggle');
+        expect(req.jsonBody, {'type': 'radio-station', 'id': 's-1'});
 
-      expect(station.favorite, isTrue);
-      expect(notifyCount, 1);
-    });
+        expect(station.favorite, isTrue);
+        expect(notifyCount, 1);
+      },
+    );
 
     test('rolls back, notifies again, and rethrows on failure', () async {
-      final http = CapturingClient()..willReturn(status: 500)..install();
+      final http = CapturingClient()
+        ..willReturn(status: 500)
+        ..install();
 
       final station = RadioStation.fake(id: 's-2', favorite: true);
       final provider = RadioStationProvider();
@@ -57,14 +61,16 @@ void main() {
       'POSTs the new fields, parses the response and appends to the list',
       () async {
         final http = CapturingClient()
-          ..willReturn(json: {
-            'id': 'new-1',
-            'name': 'Jazz FM',
-            'url': 'https://stream.example.com/jazz',
-            'is_public': true,
-            'description': 'Smooth jazz',
-            'permissions': {'edit': true, 'delete': true},
-          })
+          ..willReturn(
+            json: {
+              'id': 'new-1',
+              'name': 'Jazz FM',
+              'url': 'https://stream.example.com/jazz',
+              'is_public': true,
+              'description': 'Smooth jazz',
+              'permissions': {'edit': true, 'delete': true},
+            },
+          )
           ..install();
 
         final provider = RadioStationProvider();
@@ -95,15 +101,16 @@ void main() {
       },
     );
 
-    test('omits description from the body when it is null or empty',
-        () async {
+    test('omits description from the body when it is null or empty', () async {
       final http = CapturingClient()
-        ..willReturn(json: {
-          'id': 'new-2',
-          'name': 'No Desc FM',
-          'url': 'https://stream.example.com/x',
-          'is_public': false,
-        })
+        ..willReturn(
+          json: {
+            'id': 'new-2',
+            'name': 'No Desc FM',
+            'url': 'https://stream.example.com/x',
+            'is_public': false,
+          },
+        )
         ..install();
 
       await RadioStationProvider().create(
@@ -182,12 +189,14 @@ void main() {
         final provider = RadioStationProvider();
         // Seed the list via create() — the provider doesn't expose a
         // public way to inject a station otherwise.
-        http.willReturn(json: {
-          'id': 's-5',
-          'name': 'Stationy',
-          'url': 'https://stream/',
-          'is_public': false,
-        });
+        http.willReturn(
+          json: {
+            'id': 's-5',
+            'name': 'Stationy',
+            'url': 'https://stream/',
+            'is_public': false,
+          },
+        );
         final station = await provider.create(
           name: 'Stationy',
           url: 'https://stream/',

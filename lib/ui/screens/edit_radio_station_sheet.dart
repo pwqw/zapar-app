@@ -10,8 +10,7 @@ Future<void> showEditRadioStationDialog(
 }) async {
   final nameController = TextEditingController(text: station.name);
   final urlController = TextEditingController(text: station.url);
-  final descController =
-      TextEditingController(text: station.description ?? '');
+  final descController = TextEditingController(text: station.description ?? '');
   var isPublic = station.isPublic;
   final stationProvider = context.read<RadioStationProvider>();
   final radioPlayer = context.read<RadioPlayerProvider>();

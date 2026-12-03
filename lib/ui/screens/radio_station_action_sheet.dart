@@ -14,7 +14,7 @@ class RadioStationActionSheet extends StatelessWidget {
   final RadioStation station;
 
   const RadioStationActionSheet({Key? key, required this.station})
-      : super(key: key);
+    : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -78,9 +78,11 @@ class RadioStationActionSheet extends StatelessWidget {
                             label: station.favorite
                                 ? 'Undo Favorite'
                                 : 'Favorite',
-                            icon: Icon(station.favorite
-                                ? CupertinoIcons.star_fill
-                                : CupertinoIcons.star),
+                            icon: Icon(
+                              station.favorite
+                                  ? CupertinoIcons.star_fill
+                                  : CupertinoIcons.star,
+                            ),
                             onTap: () {
                               Navigator.pop(context);
                               // toggleFavorite rethrows on failure (after
@@ -101,22 +103,23 @@ class RadioStationActionSheet extends StatelessWidget {
                           builder: (_, radioPlayer, __) {
                             final isCurrent =
                                 radioPlayer.currentStation?.id == station.id;
-                            final isStopButton = isCurrent &&
+                            final isStopButton =
+                                isCurrent &&
                                 (radioPlayer.playing || radioPlayer.loading);
 
                             return PlayableQuickAction(
                               label: isStopButton ? 'Stop' : 'Play',
-                              icon: Icon(isStopButton
-                                  ? CupertinoIcons.stop_fill
-                                  : CupertinoIcons.play_fill),
+                              icon: Icon(
+                                isStopButton
+                                    ? CupertinoIcons.stop_fill
+                                    : CupertinoIcons.play_fill,
+                              ),
                               onTap: () {
                                 Navigator.pop(context);
                                 if (isStopButton) {
                                   radioPlayer.stop().catchError((_) {});
                                 } else {
-                                  radioPlayer
-                                      .play(station)
-                                      .catchError((_) {});
+                                  radioPlayer.play(station).catchError((_) {});
                                 }
                               },
                             );
@@ -188,21 +191,18 @@ class _Thumbnail extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     Widget fallback() => Container(
-          width: dimension,
-          height: dimension,
-          color: Colors.white12,
-          child: Icon(
-            CupertinoIcons.antenna_radiowaves_left_right,
-            size: dimension * 0.4,
-            color: Colors.white54,
-          ),
-        );
+      width: dimension,
+      height: dimension,
+      color: Colors.white12,
+      child: Icon(
+        CupertinoIcons.antenna_radiowaves_left_right,
+        size: dimension * 0.4,
+        color: Colors.white54,
+      ),
+    );
 
     return ClipSmoothRect(
-      radius: SmoothBorderRadius(
-        cornerRadius: 24,
-        cornerSmoothing: .8,
-      ),
+      radius: SmoothBorderRadius(cornerRadius: 24, cornerSmoothing: .8),
       child: SizedBox(
         width: dimension,
         height: dimension,

@@ -26,13 +26,8 @@ import 'package:mockito/mockito.dart' as _i1;
 // ignore_for_file: subtype_of_sealed_class
 
 class _FakeRadioStation_0 extends _i1.SmartFake implements _i2.RadioStation {
-  _FakeRadioStation_0(
-    Object parent,
-    Invocation parentInvocation,
-  ) : super(
-          parent,
-          parentInvocation,
-        );
+  _FakeRadioStation_0(Object parent, Invocation parentInvocation)
+    : super(parent, parentInvocation);
 }
 
 /// A class which mocks [RadioStationProvider].
@@ -45,26 +40,26 @@ class MockRadioStationProvider extends _i1.Mock
   }
 
   @override
-  List<_i2.RadioStation> get stations => (super.noSuchMethod(
-        Invocation.getter(#stations),
-        returnValue: <_i2.RadioStation>[],
-      ) as List<_i2.RadioStation>);
+  List<_i2.RadioStation> get stations =>
+      (super.noSuchMethod(
+            Invocation.getter(#stations),
+            returnValue: <_i2.RadioStation>[],
+          )
+          as List<_i2.RadioStation>);
 
   @override
-  bool get hasListeners => (super.noSuchMethod(
-        Invocation.getter(#hasListeners),
-        returnValue: false,
-      ) as bool);
+  bool get hasListeners =>
+      (super.noSuchMethod(Invocation.getter(#hasListeners), returnValue: false)
+          as bool);
 
   @override
-  _i4.Future<void> fetchAll() => (super.noSuchMethod(
-        Invocation.method(
-          #fetchAll,
-          [],
-        ),
-        returnValue: _i4.Future<void>.value(),
-        returnValueForMissingStub: _i4.Future<void>.value(),
-      ) as _i4.Future<void>);
+  _i4.Future<void> fetchAll() =>
+      (super.noSuchMethod(
+            Invocation.method(#fetchAll, []),
+            returnValue: _i4.Future<void>.value(),
+            returnValueForMissingStub: _i4.Future<void>.value(),
+          )
+          as _i4.Future<void>);
 
   @override
   _i4.Future<_i2.RadioStation> create({
@@ -74,30 +69,25 @@ class MockRadioStationProvider extends _i1.Mock
     bool? isPublic = false,
   }) =>
       (super.noSuchMethod(
-        Invocation.method(
-          #create,
-          [],
-          {
-            #name: name,
-            #url: url,
-            #description: description,
-            #isPublic: isPublic,
-          },
-        ),
-        returnValue: _i4.Future<_i2.RadioStation>.value(_FakeRadioStation_0(
-          this,
-          Invocation.method(
-            #create,
-            [],
-            {
+            Invocation.method(#create, [], {
               #name: name,
               #url: url,
               #description: description,
               #isPublic: isPublic,
-            },
-          ),
-        )),
-      ) as _i4.Future<_i2.RadioStation>);
+            }),
+            returnValue: _i4.Future<_i2.RadioStation>.value(
+              _FakeRadioStation_0(
+                this,
+                Invocation.method(#create, [], {
+                  #name: name,
+                  #url: url,
+                  #description: description,
+                  #isPublic: isPublic,
+                }),
+              ),
+            ),
+          )
+          as _i4.Future<_i2.RadioStation>);
 
   @override
   _i4.Future<void> update(
@@ -108,105 +98,84 @@ class MockRadioStationProvider extends _i1.Mock
     bool? isPublic = false,
   }) =>
       (super.noSuchMethod(
-        Invocation.method(
-          #update,
-          [station],
-          {
-            #name: name,
-            #url: url,
-            #description: description,
-            #isPublic: isPublic,
-          },
-        ),
-        returnValue: _i4.Future<void>.value(),
-        returnValueForMissingStub: _i4.Future<void>.value(),
-      ) as _i4.Future<void>);
+            Invocation.method(
+              #update,
+              [station],
+              {
+                #name: name,
+                #url: url,
+                #description: description,
+                #isPublic: isPublic,
+              },
+            ),
+            returnValue: _i4.Future<void>.value(),
+            returnValueForMissingStub: _i4.Future<void>.value(),
+          )
+          as _i4.Future<void>);
 
   @override
-  _i4.Future<void> remove(_i2.RadioStation? station) => (super.noSuchMethod(
-        Invocation.method(
-          #remove,
-          [station],
-        ),
-        returnValue: _i4.Future<void>.value(),
-        returnValueForMissingStub: _i4.Future<void>.value(),
-      ) as _i4.Future<void>);
+  _i4.Future<void> remove(_i2.RadioStation? station) =>
+      (super.noSuchMethod(
+            Invocation.method(#remove, [station]),
+            returnValue: _i4.Future<void>.value(),
+            returnValueForMissingStub: _i4.Future<void>.value(),
+          )
+          as _i4.Future<void>);
 
   @override
   _i4.Future<void> toggleFavorite(_i2.RadioStation? station) =>
       (super.noSuchMethod(
-        Invocation.method(
-          #toggleFavorite,
-          [station],
-        ),
-        returnValue: _i4.Future<void>.value(),
-        returnValueForMissingStub: _i4.Future<void>.value(),
-      ) as _i4.Future<void>);
+            Invocation.method(#toggleFavorite, [station]),
+            returnValue: _i4.Future<void>.value(),
+            returnValueForMissingStub: _i4.Future<void>.value(),
+          )
+          as _i4.Future<void>);
 
   @override
   _i4.Future<Map<String, dynamic>> getNowPlaying(_i2.RadioStation? station) =>
       (super.noSuchMethod(
-        Invocation.method(
-          #getNowPlaying,
-          [station],
-        ),
-        returnValue:
-            _i4.Future<Map<String, dynamic>>.value(<String, dynamic>{}),
-      ) as _i4.Future<Map<String, dynamic>>);
+            Invocation.method(#getNowPlaying, [station]),
+            returnValue: _i4.Future<Map<String, dynamic>>.value(
+              <String, dynamic>{},
+            ),
+          )
+          as _i4.Future<Map<String, dynamic>>);
 
   @override
   void addListener(_i5.VoidCallback? listener) => super.noSuchMethod(
-        Invocation.method(
-          #addListener,
-          [listener],
-        ),
-        returnValueForMissingStub: null,
-      );
+    Invocation.method(#addListener, [listener]),
+    returnValueForMissingStub: null,
+  );
 
   @override
   void removeListener(_i5.VoidCallback? listener) => super.noSuchMethod(
-        Invocation.method(
-          #removeListener,
-          [listener],
-        ),
-        returnValueForMissingStub: null,
-      );
+    Invocation.method(#removeListener, [listener]),
+    returnValueForMissingStub: null,
+  );
 
   @override
   void dispose() => super.noSuchMethod(
-        Invocation.method(
-          #dispose,
-          [],
-        ),
-        returnValueForMissingStub: null,
-      );
+    Invocation.method(#dispose, []),
+    returnValueForMissingStub: null,
+  );
 
   @override
   void notifyListeners() => super.noSuchMethod(
-        Invocation.method(
-          #notifyListeners,
-          [],
-        ),
-        returnValueForMissingStub: null,
-      );
+    Invocation.method(#notifyListeners, []),
+    returnValueForMissingStub: null,
+  );
 
   @override
   void unsubscribeAll() => super.noSuchMethod(
-        Invocation.method(
-          #unsubscribeAll,
-          [],
-        ),
-        returnValueForMissingStub: null,
-      );
+    Invocation.method(#unsubscribeAll, []),
+    returnValueForMissingStub: null,
+  );
 
   @override
   void subscribe(_i4.StreamSubscription<dynamic>? sub) => super.noSuchMethod(
-        Invocation.method(
-          #subscribe,
-          [sub],
-        ),
-        returnValueForMissingStub: null,
-      );
+    Invocation.method(#subscribe, [sub]),
+    returnValueForMissingStub: null,
+  );
 }
 
 /// A class which mocks [RadioPlayerProvider].
@@ -219,101 +188,79 @@ class MockRadioPlayerProvider extends _i1.Mock
   }
 
   @override
-  bool get playing => (super.noSuchMethod(
-        Invocation.getter(#playing),
-        returnValue: false,
-      ) as bool);
+  bool get playing =>
+      (super.noSuchMethod(Invocation.getter(#playing), returnValue: false)
+          as bool);
 
   @override
-  bool get loading => (super.noSuchMethod(
-        Invocation.getter(#loading),
-        returnValue: false,
-      ) as bool);
+  bool get loading =>
+      (super.noSuchMethod(Invocation.getter(#loading), returnValue: false)
+          as bool);
 
   @override
-  bool get active => (super.noSuchMethod(
-        Invocation.getter(#active),
-        returnValue: false,
-      ) as bool);
+  bool get active =>
+      (super.noSuchMethod(Invocation.getter(#active), returnValue: false)
+          as bool);
 
   @override
-  bool get hasListeners => (super.noSuchMethod(
-        Invocation.getter(#hasListeners),
-        returnValue: false,
-      ) as bool);
+  bool get hasListeners =>
+      (super.noSuchMethod(Invocation.getter(#hasListeners), returnValue: false)
+          as bool);
 
   @override
-  _i4.Future<void> play(_i2.RadioStation? station) => (super.noSuchMethod(
-        Invocation.method(
-          #play,
-          [station],
-        ),
-        returnValue: _i4.Future<void>.value(),
-        returnValueForMissingStub: _i4.Future<void>.value(),
-      ) as _i4.Future<void>);
+  _i4.Future<void> play(_i2.RadioStation? station) =>
+      (super.noSuchMethod(
+            Invocation.method(#play, [station]),
+            returnValue: _i4.Future<void>.value(),
+            returnValueForMissingStub: _i4.Future<void>.value(),
+          )
+          as _i4.Future<void>);
 
   @override
-  _i4.Future<void> stop() => (super.noSuchMethod(
-        Invocation.method(
-          #stop,
-          [],
-        ),
-        returnValue: _i4.Future<void>.value(),
-        returnValueForMissingStub: _i4.Future<void>.value(),
-      ) as _i4.Future<void>);
+  _i4.Future<void> stop() =>
+      (super.noSuchMethod(
+            Invocation.method(#stop, []),
+            returnValue: _i4.Future<void>.value(),
+            returnValueForMissingStub: _i4.Future<void>.value(),
+          )
+          as _i4.Future<void>);
 
   @override
-  _i4.Future<void> togglePlayPause() => (super.noSuchMethod(
-        Invocation.method(
-          #togglePlayPause,
-          [],
-        ),
-        returnValue: _i4.Future<void>.value(),
-        returnValueForMissingStub: _i4.Future<void>.value(),
-      ) as _i4.Future<void>);
+  _i4.Future<void> togglePlayPause() =>
+      (super.noSuchMethod(
+            Invocation.method(#togglePlayPause, []),
+            returnValue: _i4.Future<void>.value(),
+            returnValueForMissingStub: _i4.Future<void>.value(),
+          )
+          as _i4.Future<void>);
 
   @override
   void refreshMediaItem() => super.noSuchMethod(
-        Invocation.method(
-          #refreshMediaItem,
-          [],
-        ),
-        returnValueForMissingStub: null,
-      );
+    Invocation.method(#refreshMediaItem, []),
+    returnValueForMissingStub: null,
+  );
 
   @override
   void dispose() => super.noSuchMethod(
-        Invocation.method(
-          #dispose,
-          [],
-        ),
-        returnValueForMissingStub: null,
-      );
+    Invocation.method(#dispose, []),
+    returnValueForMissingStub: null,
+  );
 
   @override
   void addListener(_i5.VoidCallback? listener) => super.noSuchMethod(
-        Invocation.method(
-          #addListener,
-          [listener],
-        ),
-        returnValueForMissingStub: null,
-      );
+    Invocation.method(#addListener, [listener]),
+    returnValueForMissingStub: null,
+  );
 
   @override
   void removeListener(_i5.VoidCallback? listener) => super.noSuchMethod(
-        Invocation.method(
-          #removeListener,
-          [listener],
-        ),
-        returnValueForMissingStub: null,
-      );
+    Invocation.method(#removeListener, [listener]),
+    returnValueForMissingStub: null,
+  );
 
   @override
   void notifyListeners() => super.noSuchMethod(
-        Invocation.method(
-          #notifyListeners,
-          [],
-        ),
-        returnValueForMissingStub: null,
-      );
+    Invocation.method(#notifyListeners, []),
+    returnValueForMissingStub: null,
+  );
 }

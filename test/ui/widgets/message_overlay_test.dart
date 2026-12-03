@@ -79,12 +79,10 @@ void main() {
     await _drainTimers(tester);
   });
 
-  testWidgets('uses horizontal layout with icon on the left',
-      (WidgetTester tester) async {
-    await _mount(
-      tester,
-      overlay: MessageOverlay(caption: 'Queued'),
-    );
+  testWidgets('uses horizontal layout with icon on the left', (
+    WidgetTester tester,
+  ) async {
+    await _mount(tester, overlay: MessageOverlay(caption: 'Queued'));
 
     final row = tester.widget<Row>(find.byType(Row).first);
     expect(row.children.first, isA<Icon>());
@@ -92,10 +90,7 @@ void main() {
   });
 
   testWidgets('is positioned near the bottom', (WidgetTester tester) async {
-    await _mount(
-      tester,
-      overlay: MessageOverlay(caption: 'Queued'),
-    );
+    await _mount(tester, overlay: MessageOverlay(caption: 'Queued'));
 
     final align = tester.widget<Align>(find.byType(Align));
     expect(align.alignment, Alignment.bottomCenter);

@@ -42,9 +42,9 @@ class RadioPlayerProvider with ChangeNotifier {
       notifyListeners();
     });
 
-    _processingSubscription =
-        _player.processingStateStream.listen((state) {
-      _loading = state == ProcessingState.loading ||
+    _processingSubscription = _player.processingStateStream.listen((state) {
+      _loading =
+          state == ProcessingState.loading ||
           state == ProcessingState.buffering;
       if (active && audioHandler.isRadioMode) {
         audioHandler.updateRadioPlaybackState(
@@ -62,8 +62,7 @@ class RadioPlayerProvider with ChangeNotifier {
     });
 
     // When queue playback starts, stop radio
-    _queuePlaybackSubscription =
-        audioHandler.playbackState.listen((state) {
+    _queuePlaybackSubscription = audioHandler.playbackState.listen((state) {
       if (state.playing && active && !audioHandler.isRadioMode) {
         stop();
       }
@@ -147,10 +146,9 @@ class RadioPlayerProvider with ChangeNotifier {
     final station = _currentStation;
     if (station == null) return;
 
-    audioHandler.mediaItem.add(mediaItemForStation(
-      station,
-      streamTitle: _streamTitle,
-    ));
+    audioHandler.mediaItem.add(
+      mediaItemForStation(station, streamTitle: _streamTitle),
+    );
   }
 
   void _startNowPlayingPolling(RadioStation station) {
@@ -168,18 +166,18 @@ class RadioPlayerProvider with ChangeNotifier {
 
   Future<void> _fetchNowPlaying(RadioStation station) async {
     try {
-      final response =
-          await api.get('radio/stations/${station.id}/now-playing');
+      final response = await api.get(
+        'radio/stations/${station.id}/now-playing',
+      );
       final title = response?['stream_title'] as String?;
 
       if (!active || _currentStation?.id != station.id) return;
 
       if (title != _streamTitle) {
         _streamTitle = title;
-        audioHandler.mediaItem.add(mediaItemForStation(
-          station,
-          streamTitle: title,
-        ));
+        audioHandler.mediaItem.add(
+          mediaItemForStation(station, streamTitle: title),
+        );
         notifyListeners();
       }
     } catch (e) {

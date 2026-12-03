@@ -27,36 +27,32 @@ void main() {
     interactionProviderMock = MockInteractionProvider();
     playableProviderMock = MockPlayableProvider();
     downloadProviderMock = MockDownloadProvider();
-    when(playableProviderMock.syncWithVault(any))
-        .thenAnswer((invocation) => invocation.positionalArguments.first);
+    when(
+      playableProviderMock.syncWithVault(any),
+    ).thenAnswer((invocation) => invocation.positionalArguments.first);
     setUpApiTest();
   });
 
   tearDown(tearDownApiTest);
 
   FavoriteProvider _favoriteProvider() => FavoriteProvider(
-        playableProvider: playableProviderMock,
-        downloadProvider: downloadProviderMock,
-      );
+    playableProvider: playableProviderMock,
+    downloadProvider: downloadProviderMock,
+  );
 
   Widget _button(Song song, FavoriteProvider favoriteProvider) => MultiProvider(
-        providers: [
-          ChangeNotifierProvider<InteractionProvider>.value(
-            value: interactionProviderMock,
-          ),
-          ChangeNotifierProvider<FavoriteProvider>.value(
-            value: favoriteProvider,
-          ),
-        ],
-        child: FavoriteButton(song: song, inactiveColor: Colors.white54),
-      );
+    providers: [
+      ChangeNotifierProvider<InteractionProvider>.value(
+        value: interactionProviderMock,
+      ),
+      ChangeNotifierProvider<FavoriteProvider>.value(value: favoriteProvider),
+    ],
+    child: FavoriteButton(song: song, inactiveColor: Colors.white54),
+  );
 
-  testWidgets('shows a hollow star when the song is not liked',
-      (tester) async {
+  testWidgets('shows a hollow star when the song is not liked', (tester) async {
     final song = Song.fake(liked: false);
-    await tester.pumpAppWidget(
-      _button(song, _favoriteProvider()),
-    );
+    await tester.pumpAppWidget(_button(song, _favoriteProvider()));
 
     expect(find.byIcon(CupertinoIcons.star), findsOneWidget);
     expect(find.byIcon(CupertinoIcons.star_fill), findsNothing);
@@ -64,45 +60,42 @@ void main() {
 
   testWidgets('shows a filled star when the song is liked', (tester) async {
     final song = Song.fake(liked: true);
-    await tester.pumpAppWidget(
-      _button(song, _favoriteProvider()),
-    );
+    await tester.pumpAppWidget(_button(song, _favoriteProvider()));
 
     expect(find.byIcon(CupertinoIcons.star_fill), findsOneWidget);
     expect(find.byIcon(CupertinoIcons.star), findsNothing);
   });
 
-  testWidgets('tapping delegates to InteractionProvider.toggleLike',
-      (tester) async {
+  testWidgets('tapping delegates to InteractionProvider.toggleLike', (
+    tester,
+  ) async {
     final song = Song.fake(liked: false);
-    when(interactionProviderMock.toggleLike(song: song))
-        .thenAnswer((_) async {});
+    when(
+      interactionProviderMock.toggleLike(song: song),
+    ).thenAnswer((_) async {});
 
-    await tester.pumpAppWidget(
-      _button(song, _favoriteProvider()),
-    );
+    await tester.pumpAppWidget(_button(song, _favoriteProvider()));
     await tester.tap(find.byType(IconButton));
     await tester.pump();
 
     verify(interactionProviderMock.toggleLike(song: song)).called(1);
   });
 
-  testWidgets(
-    'reacts to a like toggled elsewhere via FavoriteProvider',
-    (tester) async {
-      final song = Song.fake(liked: false);
-      final favoriteProvider = _favoriteProvider();
-      final capturingClient = CapturingClient()..willReturn(json: {});
-      capturingClient.install();
+  testWidgets('reacts to a like toggled elsewhere via FavoriteProvider', (
+    tester,
+  ) async {
+    final song = Song.fake(liked: false);
+    final favoriteProvider = _favoriteProvider();
+    final capturingClient = CapturingClient()..willReturn(json: {});
+    capturingClient.install();
 
-      await tester.pumpAppWidget(_button(song, favoriteProvider));
-      expect(find.byIcon(CupertinoIcons.star), findsOneWidget);
+    await tester.pumpAppWidget(_button(song, favoriteProvider));
+    expect(find.byIcon(CupertinoIcons.star), findsOneWidget);
 
-      await favoriteProvider.toggleOne(playable: song);
-      await tester.pump();
+    await favoriteProvider.toggleOne(playable: song);
+    await tester.pump();
 
-      expect(find.byIcon(CupertinoIcons.star_fill), findsOneWidget);
-      expect(find.byIcon(CupertinoIcons.star), findsNothing);
-    },
-  );
+    expect(find.byIcon(CupertinoIcons.star_fill), findsOneWidget);
+    expect(find.byIcon(CupertinoIcons.star), findsNothing);
+  });
 }

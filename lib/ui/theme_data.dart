@@ -1,7 +1,6 @@
-import 'dart:io';
-
 import 'package:app/constants/constants.dart';
 import 'package:app/utils/full_width_slider_track_shape.dart';
+import 'package:app/utils/platform_compat.dart';
 import 'package:figma_squircle/figma_squircle.dart';
 import 'package:flutter/material.dart';
 
@@ -20,12 +19,10 @@ ThemeData themeData(BuildContext context) {
       dividerColor: Colors.white12,
     ),
     scaffoldBackgroundColor: Colors.transparent,
-    colorScheme: ColorScheme.dark(
-      surface: AppColors.background,
-    ),
+    colorScheme: ColorScheme.dark(surface: AppColors.background),
     bottomSheetTheme: BottomSheetThemeData(
       backgroundColor: AppColors.black.withOpacity(.3),
-      shape: Platform.isIOS
+      shape: isIOSPlatform
           ? SmoothRectangleBorder(
               borderRadius: SmoothBorderRadius(
                 cornerRadius: 32,
@@ -41,10 +38,7 @@ ThemeData themeData(BuildContext context) {
       elevation: 0,
       color: const Color(0xFF1B0047),
       shape: SmoothRectangleBorder(
-        borderRadius: SmoothBorderRadius(
-          cornerRadius: 8,
-          cornerSmoothing: .5,
-        ),
+        borderRadius: SmoothBorderRadius(cornerRadius: 8, cornerSmoothing: .5),
       ),
     ),
     sliderTheme: SliderThemeData(
@@ -58,8 +52,7 @@ ThemeData themeData(BuildContext context) {
     ),
 
     /// Text with a color that contrasts with the card and canvas colors.
-    textTheme: Theme.of(context)
-        .textTheme
+    textTheme: Theme.of(context).textTheme
         .copyWith(
           displayLarge: const TextStyle(
             fontWeight: FontWeight.w100,
@@ -93,19 +86,13 @@ ThemeData themeData(BuildContext context) {
             fontWeight: FontWeight.w500,
             fontSize: 14,
           ),
-          bodyLarge: const TextStyle(
-            fontWeight: FontWeight.w400,
-            fontSize: 16,
-          ),
+          bodyLarge: const TextStyle(fontWeight: FontWeight.w400, fontSize: 16),
           bodyMedium: const TextStyle(
             fontWeight: FontWeight.w400,
             fontSize: 14,
             color: Colors.white24,
           ),
-          bodySmall: const TextStyle(
-            fontWeight: FontWeight.w400,
-            fontSize: 12,
-          ),
+          bodySmall: const TextStyle(fontWeight: FontWeight.w400, fontSize: 12),
           labelLarge: const TextStyle(
             fontWeight: FontWeight.w500,
             fontSize: 14,
@@ -115,10 +102,7 @@ ThemeData themeData(BuildContext context) {
             fontSize: 10,
           ),
         )
-        .apply(
-          displayColor: AppColors.text,
-          bodyColor: AppColors.text,
-        ),
+        .apply(displayColor: AppColors.text, bodyColor: AppColors.text),
 
     // The default theme for ElevatedButton widgets.
     elevatedButtonTheme: ElevatedButtonThemeData(
@@ -130,10 +114,7 @@ ThemeData themeData(BuildContext context) {
           ),
         ),
         textStyle: WidgetStateProperty.all(
-          const TextStyle(
-            fontSize: 16.0,
-            fontWeight: FontWeight.w500,
-          ),
+          const TextStyle(fontSize: 16.0, fontWeight: FontWeight.w500),
         ),
         backgroundColor: WidgetStateProperty.all(AppColors.highlight),
         foregroundColor: WidgetStateProperty.all(AppColors.white),
@@ -148,10 +129,7 @@ ThemeData themeData(BuildContext context) {
       style: OutlinedButton.styleFrom(
         foregroundColor: AppColors.text,
         side: const BorderSide(color: Colors.white54),
-        textStyle: const TextStyle(
-          fontSize: 16.0,
-          fontWeight: FontWeight.w500,
-        ),
+        textStyle: const TextStyle(fontSize: 16.0, fontWeight: FontWeight.w500),
         shape: RoundedRectangleBorder(
           borderRadius: AppDimensions.inputBorderRadius,
         ),
@@ -159,34 +137,31 @@ ThemeData themeData(BuildContext context) {
       ),
     ),
     inputDecorationTheme: Theme.of(context).inputDecorationTheme.copyWith(
-          labelStyle: const TextStyle(color: Colors.white70),
-          hintStyle: const TextStyle(color: Colors.white24),
-          contentPadding: AppDimensions.inputPadding,
-          enabledBorder: OutlineInputBorder(
-            borderSide: const BorderSide(color: Colors.transparent),
-            borderRadius: AppDimensions.inputBorderRadius,
-          ),
-          fillColor: Colors.white12,
-          filled: true,
-          focusedBorder: OutlineInputBorder(
-            borderSide: const BorderSide(color: Colors.white24),
-            borderRadius: AppDimensions.inputBorderRadius,
-          ),
-          errorBorder: OutlineInputBorder(
-            borderSide: const BorderSide(color: Colors.red),
-            borderRadius: AppDimensions.inputBorderRadius,
-          ),
-          focusedErrorBorder: OutlineInputBorder(
-            borderSide: const BorderSide(color: Colors.red),
-            borderRadius: AppDimensions.inputBorderRadius,
-          ),
-        ),
+      labelStyle: const TextStyle(color: Colors.white70),
+      hintStyle: const TextStyle(color: Colors.white24),
+      contentPadding: AppDimensions.inputPadding,
+      enabledBorder: OutlineInputBorder(
+        borderSide: const BorderSide(color: Colors.transparent),
+        borderRadius: AppDimensions.inputBorderRadius,
+      ),
+      fillColor: Colors.white12,
+      filled: true,
+      focusedBorder: OutlineInputBorder(
+        borderSide: const BorderSide(color: Colors.white24),
+        borderRadius: AppDimensions.inputBorderRadius,
+      ),
+      errorBorder: OutlineInputBorder(
+        borderSide: const BorderSide(color: Colors.red),
+        borderRadius: AppDimensions.inputBorderRadius,
+      ),
+      focusedErrorBorder: OutlineInputBorder(
+        borderSide: const BorderSide(color: Colors.red),
+        borderRadius: AppDimensions.inputBorderRadius,
+      ),
+    ),
     textButtonTheme: TextButtonThemeData(
       style: TextButton.styleFrom(
-        textStyle: const TextStyle(
-          fontSize: 16.0,
-          fontWeight: FontWeight.w500,
-        ),
+        textStyle: const TextStyle(fontSize: 16.0, fontWeight: FontWeight.w500),
         foregroundColor: AppColors.highlight,
         shape: RoundedRectangleBorder(
           borderRadius: AppDimensions.inputBorderRadius,
