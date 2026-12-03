@@ -91,5 +91,49 @@
   "consentAccepted": "Thanks. You can keep using Zapar.",
   "@consentAccepted": {
     "description": "Confirmation shown after the consent acceptance succeeds."
+  },
+  "anonymousButton": "Listen without an account",
+  "@anonymousButton": {
+    "description": "Button on the login screen that starts an account-less session."
+  },
+  "anonymousTitle": "Listen without an account",
+  "@anonymousTitle": {
+    "description": "Title of the anonymous session dialog and its error dialog."
+  },
+  "anonymousIntro": "You can listen without creating an account. Downloads, favorites, playlists and profile changes stay blocked until you sign in.",
+  "@anonymousIntro": {
+    "description": "Explanation shown in the anonymous session dialog."
+  },
+  "anonymousTerms": "I accept the Terms of Service",
+  "@anonymousTerms": {
+    "description": "Checkbox label for the terms of service in the anonymous dialog."
+  },
+  "anonymousPrivacy": "I accept the Privacy Policy",
+  "@anonymousPrivacy": {
+    "description": "Checkbox label for the privacy policy in the anonymous dialog."
+  },
+  "anonymousContinue": "Continue",
+  "@anonymousContinue": {
+    "description": "Button that creates the anonymous session after both checkboxes are checked."
+  },
+  "anonymousCancel": "Cancel",
+  "@anonymousCancel": {
+    "description": "Button that closes the anonymous session dialog without creating a session."
+  },
+  "anonymousError": "We couldn't start the session. Check your connection and try again.",
+  "@anonymousError": {
+    "description": "Error dialog shown when the anonymous session request fails."
+  },
+  "anonymousSessionExpired": "Your listening session expired. Sign in to keep listening.",
+  "@anonymousSessionExpired": {
+    "description": "Notice shown on the login screen after the server expires an anonymous session."
+  },
+  "anonymousCreateAccount": "Create account",
+  "@anonymousCreateAccount": {
+    "description": "Profile menu entry that opens the login screen for an anonymous session."
+  },
+  "anonymousLinksUnavailable": "This document is not available yet.",
+  "@anonymousLinksUnavailable": {
+    "description": "Warning shown when a legal document link is missing or invalid in the anonymous dialog."
   }
 }
