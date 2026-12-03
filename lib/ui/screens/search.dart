@@ -1,4 +1,5 @@
 import 'package:app/constants/constants.dart';
+import 'package:app/l10n/generated/app_localizations.dart';
 import 'package:app/main.dart';
 import 'package:app/mixins/stream_subscriber.dart';
 import 'package:app/models/models.dart';
@@ -86,9 +87,12 @@ class _SearchScreenState extends State<SearchScreen> with StreamSubscriber {
   );
 
   Widget get noResults {
-    return const Padding(
-      padding: EdgeInsets.only(left: AppDimensions.hPadding),
-      child: Text('None found.', style: TextStyle(color: Colors.white54)),
+    return Padding(
+      padding: const EdgeInsets.only(left: AppDimensions.hPadding),
+      child: Text(
+        AppLocalizations.of(context).searchNoneFound,
+        style: const TextStyle(color: Colors.white54),
+      ),
     );
   }
 
@@ -111,7 +115,7 @@ class _SearchScreenState extends State<SearchScreen> with StreamSubscriber {
                 color: Colors.white10,
                 borderRadius: AppDimensions.inputBorderRadius,
               ),
-              placeholder: 'Search your library',
+              placeholder: AppLocalizations.of(context).searchPlaceholder,
               onChanged: _search,
               onSuffixTap: _resetSearch,
             ),
@@ -127,7 +131,7 @@ class _SearchScreenState extends State<SearchScreen> with StreamSubscriber {
                   _focusNode.unfocus();
                 },
                 child: Text(
-                  'Cancel',
+                  AppLocalizations.of(context).commonCancel,
                   style: TextStyle(
                     color: AppColors.white.withValues(alpha: .7),
                   ),
@@ -163,7 +167,9 @@ class _SearchScreenState extends State<SearchScreen> with StreamSubscriber {
                           padding: const EdgeInsets.only(
                             left: AppDimensions.hPadding,
                           ),
-                          child: const Heading5(text: 'Albums'),
+                          child: Heading5(
+                            text: AppLocalizations.of(context).libraryAlbums,
+                          ),
                         ),
                         if (_albums.isEmpty)
                           noResults
@@ -178,7 +184,9 @@ class _SearchScreenState extends State<SearchScreen> with StreamSubscriber {
                           padding: const EdgeInsets.only(
                             left: AppDimensions.hPadding,
                           ),
-                          child: const Heading5(text: 'Artists'),
+                          child: Heading5(
+                            text: AppLocalizations.of(context).libraryArtists,
+                          ),
                         ),
                         if (_artists.isEmpty)
                           noResults
@@ -194,7 +202,11 @@ class _SearchScreenState extends State<SearchScreen> with StreamSubscriber {
                             padding: const EdgeInsets.only(
                               left: AppDimensions.hPadding,
                             ),
-                            child: const Heading5(text: 'Podcasts'),
+                            child: Heading5(
+                              text: AppLocalizations.of(
+                                context,
+                              ).libraryPodcasts,
+                            ),
                           ),
                           if (_podcasts.isEmpty)
                             noResults
@@ -211,7 +223,11 @@ class _SearchScreenState extends State<SearchScreen> with StreamSubscriber {
                             padding: const EdgeInsets.only(
                               left: AppDimensions.hPadding,
                             ),
-                            child: const Heading5(text: 'Radio Stations'),
+                            child: Heading5(
+                              text: AppLocalizations.of(
+                                context,
+                              ).searchRadioStations,
+                            ),
                           ),
                           if (_radioStations.isEmpty)
                             noResults

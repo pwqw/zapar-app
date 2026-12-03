@@ -2,6 +2,7 @@ import 'package:app/app_state.dart';
 import 'package:app/constants/constants.dart';
 import 'package:app/enums.dart';
 import 'package:app/extensions/extensions.dart';
+import 'package:app/l10n/generated/app_localizations.dart';
 import 'package:app/providers/providers.dart';
 import 'package:app/ui/placeholders/placeholders.dart';
 import 'package:app/ui/widgets/widgets.dart';
@@ -51,6 +52,7 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final supportsCustomOrder = Feature.customFavoritesOrder.isSupported();
     var sortConfig = AppState.get(
       'favorites.sort',
@@ -72,27 +74,23 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
               const Icon(CupertinoIcons.star, size: 56.0, color: Colors.grey),
               const SizedBox(height: 16.0),
               Text(
-                'No favorites',
+                l10n.favoritesEmptyTitle,
                 style: Theme.of(context).textTheme.headlineSmall,
               ),
               const SizedBox(height: 16.0),
               RichText(
                 textAlign: TextAlign.center,
-                text: const TextSpan(
-                  style: TextStyle(color: Colors.white54),
+                text: TextSpan(
+                  style: const TextStyle(color: Colors.white54),
                   children: <InlineSpan>[
-                    TextSpan(text: 'Tap the'),
-                    WidgetSpan(
+                    TextSpan(text: l10n.emptyHintTapThe),
+                    const WidgetSpan(
                       child: Padding(
                         padding: EdgeInsets.symmetric(horizontal: 5.0),
                         child: Icon(CupertinoIcons.star_fill, size: 16.0),
                       ),
                     ),
-                    TextSpan(
-                      text:
-                          'icon in a song’s menu to mark it as '
-                          'favorite.',
-                    ),
+                    TextSpan(text: l10n.favoritesEmptyHint),
                   ],
                 ),
               ),
@@ -137,7 +135,7 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
                           ? <Widget>[emptyWidget]
                           : <Widget>[
                               AppBar(
-                                headingText: 'Favorites',
+                                headingText: l10n.libraryFavorites,
                                 backgroundImage: backgroundImageFromPlayables(
                                   provider.playables,
                                 ),

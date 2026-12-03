@@ -1,4 +1,5 @@
 import 'package:app/constants/constants.dart';
+import 'package:app/l10n/generated/app_localizations.dart';
 import 'package:app/main.dart';
 import 'package:app/models/models.dart';
 import 'package:app/ui/widgets/widgets.dart';
@@ -23,6 +24,8 @@ class SliverPlayableList extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+
     return SliverPadding(
       padding: EdgeInsets.only(right: rightPadding),
       sliver: SliverList(
@@ -44,8 +47,8 @@ class SliverPlayableList extends StatelessWidget {
               showOverlay(
                 context,
                 icon: CupertinoIcons.arrow_right_circle_fill,
-                caption: 'Queued',
-                message: 'To be played next.',
+                caption: l10n.commonQueued,
+                message: l10n.commonQueuedNext,
               );
 
               return false;

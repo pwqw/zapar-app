@@ -1,4 +1,5 @@
 import 'package:app/constants/constants.dart';
+import 'package:app/l10n/generated/app_localizations.dart';
 import 'package:app/models/models.dart';
 import 'package:app/providers/genre_provider.dart';
 import 'package:app/router.dart';
@@ -66,7 +67,9 @@ class _GenresScreenState extends State<GenresScreen> {
                   slivers: [
                     CupertinoSliverNavigationBar(
                       backgroundColor: AppColors.staticScreenHeaderBackground,
-                      largeTitle: const LargeTitle(text: 'Genres'),
+                      largeTitle: LargeTitle(
+                        text: AppLocalizations.of(context).libraryGenres,
+                      ),
                     ),
                     SliverList(
                       delegate: SliverChildBuilderDelegate((context, index) {
@@ -96,17 +99,19 @@ class GenreRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+
     return Card(
       child: InkWell(
         onTap: () => router.gotoGenreDetailsScreen(context, genre: genre),
         child: ListTile(
           shape: Border(bottom: Divider.createBorderSide(context)),
           title: Text(
-            genre.name.isEmpty ? 'Unknown Genre' : genre.name,
+            genre.name.isEmpty ? l10n.genresUnknown : genre.name,
             overflow: TextOverflow.ellipsis,
           ),
           subtitle: Text(
-            '${genre.songCount} song${genre.songCount == 1 ? '' : 's'}',
+            l10n.genresSongCount(genre.songCount),
             style: const TextStyle(color: Colors.white54, fontSize: 12),
           ),
           trailing: const Icon(

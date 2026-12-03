@@ -2,6 +2,7 @@ import 'package:app/app_state.dart';
 import 'package:app/constants/constants.dart';
 import 'package:app/enums.dart';
 import 'package:app/extensions/extensions.dart';
+import 'package:app/l10n/generated/app_localizations.dart';
 import 'package:app/mixins/stream_subscriber.dart';
 import 'package:app/providers/providers.dart';
 import 'package:app/ui/widgets/widgets.dart';
@@ -49,6 +50,7 @@ class _DownloadedScreenState extends State<DownloadedScreen>
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     var sortConfig = AppState.get(
       'downloaded.sort',
       PlayableSortConfig(field: 'title', order: SortOrder.asc),
@@ -68,17 +70,17 @@ class _DownloadedScreenState extends State<DownloadedScreen>
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: <Widget>[
                       Text(
-                        'No downloaded songs',
+                        l10n.downloadedEmptyTitle,
                         style: Theme.of(context).textTheme.headlineSmall,
                       ),
                       const SizedBox(height: 16.0),
                       RichText(
                         textAlign: TextAlign.center,
-                        text: const TextSpan(
-                          style: TextStyle(color: Colors.white54),
+                        text: TextSpan(
+                          style: const TextStyle(color: Colors.white54),
                           children: <InlineSpan>[
-                            TextSpan(text: 'Tap the'),
-                            WidgetSpan(
+                            TextSpan(text: l10n.emptyHintTapThe),
+                            const WidgetSpan(
                               child: Padding(
                                 padding: EdgeInsets.symmetric(horizontal: 5.0),
                                 child: Icon(
@@ -87,11 +89,7 @@ class _DownloadedScreenState extends State<DownloadedScreen>
                                 ),
                               ),
                             ),
-                            TextSpan(
-                              text:
-                                  'icon next to a song to download it for '
-                                  'offline playback.',
-                            ),
+                            TextSpan(text: l10n.downloadedEmptyHint),
                           ],
                         ),
                       ),
@@ -99,7 +97,7 @@ class _DownloadedScreenState extends State<DownloadedScreen>
                         const SizedBox(height: 16.0),
                         ElevatedButton(
                           onPressed: () => Navigator.pop(context),
-                          child: Text('Go back'),
+                          child: Text(l10n.commonGoBack),
                         ),
                       ],
                     ],
@@ -116,7 +114,7 @@ class _DownloadedScreenState extends State<DownloadedScreen>
               controller: _scrollController,
               slivers: <Widget>[
                 AppBar(
-                  headingText: 'Downloaded',
+                  headingText: l10n.libraryDownloaded,
                   backgroundImage: backgroundImageFromPlayables(
                     provider.playables,
                   ),

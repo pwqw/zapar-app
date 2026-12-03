@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:app/app_state.dart';
 import 'package:app/audio_handler.dart';
+import 'package:app/l10n/generated/app_localizations.dart';
 import 'package:app/main.dart' as app;
 import 'package:app/models/podcast.dart';
 import 'package:app/models/song.dart';
@@ -18,7 +19,6 @@ import 'package:provider/provider.dart';
 import 'package:rxdart/rxdart.dart';
 import 'package:version/version.dart';
 
-import '../../extensions/widget_tester_extension.dart';
 import 'podcast_action_sheet_test.mocks.dart';
 
 @GenerateMocks([KoelAudioHandler, PodcastProvider, PlayableProvider])
@@ -79,6 +79,8 @@ void main() {
           ),
         ],
         child: MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
           home: Builder(
             builder: (context) => Material(
               child: TextButton(

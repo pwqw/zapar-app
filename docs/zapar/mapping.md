@@ -28,7 +28,7 @@ area, and where an upstream conflict belongs.
 
 Layer pages live in `docs/zapar/features/` and are added with their layer. The folder has the base,
 logging, branding, consent, anonymous-session, Google Sign-In, roles/visibility, my-songs,
-welcome-message and radio-direct pages; each later layer adds `NN-<slug>.md`.
+welcome-message, radio-direct and i18n pages; each later layer adds `NN-<slug>.md`.
 
 ## 2. Platform files
 
