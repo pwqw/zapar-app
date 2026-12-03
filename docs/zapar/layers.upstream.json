@@ -67,6 +67,21 @@
       ],
       "requires": [],
       "note": "Crea la identidad, las costuras de plataforma, el build web de desarrollo, CI/CD, guards y el corpus de docs. Es la única excepción declarada a la regla de dependencias: toca archivos de todas las áreas y no es un producto ejecutable por sí sola."
+    },
+    {
+      "index": 1,
+      "ref": "feat/logging",
+      "state": "delivered",
+      "pages": [
+        "docs/zapar/features/01-logging.md"
+      ],
+      "requires": [
+        "app-providers",
+        "api-client",
+        "audio-engine",
+        "l10n"
+      ],
+      "note": "Buffer de logs redactado, integración con API/audio y pantalla accesible por 5 taps en el logo del login."
     }
   ]
 }

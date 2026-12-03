@@ -26,8 +26,8 @@ area, and where an upstream conflict belongs.
 | 11 | `feat/screenshots` | `integration_test/`, journeys, matrix, artifacts. | layer page |
 | 12 | `feat/trust-safety` | Report sheet, explicit label/filter, moderation state. | layer page |
 
-Layer pages live in `docs/zapar/features/` and are added with their layer. The folder currently has
-the base page; each later layer adds `NN-<slug>.md`.
+Layer pages live in `docs/zapar/features/` and are added with their layer. The folder has the base and
+logging pages; each later layer adds `NN-<slug>.md`.
 
 ## 2. Platform files
 
