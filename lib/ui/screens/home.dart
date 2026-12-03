@@ -143,8 +143,10 @@ class _HomeScreenState extends State<HomeScreen> {
         // recently-played section, which the mobile app pins to the top).
         final defaultBlocks = <_HomeBlock>[
           if (op.recentlyAddedAlbums.isNotEmpty)
-            _HomeBlock('recently-added-albums',
-                _albumBlock('Latest Albums', op.recentlyAddedAlbums, seenAlbumIds)),
+            _HomeBlock(
+                'recently-added-albums',
+                _albumBlock(
+                    'Latest Albums', op.recentlyAddedAlbums, seenAlbumIds)),
           if (op.similarSongs.isNotEmpty)
             _HomeBlock('similar-songs',
                 _songBlock('You Might Also Like', op.similarSongs)),
@@ -155,8 +157,10 @@ class _HomeScreenState extends State<HomeScreen> {
             _HomeBlock('most-played-songs',
                 _songBlock('Most Played', op.mostPlayedSongs)),
           if (op.mostPlayedArtists.isNotEmpty)
-            _HomeBlock('most-played-artists',
-                _artistBlock('Top Artists', op.mostPlayedArtists, seenArtistIds)),
+            _HomeBlock(
+                'most-played-artists',
+                _artistBlock(
+                    'Top Artists', op.mostPlayedArtists, seenArtistIds)),
           if (op.recentlyAddedSongs.isNotEmpty)
             _HomeBlock('recently-added-songs',
                 _songBlock('New Songs', op.recentlyAddedSongs)),
@@ -175,8 +179,10 @@ class _HomeScreenState extends State<HomeScreen> {
             _HomeBlock('random-albums',
                 _albumBlock('Random Albums', op.randomAlbums, seenAlbumIds)),
           if (op.randomArtists.isNotEmpty)
-            _HomeBlock('random-artists',
-                _artistBlock('Random Artists', op.randomArtists, seenArtistIds)),
+            _HomeBlock(
+                'random-artists',
+                _artistBlock(
+                    'Random Artists', op.randomArtists, seenArtistIds)),
         ];
 
         final savedOrder =

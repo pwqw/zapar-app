@@ -168,7 +168,6 @@ class _RadioStationsScreenState extends State<RadioStationsScreen> {
       }
     }
   }
-
 }
 
 class _RadioStationRow extends StatefulWidget {
@@ -224,7 +223,7 @@ class _RadioStationRowState extends State<_RadioStationRow> {
                       Container(
                         width: 40,
                         height: 40,
-                        color: const Color(0xFF410928).withOpacity(.7),
+                        color: const Color(0xFF410928).withValues(alpha: .7),
                       ),
                       if (radioPlayer.loading || radioPlayer.playing)
                         Center(
@@ -246,14 +245,14 @@ class _RadioStationRowState extends State<_RadioStationRow> {
                   ? const TextStyle(color: AppColors.highlight)
                   : null,
             ),
-            subtitle: station.description != null &&
-                    station.description!.isNotEmpty
-                ? Text(
-                    station.description!,
-                    overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(color: Colors.white60),
-                  )
-                : null,
+            subtitle:
+                station.description != null && station.description!.isNotEmpty
+                    ? Text(
+                        station.description!,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(color: Colors.white60),
+                      )
+                    : null,
             trailing: Icon(
               CupertinoIcons.antenna_radiowaves_left_right,
               size: 16,

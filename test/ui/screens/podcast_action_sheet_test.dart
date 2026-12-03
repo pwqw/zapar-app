@@ -46,8 +46,7 @@ void main() {
       shuffle: anyNamed('shuffle'),
       autoPlay: anyNamed('autoPlay'),
     )).thenAnswer((_) async {});
-    when(audioHandlerMock.maybeQueueAndPlay(any))
-        .thenAnswer((_) async {});
+    when(audioHandlerMock.maybeQueueAndPlay(any)).thenAnswer((_) async {});
 
     app.audioHandler = audioHandlerMock;
   });
@@ -512,8 +511,7 @@ void main() {
         await tester.tap(find.text('Unsubscribe'));
         await tester.pumpAndSettle();
 
-        await tester
-            .tap(find.widgetWithText(CupertinoDialogAction, 'Cancel'));
+        await tester.tap(find.widgetWithText(CupertinoDialogAction, 'Cancel'));
         await tester.pumpAndSettle();
 
         verifyNever(podcastProviderMock.unsubscribePodcast(any));

@@ -1,5 +1,4 @@
 import 'dart:convert';
-import 'dart:io';
 
 import 'package:app/exceptions/exceptions.dart';
 import 'package:app/utils/preferences.dart' as preferences;
@@ -7,6 +6,17 @@ import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as Http;
 
 enum HttpMethod { get, post, patch, put, delete }
+
+/// A place for the app to surface API failures without logging credentials.
+typedef ApiLogSink = void Function(
+  String message, {
+  Object? error,
+  StackTrace? stackTrace,
+});
+
+/// Sink for network and decoding failures. Messages never include headers,
+/// tokens or request bodies.
+ApiLogSink? apiLogSink;
 
 /// The HTTP client used by [request] and the per-method helpers below.
 /// Production code uses a single shared [Http.Client]. Tests can swap
@@ -32,54 +42,69 @@ Future<dynamic> request(
 
   Uri uri = Uri.parse('${preferences.apiBaseUrl}/$path');
 
+  const jsonMime = 'application/json';
   Map<String, String> headers = {
-    HttpHeaders.contentTypeHeader: ContentType.json.mimeType,
-    HttpHeaders.acceptHeader: ContentType.json.mimeType,
+    'Content-Type': jsonMime,
+    'Accept': jsonMime,
     'X-Api-Version': preferences.apiVersion,
     if (preferences.apiToken != null)
-      HttpHeaders.authorizationHeader: 'Bearer ${preferences.apiToken}',
+      'Authorization': 'Bearer ${preferences.apiToken}',
   };
 
-  switch (method) {
-    case HttpMethod.get:
-      response = await _client.get(uri, headers: headers);
-      break;
-    case HttpMethod.post:
-      response = await _client.post(
-        uri,
-        headers: headers,
-        body: json.encode(data),
-      );
-      break;
-    case HttpMethod.patch:
-      response = await _client.patch(
-        uri,
-        headers: headers,
-        body: json.encode(data),
-      );
-      break;
-    case HttpMethod.put:
-      response = await _client.put(
-        uri,
-        headers: headers,
-        body: json.encode(data),
-      );
-      break;
-    case HttpMethod.delete:
-      response = await _client.delete(
-        uri,
-        headers: headers,
-        body: json.encode(data),
-      );
-      break;
-    default:
-      throw ArgumentError.value(method);
+  try {
+    switch (method) {
+      case HttpMethod.get:
+        response = await _client.get(uri, headers: headers);
+        break;
+      case HttpMethod.post:
+        response = await _client.post(
+          uri,
+          headers: headers,
+          body: json.encode(data),
+        );
+        break;
+      case HttpMethod.patch:
+        response = await _client.patch(
+          uri,
+          headers: headers,
+          body: json.encode(data),
+        );
+        break;
+      case HttpMethod.put:
+        response = await _client.put(
+          uri,
+          headers: headers,
+          body: json.encode(data),
+        );
+        break;
+      case HttpMethod.delete:
+        response = await _client.delete(
+          uri,
+          headers: headers,
+          body: json.encode(data),
+        );
+        break;
+      default:
+        throw ArgumentError.value(method);
+    }
+  } catch (error, stackTrace) {
+    apiLogSink?.call(
+      '${method.name.toUpperCase()} request failed',
+      error: error,
+      stackTrace: stackTrace,
+    );
+    rethrow;
   }
 
   if (response.statusCode >= 200 && response.statusCode < 300) {
     try {
       return json.decode(response.body);
-    } catch (e) {
+    } catch (error, stackTrace) {
+      apiLogSink?.call(
+        'Failed to decode API response',
+        error: error,
+        stackTrace: stackTrace,
+      );
       return null;
     }
   }

@@ -104,8 +104,7 @@ class _PlayableActionSheetState extends State<PlayableActionSheet> {
                     child: Row(
                       children: [
                         PlayableQuickAction(
-                          label:
-                              playable.liked ? 'Undo Favorite' : 'Favorite',
+                          label: playable.liked ? 'Undo Favorite' : 'Favorite',
                           icon: Icon(playable.liked
                               ? CupertinoIcons.star_fill
                               : CupertinoIcons.star),

@@ -9,6 +9,14 @@
 # packages, and plugins designed to encourage good coding practices.
 include: package:flutter_lints/flutter.yaml
 
+# Strict rules are adopted one layer at a time, keeping the upstream baseline warning-free.
+analyzer:
+  exclude:
+    - build/**
+    - .dart_tool/**
+    - lib/l10n/generated/**
+    - '**/*.mocks.dart'
+
 linter:
   # The lint rules applied to this project can be customized in the
   # section below to disable rules from the `package:flutter_lints/flutter.yaml`
@@ -24,6 +32,13 @@ linter:
   rules:
     # avoid_print: false  # Uncomment to disable the `avoid_print` rule
     # prefer_single_quotes: true  # Uncomment to enable the `prefer_single_quotes` rule
+
+    # Off for now: these rules are new in lints 6 and would rewrite ~130 upstream
+    # sites, making every upstream rebase conflict. A dedicated layer will adopt
+    # them once the stack settles.
+    strict_top_level_inference: false
+    unnecessary_underscores: false
+    use_super_parameters: false
 
 # Additional information about this file can be found at
 # https://dart.dev/guides/language/analysis-options

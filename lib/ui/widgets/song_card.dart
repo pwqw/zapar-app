@@ -18,7 +18,8 @@ class SongCard extends StatefulWidget {
   }) : super(key: key);
 
   /// Convenience constructor for backward compatibility.
-  SongCard.fromSong({Key? key, required Song song, AppRouter router = const AppRouter()})
+  SongCard.fromSong(
+      {Key? key, required Song song, AppRouter router = const AppRouter()})
       : this(key: key, playable: song, router: router);
 
   @override

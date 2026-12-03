@@ -145,7 +145,6 @@ class _PodcastScreenState extends State<PodcastsScreen> {
       ),
     );
   }
-
 }
 
 class PodcastRow extends StatelessWidget {
@@ -211,8 +210,7 @@ class NoPodcastsScreen extends StatelessWidget {
             ),
             const SizedBox(height: 24),
             ElevatedButton.icon(
-              onPressed: () =>
-                  const AppRouter().showAddPodcastSheet(context),
+              onPressed: () => const AppRouter().showAddPodcastSheet(context),
               icon: const Icon(CupertinoIcons.add, size: 18),
               label: const Text('Add a Podcast'),
             ),

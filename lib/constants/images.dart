@@ -1,8 +1,7 @@
-import 'dart:io';
-
+import 'package:app/utils/default_art_uri_io.dart'
+    if (dart.library.js_interop) 'package:app/utils/default_art_uri_web.dart'
+    as impl;
 import 'package:flutter/cupertino.dart';
-import 'package:flutter/services.dart';
-import 'package:path_provider/path_provider.dart';
 
 class AppImages {
   AppImages._();
@@ -10,23 +9,18 @@ class AppImages {
   static const defaultImageAssetName = 'assets/images/default-image.webp';
   static Uri? _defaultArtUri;
 
-  static const defaultImage = const Image(
+  static const defaultImage = Image(
     image: AssetImage(defaultImageAssetName),
   );
 
-  // audio_service doesn't directly support `asset://` URIs, so we need to
-  // convert the asset to a file and use a `file://` URI instead.
+  // audio_service doesn't directly support `asset://` URIs, so the native
+  // implementation copies the asset to a file and uses a `file://` URI.
   // See: https://github.com/ryanheise/audio_service/issues/523
   static Future<Uri?> getDefaultArtUri() async {
     if (_defaultArtUri == null) {
-      try {
-        final content = await rootBundle.load(defaultImageAssetName);
-        final bytes = content.buffer.asUint8List();
-        final documentDir = await getApplicationDocumentsDirectory();
-        final filePath = '${documentDir.path}/default-image.webp';
-
-        _defaultArtUri = (await File(filePath).writeAsBytes(bytes)).uri;
-      } catch (_) {}
+      _defaultArtUri = await impl.materializeDefaultArtUri(
+        defaultImageAssetName,
+      );
     }
 
     return _defaultArtUri;

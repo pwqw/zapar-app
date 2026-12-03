@@ -72,7 +72,7 @@ class _PlayableCacheIconState extends State<PlayableCacheIcon>
       await downloadProvider.download(playable: widget.playable);
       setState(() => _downloaded = true);
     } catch (e) {
-      print(e);
+      debugPrint(e.toString());
     } finally {
       setState(() => _downloading = false);
     }

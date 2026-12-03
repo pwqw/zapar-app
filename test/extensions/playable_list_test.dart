@@ -32,7 +32,8 @@ void main() {
 
     test('other fields still sort', () {
       final sorted = customOrder().$sort(config('title', SortOrder.asc));
-      expect(sorted.map((playable) => (playable as Song).title), ['A', 'B', 'C']);
+      expect(
+          sorted.map((playable) => (playable as Song).title), ['A', 'B', 'C']);
     });
 
     test('does not mutate the original list', () {

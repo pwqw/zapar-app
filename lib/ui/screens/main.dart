@@ -1,5 +1,3 @@
-import 'dart:io';
-
 import 'package:app/app_state.dart';
 import 'package:app/constants/constants.dart';
 import 'package:app/enums.dart';
@@ -9,6 +7,7 @@ import 'package:app/models/models.dart';
 import 'package:app/providers/providers.dart';
 import 'package:app/ui/screens/screens.dart';
 import 'package:app/ui/widgets/widgets.dart';
+import 'package:app/utils/platform_compat.dart';
 import 'package:app/utils/quick_actions.dart';
 import 'package:app/utils/route_state.dart';
 import 'package:audio_service/audio_service.dart';
@@ -149,7 +148,8 @@ class _MainScreenState extends State<MainScreen> with StreamSubscriber {
       if (audioHandler.queue.value.isEmpty) {
         await audioHandler.queue
             .firstWhere((items) => items.isNotEmpty)
-            .timeout(const Duration(seconds: 5), onTimeout: () => <MediaItem>[]);
+            .timeout(const Duration(seconds: 5),
+                onTimeout: () => <MediaItem>[]);
       }
 
       if (audioHandler.queue.value.isNotEmpty) await audioHandler.play();
@@ -261,8 +261,7 @@ class _MainScreenState extends State<MainScreen> with StreamSubscriber {
                   ),
                 ),
                 Positioned(
-                  bottom:
-                      tabBarHeight + MediaQuery.of(context).padding.bottom,
+                  bottom: tabBarHeight + MediaQuery.of(context).padding.bottom,
                   width: MediaQuery.of(context).size.width,
                   child: const MiniPlayer(),
                 ),
@@ -300,7 +299,7 @@ class _ConnectivityInfoBoxState extends State<ConnectivityInfoBox>
 
   @override
   Widget build(BuildContext context) {
-    var padding = EdgeInsets.only(top: 16, bottom: Platform.isIOS ? 32 : 16);
+    var padding = EdgeInsets.only(top: 16, bottom: isIOSPlatform ? 32 : 16);
 
     return FrostedGlassBackground(
       child: Container(

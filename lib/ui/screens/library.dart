@@ -84,7 +84,8 @@ class LibraryScreen extends StatelessWidget {
             icon: CupertinoIcons.antenna_radiowaves_left_right,
             label: 'Radio',
             onTap: () => Navigator.of(context).push(CupertinoPageRoute(
-              settings: const RouteSettings(name: RadioStationsScreen.routeName),
+              settings:
+                  const RouteSettings(name: RadioStationsScreen.routeName),
               builder: (_) => const RadioStationsScreen(),
             )),
           ),

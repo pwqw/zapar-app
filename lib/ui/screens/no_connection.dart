@@ -64,7 +64,7 @@ class _NoConnectionScreenState extends State<NoConnectionScreen>
                 Icon(
                   CupertinoIcons.wifi_slash,
                   size: 128,
-                  color: AppColors.white.withOpacity(.4),
+                  color: AppColors.white.withValues(alpha: .4),
                 ),
                 Wrap(
                   direction: Axis.vertical,

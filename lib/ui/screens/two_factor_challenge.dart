@@ -56,7 +56,8 @@ class _TwoFactorChallengeScreenState extends State<TwoFactorChallengeScreen> {
       builder: (BuildContext context) => AlertDialog(
         title: const Text('Error'),
         content: Text(
-          message ?? 'There was a problem verifying the code. Please try again.',
+          message ??
+              'There was a problem verifying the code. Please try again.',
         ),
         actions: <Widget>[
           TextButton(
@@ -164,9 +165,8 @@ class _TwoFactorChallengeScreenState extends State<TwoFactorChallengeScreen> {
                     ),
                     _FooterButton(
                       label: 'Back to login',
-                      onPressed: _verifying
-                          ? null
-                          : () => Navigator.of(context).pop(),
+                      onPressed:
+                          _verifying ? null : () => Navigator.of(context).pop(),
                     ),
                   ].expand((child) => [child, const SizedBox(height: 16)]),
                 ],

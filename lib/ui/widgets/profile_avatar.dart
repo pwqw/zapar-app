@@ -56,8 +56,7 @@ class ProfileAvatar extends StatelessWidget {
               ? Offset.zero
               : box.localToGlobal(Offset.zero) + Offset(0, box.size.height);
 
-          final selected =
-              await showFrostedContextMenu<ProfileAvatarMenuItems>(
+          final selected = await showFrostedContextMenu<ProfileAvatarMenuItems>(
             context: buttonContext,
             position: origin,
             items: const [

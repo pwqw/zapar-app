@@ -12,9 +12,11 @@ import 'package:provider/provider.dart';
 import '../../extensions/widget_tester_extension.dart';
 import 'artist_card_test.mocks.dart';
 
-Future<void> _pump(WidgetTester tester, Widget child, ArtistProvider provider) =>
+Future<void> _pump(
+        WidgetTester tester, Widget child, ArtistProvider provider) =>
     tester.pumpAppWidget(
-      ChangeNotifierProvider<ArtistProvider>.value(value: provider, child: child),
+      ChangeNotifierProvider<ArtistProvider>.value(
+          value: provider, child: child),
     );
 
 @GenerateMocks([AppRouter])

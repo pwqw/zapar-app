@@ -52,7 +52,9 @@ void main() {
     });
 
     test('rolls back, notifies again, and rethrows on failure', () async {
-      final http = CapturingClient()..willReturn(status: 500)..install();
+      final http = CapturingClient()
+        ..willReturn(status: 500)
+        ..install();
 
       final podcast = Podcast.fake(id: 'p-2', favorite: true);
       final provider = PodcastProvider();

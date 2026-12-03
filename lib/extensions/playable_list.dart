@@ -20,9 +20,8 @@ extension PlayableListExtension on List<Playable> {
       return config.order == SortOrder.asc ? [...this] : reversed.toList();
     }
 
-    return [...this]
-      ..sort((a, b) => config.order == SortOrder.asc
-          ? a.valueToCompare(config).compareTo(b.valueToCompare(config))
-          : b.valueToCompare(config).compareTo(a.valueToCompare(config)));
+    return [...this]..sort((a, b) => config.order == SortOrder.asc
+        ? a.valueToCompare(config).compareTo(b.valueToCompare(config))
+        : b.valueToCompare(config).compareTo(a.valueToCompare(config)));
   }
 }

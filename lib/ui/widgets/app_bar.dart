@@ -76,42 +76,58 @@ class AppBar extends StatelessWidget {
                 ),
               ),
               FlexibleSpaceBar(
-        expandedTitleScale: 1.3,
-        titlePadding: const EdgeInsets.symmetric(
-          horizontal: 16,
-          vertical: 12,
-        ),
-        title: MarqueeText(
-          text: headingText,
-          style: Theme.of(context).textTheme.headlineSmall,
-          textAlign: TextAlign.center,
-        ),
-        background: ShaderMask(
-                key: const Key('appBarBackgroundMask'),
-                shaderCallback: (bounds) {
-                  return const LinearGradient(
-                    begin: Alignment.topCenter,
-                    end: Alignment.bottomCenter,
-                    stops: [0.0, 0.6, 1.0],
-                    colors: [
-                      Colors.white,
-                      Colors.white,
-                      Colors.transparent,
-                    ],
-                  ).createShader(bounds);
-                },
-                blendMode: BlendMode.dstIn,
-                child: ColorFiltered(
-                  colorFilter: const ColorFilter.matrix(<double>[
-                    1.2, 0, 0, 0, -20,
-                    0, 1.2, 0, 0, -20,
-                    0, 0, 1.2, 0, -20,
-                    0, 0, 0, 1, 0,
-                  ]),
-                  child: backgroundImage,
+                expandedTitleScale: 1.3,
+                titlePadding: const EdgeInsets.symmetric(
+                  horizontal: 16,
+                  vertical: 12,
+                ),
+                title: MarqueeText(
+                  text: headingText,
+                  style: Theme.of(context).textTheme.headlineSmall,
+                  textAlign: TextAlign.center,
+                ),
+                background: ShaderMask(
+                  key: const Key('appBarBackgroundMask'),
+                  shaderCallback: (bounds) {
+                    return const LinearGradient(
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                      stops: [0.0, 0.6, 1.0],
+                      colors: [
+                        Colors.white,
+                        Colors.white,
+                        Colors.transparent,
+                      ],
+                    ).createShader(bounds);
+                  },
+                  blendMode: BlendMode.dstIn,
+                  child: ColorFiltered(
+                    colorFilter: const ColorFilter.matrix(<double>[
+                      1.2,
+                      0,
+                      0,
+                      0,
+                      -20,
+                      0,
+                      1.2,
+                      0,
+                      0,
+                      -20,
+                      0,
+                      0,
+                      1.2,
+                      0,
+                      -20,
+                      0,
+                      0,
+                      0,
+                      1,
+                      0,
+                    ]),
+                    child: backgroundImage,
+                  ),
                 ),
               ),
-      ),
             ],
           );
         },

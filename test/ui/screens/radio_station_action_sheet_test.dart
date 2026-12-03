@@ -62,8 +62,7 @@ void main() {
       expect(find.text('Smooth jazz all day'), findsOneWidget);
     });
 
-    testWidgets('renders Favorite + Play quick row by default',
-        (tester) async {
+    testWidgets('renders Favorite + Play quick row by default', (tester) async {
       await mount(tester, RadioStation.fake(name: 'A'));
 
       expect(find.text('Favorite'), findsOneWidget);

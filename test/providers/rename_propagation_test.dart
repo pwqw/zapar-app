@@ -75,7 +75,9 @@ void main() {
     test(
       'songs whose artist matches get artistName updated',
       (() async {
-        CapturingClient()..willReturn(json: {'name': 'New Artist'})..install();
+        CapturingClient()
+          ..willReturn(json: {'name': 'New Artist'})
+          ..install();
 
         final artist = Artist.fake(id: 'ar-1')..name = 'Old';
         final unrelatedArtist = Artist.fake();
@@ -96,7 +98,9 @@ void main() {
       'songs where albumArtistId matches but artistId does not get '
       'only albumArtistName updated',
       (() async {
-        CapturingClient()..willReturn(json: {'name': 'Renamed AA'})..install();
+        CapturingClient()
+          ..willReturn(json: {'name': 'Renamed AA'})
+          ..install();
 
         final albumArtist = Artist.fake(id: 'aa-1')..name = 'Old AA';
         final featuredArtist = Artist.fake(id: 'ft-1')..name = 'Featured';

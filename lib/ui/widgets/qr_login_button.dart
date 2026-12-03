@@ -30,7 +30,7 @@ class QrLoginButton extends StatelessWidget {
             );
           }
         } catch (err) {
-          print(err);
+          debugPrint(err.toString());
         }
       },
     );

@@ -1,0 +1,221 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'zapar_v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag to validate (defaults to the next zapar_v<versionName>-Y)'
+        required: false
+        type: string
+      dry_run:
+        description: 'Build without publishing to Play or GitHub Releases'
+        required: true
+        type: boolean
+        default: true
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  FLUTTER_VERSION: '3.41.6'
+
+jobs:
+  validate:
+    name: Validate release tag
+    runs-on: ubuntu-latest
+    outputs:
+      tag: ${{ steps.tag.outputs.value }}
+      version_name: ${{ steps.validate.outputs.version_name }}
+      version_code: ${{ steps.validate.outputs.version_code }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Resolve tag
+        id: tag
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          REF_NAME: ${{ github.ref_name }}
+          INPUT_TAG: ${{ inputs.tag }}
+        run: |
+          if [ "$EVENT_NAME" = "push" ]; then
+            TAG="$REF_NAME"
+          else
+            TAG="$INPUT_TAG"
+          fi
+
+          if [ -z "$TAG" ]; then
+            VERSION_NAME="$(node --input-type=module -e "import fs from 'node:fs'; console.log(JSON.parse(fs.readFileSync('release/version.json', 'utf8')).versionName)")"
+            BASE="zapar_v${VERSION_NAME}"
+            REVISION=1
+            while git rev-parse --verify --quiet "refs/tags/${BASE}-${REVISION}" >/dev/null; do
+              REVISION=$((REVISION + 1))
+            done
+            TAG="${BASE}-${REVISION}"
+          fi
+
+          echo "value=$TAG" >> "$GITHUB_OUTPUT"
+
+      - name: Validate tag and version contract
+        id: validate
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          DRY_RUN: ${{ inputs.dry_run }}
+          TAG: ${{ steps.tag.outputs.value }}
+        run: |
+          ARGS=("$TAG" --version-file release/version.json --github-output "$GITHUB_OUTPUT")
+          if [ "$EVENT_NAME" != "push" ]; then
+            ARGS+=(--dry-run)
+            if [ "$DRY_RUN" = "true" ]; then
+              export ALLOW_UNREADY=1
+            fi
+          fi
+          node scripts/ci/release-tag.mjs "${ARGS[@]}"
+
+  gates:
+    name: Gates
+    needs: validate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: git ls-files -z '*.dart' | xargs -0 dart format --output=none --set-exit-if-changed
+      - run: flutter gen-l10n
+      - run: flutter analyze
+      - run: flutter test
+      - run: flutter build web --release
+
+  build:
+    name: Build signed AAB and universal APK
+    needs: [validate, gates]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Materialize signing material
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          [ -n "$KEYSTORE_BASE64" ] || { echo "::error::KEYSTORE_BASE64 is empty"; exit 1; }
+          [ -n "$KEYSTORE_PASSWORD" ] || { echo "::error::KEYSTORE_PASSWORD is empty"; exit 1; }
+          [ -n "$KEY_ALIAS" ] || { echo "::error::KEY_ALIAS is empty"; exit 1; }
+          [ -n "$KEY_PASSWORD" ] || { echo "::error::KEY_PASSWORD is empty"; exit 1; }
+
+          mkdir -p android/app
+          printf '%s' "$KEYSTORE_BASE64" | base64 --decode > android/app/upload-keystore.jks
+          cat > android/key.properties <<EOF
+          storePassword=$KEYSTORE_PASSWORD
+          keyPassword=$KEY_PASSWORD
+          keyAlias=$KEY_ALIAS
+          storeFile=upload-keystore.jks
+          EOF
+
+      - name: Build AAB and universal APK
+        env:
+          VERSION_NAME: ${{ needs.validate.outputs.version_name }}
+          VERSION_CODE: ${{ needs.validate.outputs.version_code }}
+          KOEL_HOST: ${{ secrets.KOEL_HOST }}
+          GOOGLE_SERVER_CLIENT_ID: ${{ secrets.GOOGLE_SERVER_CLIENT_ID }}
+        run: |
+          flutter pub get
+          flutter gen-l10n
+          flutter build appbundle --release \
+            --build-name="$VERSION_NAME" \
+            --build-number="$VERSION_CODE" \
+            --dart-define=KOEL_HOST="$KOEL_HOST" \
+            --dart-define=GOOGLE_SERVER_CLIENT_ID="$GOOGLE_SERVER_CLIENT_ID"
+          flutter build apk --release \
+            --build-name="$VERSION_NAME" \
+            --build-number="$VERSION_CODE" \
+            --dart-define=KOEL_HOST="$KOEL_HOST" \
+            --dart-define=GOOGLE_SERVER_CLIENT_ID="$GOOGLE_SERVER_CLIENT_ID"
+
+      - name: Verify artifacts
+        run: |
+          test -f build/app/outputs/bundle/release/app-release.aab
+          test -f build/app/outputs/flutter-apk/app-release.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-aab
+          path: build/app/outputs/bundle/release/app-release.aab
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-apk
+          path: build/app/outputs/flutter-apk/app-release.apk
+          if-no-files-found: error
+
+  publish-play:
+    name: Publish to Play internal
+    needs: [validate, build]
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: release-aab
+          path: release-aab
+      - uses: r0adkll/upload-google-play@v1
+        with:
+          serviceAccountJsonPlainText: ${{ secrets.GOOGLE_PLAY_SERVICE_ACCOUNT }}
+          packageName: ar.zap.app
+          releaseFiles: release-aab/app-release.aab
+          track: internal
+          status: completed
+
+  github-release:
+    name: GitHub Release
+    needs: [validate, build]
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: release-aab
+          path: release-assets
+      - uses: actions/download-artifact@v4
+        with:
+          name: release-apk
+          path: release-assets
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ needs.validate.outputs.tag }}
+          name: Zapar ${{ needs.validate.outputs.version_name }}
+          target_commitish: ${{ github.sha }}
+          files: |
+            release-assets/app-release.aab
+            release-assets/app-release.apk
+          fail_on_unmatched_files: true

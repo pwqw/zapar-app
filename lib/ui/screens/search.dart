@@ -129,7 +129,8 @@ class _SearchScreenState extends State<SearchScreen> with StreamSubscriber {
                 },
                 child: Text(
                   'Cancel',
-                  style: TextStyle(color: AppColors.white.withOpacity(.7)),
+                  style:
+                      TextStyle(color: AppColors.white.withValues(alpha: .7)),
                 ),
               ),
             ),
@@ -215,8 +216,7 @@ class _SearchScreenState extends State<SearchScreen> with StreamSubscriber {
                           else
                             HorizontalCardScroller(
                               cards: _radioStations.map(
-                                (station) =>
-                                    RadioStationCard(station: station),
+                                (station) => RadioStationCard(station: station),
                               ),
                             ),
                         ],

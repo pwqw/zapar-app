@@ -42,8 +42,7 @@ class RadioPlayerProvider with ChangeNotifier {
       notifyListeners();
     });
 
-    _processingSubscription =
-        _player.processingStateStream.listen((state) {
+    _processingSubscription = _player.processingStateStream.listen((state) {
       _loading = state == ProcessingState.loading ||
           state == ProcessingState.buffering;
       if (active && audioHandler.isRadioMode) {
@@ -62,8 +61,7 @@ class RadioPlayerProvider with ChangeNotifier {
     });
 
     // When queue playback starts, stop radio
-    _queuePlaybackSubscription =
-        audioHandler.playbackState.listen((state) {
+    _queuePlaybackSubscription = audioHandler.playbackState.listen((state) {
       if (state.playing && active && !audioHandler.isRadioMode) {
         stop();
       }

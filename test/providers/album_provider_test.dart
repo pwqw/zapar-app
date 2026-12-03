@@ -37,7 +37,9 @@ void main() {
     });
 
     test('rolls back, notifies again, and rethrows on failure', () async {
-      CapturingClient()..willReturn(status: 500)..install();
+      CapturingClient()
+        ..willReturn(status: 500)
+        ..install();
 
       final album = Album.fake(id: 8, favorite: true);
       final provider = AlbumProvider();
@@ -85,8 +87,7 @@ void main() {
       expect(notifyCount, 1);
     });
 
-    test('treats a null year in the response as null on the model',
-        () async {
+    test('treats a null year in the response as null on the model', () async {
       CapturingClient()
         ..willReturn(json: {'name': 'No Year', 'year': null})
         ..install();

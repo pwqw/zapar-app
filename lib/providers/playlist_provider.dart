@@ -69,7 +69,8 @@ class PlaylistProvider with ChangeNotifier, StreamSubscriber {
     }
   }
 
-  Future<void> addToFolder(Playlist playlist, {required String folderId}) async {
+  Future<void> addToFolder(Playlist playlist,
+      {required String folderId}) async {
     await post('playlist-folders/$folderId/playlists', data: {
       'playlists': [playlist.id],
     });

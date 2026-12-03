@@ -1,14 +1,14 @@
 import 'dart:async';
-import 'dart:io';
 
 import 'package:app/mixins/stream_subscriber.dart';
 import 'package:app/models/models.dart';
 import 'package:app/providers/providers.dart';
+import 'package:app/services/download_storage.dart';
 import 'package:app/utils/crypto.dart';
+import 'package:app/utils/platform_compat.dart' as platform;
 import 'package:app/utils/preferences.dart' as preferences;
 import 'package:collection/collection.dart';
 import 'package:get_storage/get_storage.dart';
-import 'package:path_provider/path_provider.dart';
 
 class Download {
   final Playable playable;
@@ -51,14 +51,14 @@ class DownloadProvider with StreamSubscriber {
     _collectDownloads();
   }
 
-  Future<String> get downloadsDir async {
-    final documentsDir = await getApplicationDocumentsDirectory();
+  bool get supportsDownloads => platform.supportsDownloads;
 
+  Future<String> get downloadsDir async {
     final hash = sha256(
       '${preferences.host}${preferences.userEmail}'.toLowerCase(),
     );
 
-    return '${documentsDir.path}/${hash}';
+    return downloadsDirectory(hash);
   }
 
   Future<void> _collectDownloads() async {
@@ -66,57 +66,34 @@ class DownloadProvider with StreamSubscriber {
     final serializedPlayables =
         _playableStorage.read<List<dynamic>>(serializedPlayableKey) ?? [];
 
-    var downloadsDir = await this.downloadsDir;
+    if (supportsDownloads) {
+      final directory = await downloadsDir;
 
-    serializedPlayables.forEach((json) {
-      var playable = Playable.fromJson(json);
-      final file = _localFile(downloadsDir, playable);
+      serializedPlayables.forEach((json) {
+        var playable = Playable.fromJson(json);
+        final path = downloadFilePath(directory, playable.cacheKey);
 
-      if (file.existsSync() && !_downloads.any((d) => d.playable == playable)) {
-        _downloads.add(Download(playable: playable, path: file.path));
-      }
-    });
+        if (downloadFileExists(path) &&
+            !_downloads.any((d) => d.playable == playable)) {
+          _downloads.add(Download(playable: playable, path: path));
+        }
+      });
+    }
 
     _playableProvider.syncWithVault(this.playables);
-  }
-
-  File _localFile(String downloadsDir, Playable playable) {
-    // just_audio requires a valid extension on iOS
-    // see https://github.com/ryanheise/just_audio/issues/289
-    return File('${downloadsDir}/${playable.cacheKey}.mp3');
   }
 
   get serializedPlayableKey =>
       '${preferences.host}.${preferences.userEmail}.songs';
 
   Future<void> download({required Playable playable}) async {
-    var client = HttpClient();
-    var targetDir = Directory(await downloadsDir);
+    if (!supportsDownloads) return;
 
-    if (!targetDir.existsSync()) {
-      targetDir.createSync();
-    }
+    final directory = await downloadsDir;
+    final path = downloadFilePath(directory, playable.cacheKey);
 
-    var file = _localFile(targetDir.path, playable);
-
-    if (file.existsSync()) {
-      try {
-        file.deleteSync();
-      } catch (e) {
-        print(e);
-      }
-    }
-
-    var request = await client.getUrl(Uri.parse(playable.sourceUrl));
-    var response = await request.close();
-    List<int> downloadData = [];
-
-    await response.forEach((data) {
-      downloadData.addAll(data);
-    });
-
-    file.writeAsBytesSync(downloadData);
-    final download = Download(playable: playable, path: file.path);
+    await saveDownload(playable.sourceUrl, path);
+    final download = Download(playable: playable, path: path);
     _playableStorage.write(
       serializedPlayableKey,
       playables
@@ -166,10 +143,6 @@ class DownloadProvider with StreamSubscriber {
 
     if (download == null) return;
 
-    try {
-      await File(download.path).delete();
-    } catch (e) {
-      print(e);
-    }
+    await deleteDownloadFile(download.path);
   }
 }

@@ -1,0 +1,90 @@
+{
+  "schema": 1,
+  "base": "upstream/master",
+  "excluded": [
+    "docs/zapar/layers.json",
+    "docs/zapar/layers.upstream.json"
+  ],
+  "layers": [
+    {
+      "index": 0,
+      "ref": "base/zapar",
+      "counts": {
+        "paths": 187,
+        "module": 14,
+        "central": 16,
+        "seam": 12,
+        "added": 11164,
+        "deleted": 1748
+      },
+      "conflictSurface": 2400,
+      "deletedAtTip": 0,
+      "seamsTouched": [
+        "api-client",
+        "app-providers",
+        "audio-engine",
+        "feature-flags",
+        "identity",
+        "l10n",
+        "logging",
+        "platform-compat",
+        "release-version",
+        "theme-tokens",
+        "web-dev",
+        "worktree",
+        "guards",
+        "docs"
+      ],
+      "paths": {
+        "module": [
+          "android/app/build.gradle",
+          "android/build.gradle",
+          "android/app/src/main/AndroidManifest.xml",
+          "android/app/src/main/kotlin/ar/zap/app/MainActivity.kt",
+          "ios/Runner.xcodeproj/project.pbxproj",
+          "ios/Runner/Info.plist",
+          "web/index.html",
+          "web/manifest.json",
+          "Dockerfile",
+          "Makefile",
+          ".github/workflows/pipeline.yml",
+          ".github/workflows/release.yml",
+          ".github/workflows/screenshots.yml",
+          "docs/zapar/features/00-base.md"
+        ],
+        "central": [
+          "pubspec.yaml",
+          "pubspec.lock",
+          "analysis_options.yaml",
+          ".gitignore",
+          "lib/main.dart",
+          "lib/router.dart",
+          "lib/audio_handler.dart",
+          "lib/constants/strings.dart",
+          "lib/constants/colors.dart",
+          "lib/ui/app.dart",
+          "lib/ui/theme_data.dart",
+          "lib/l10n/app_en.arb",
+          "lib/l10n/app_es.arb",
+          "AGENTS.md",
+          "docs/AGENTS.md",
+          ".agents/skills/"
+        ],
+        "seam": [
+          "lib/utils/api_request.dart",
+          "lib/app_providers.dart",
+          "lib/utils/platform_compat.dart",
+          "lib/utils/features.dart",
+          "lib/audio_handler_stub.dart",
+          "lib/utils/default_art_uri_web.dart",
+          "lib/l10n/",
+          "l10n.yaml",
+          "release/version.json",
+          "scripts/worktree.sh",
+          "scripts/guards/",
+          "docs/zapar/"
+        ]
+      }
+    }
+  ]
+}

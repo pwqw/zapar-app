@@ -150,9 +150,8 @@ class _PodcastActionSheetState extends State<PodcastActionSheet> {
                       children: [
                         if (showFavorite) ...[
                           PlayableQuickAction(
-                            label: podcast.favorite
-                                ? 'Undo Favorite'
-                                : 'Favorite',
+                            label:
+                                podcast.favorite ? 'Undo Favorite' : 'Favorite',
                             icon: Icon(podcast.favorite
                                 ? CupertinoIcons.star_fill
                                 : CupertinoIcons.star),

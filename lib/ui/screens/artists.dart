@@ -108,78 +108,85 @@ class _ArtistsScreenState extends State<ArtistsScreen> {
                   controller: _scrollController,
                   child: Stack(
                     children: [
-                    CustomScrollView(
-                    controller: _scrollController,
-                    slivers: [
-                      CupertinoSliverNavigationBar(
-                        backgroundColor: AppColors.staticScreenHeaderBackground,
-                        largeTitle: const LargeTitle(text: 'Artists'),
-                        trailing: Transform.scale(
-                          scale: 0.8,
-                          alignment: Alignment.centerRight,
-                          child: SortButton(
-                            fields: const ['name', 'created_at'],
-                            currentField: _artistProvider.sortField,
-                            currentOrder: _artistProvider.sortOrder,
-                            onMenuItemSelected: (sortConfig) {
-                              setState(() {
-                                _artistProvider.sortField = sortConfig.field;
-                                _artistProvider.sortOrder = sortConfig.order;
-                              });
+                      CustomScrollView(
+                        controller: _scrollController,
+                        slivers: [
+                          CupertinoSliverNavigationBar(
+                            backgroundColor:
+                                AppColors.staticScreenHeaderBackground,
+                            largeTitle: const LargeTitle(text: 'Artists'),
+                            trailing: Transform.scale(
+                              scale: 0.8,
+                              alignment: Alignment.centerRight,
+                              child: SortButton(
+                                fields: const ['name', 'created_at'],
+                                currentField: _artistProvider.sortField,
+                                currentOrder: _artistProvider.sortOrder,
+                                onMenuItemSelected: (sortConfig) {
+                                  setState(() {
+                                    _artistProvider.sortField =
+                                        sortConfig.field;
+                                    _artistProvider.sortOrder =
+                                        sortConfig.order;
+                                  });
 
-                              _artistProvider.artists.clear();
-                              _artistProvider.refresh().then((_) {
-                                if (_scrollController.hasClients) {
-                                  _scrollController.jumpTo(0);
-                                }
-                              });
-                            },
+                                  _artistProvider.artists.clear();
+                                  _artistProvider.refresh().then((_) {
+                                    if (_scrollController.hasClients) {
+                                      _scrollController.jumpTo(0);
+                                    }
+                                  });
+                                },
+                              ),
+                            ),
                           ),
-                        ),
+                          SliverPadding(
+                            padding: EdgeInsets.only(
+                              right: showScrollbar
+                                  ? alphabetScrollbarWidth * 0.75
+                                  : 0,
+                            ),
+                            sliver: SliverList(
+                              delegate: SliverChildBuilderDelegate((
+                                BuildContext context,
+                                int index,
+                              ) {
+                                if (index >= provider.artists.length)
+                                  return null;
+                                final artist = provider.artists[index];
+                                return SwipeToQueueDismissible(
+                                  dismissibleKey: ValueKey(artist.id),
+                                  fetchSongs: () => context
+                                      .read<PlayableProvider>()
+                                      .fetchForArtist(artist.id),
+                                  child: ArtistRow(
+                                    artist: artist,
+                                    router: widget.router,
+                                  ),
+                                );
+                              }, childCount: provider.artists.length),
+                            ),
+                          ),
+                          _loading
+                              ? SliverToBoxAdapter(
+                                  child: Container(
+                                    height: 72,
+                                    child:
+                                        Center(child: const Spinner(size: 16)),
+                                  ),
+                                )
+                              : const SliverToBoxAdapter(),
+                          const BottomSpace(),
+                        ],
                       ),
-                      SliverPadding(
-                        padding: EdgeInsets.only(
-                          right: showScrollbar ? alphabetScrollbarWidth * 0.75 : 0,
+                      if (showScrollbar)
+                        AlphabetScrollbar(
+                          labels: provider.artists.map((a) => a.name).toList(),
+                          scrollController: _scrollController,
+                          itemCount: provider.artists.length,
+                          scrollOffset: 100,
                         ),
-                        sliver: SliverList(
-                          delegate: SliverChildBuilderDelegate((
-                            BuildContext context,
-                            int index,
-                          ) {
-                            if (index >= provider.artists.length) return null;
-                            final artist = provider.artists[index];
-                            return SwipeToQueueDismissible(
-                              dismissibleKey: ValueKey(artist.id),
-                              fetchSongs: () => context
-                                  .read<PlayableProvider>()
-                                  .fetchForArtist(artist.id),
-                              child: ArtistRow(
-                                artist: artist,
-                                router: widget.router,
-                              ),
-                            );
-                          }, childCount: provider.artists.length),
-                        ),
-                      ),
-                      _loading
-                          ? SliverToBoxAdapter(
-                              child: Container(
-                                height: 72,
-                                child: Center(child: const Spinner(size: 16)),
-                              ),
-                            )
-                          : const SliverToBoxAdapter(),
-                      const BottomSpace(),
                     ],
-                  ),
-                  if (showScrollbar)
-                    AlphabetScrollbar(
-                      labels: provider.artists.map((a) => a.name).toList(),
-                      scrollController: _scrollController,
-                      itemCount: provider.artists.length,
-                      scrollOffset: 100,
-                    ),
-                  ],
                   ),
                 ),
               ),

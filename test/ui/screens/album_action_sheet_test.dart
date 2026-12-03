@@ -105,8 +105,7 @@ void main() {
       expect(find.text('Edit…'), findsNothing);
     });
 
-    testWidgets('hides Go to Artist for Unknown Artist albums',
-        (tester) async {
+    testWidgets('hides Go to Artist for Unknown Artist albums', (tester) async {
       final album = Album.fake(
         name: 'Mystery',
         artist: Artist.fake(name: 'Unknown Artist'),

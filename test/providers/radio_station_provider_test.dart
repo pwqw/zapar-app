@@ -33,7 +33,9 @@ void main() {
     });
 
     test('rolls back, notifies again, and rethrows on failure', () async {
-      final http = CapturingClient()..willReturn(status: 500)..install();
+      final http = CapturingClient()
+        ..willReturn(status: 500)
+        ..install();
 
       final station = RadioStation.fake(id: 's-2', favorite: true);
       final provider = RadioStationProvider();
@@ -95,8 +97,7 @@ void main() {
       },
     );
 
-    test('omits description from the body when it is null or empty',
-        () async {
+    test('omits description from the body when it is null or empty', () async {
       final http = CapturingClient()
         ..willReturn(json: {
           'id': 'new-2',

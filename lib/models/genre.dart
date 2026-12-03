@@ -48,8 +48,21 @@ class Genre {
 
   factory Genre.fake({String? id, String? name, int? songCount, num? length}) {
     final faker = Faker();
-    final genres = ['Rock', 'Pop', 'Jazz', 'Classical', 'Hip Hop', 'Electronic',
-      'R&B', 'Country', 'Metal', 'Blues', 'Folk', 'Reggae', 'Punk'];
+    final genres = [
+      'Rock',
+      'Pop',
+      'Jazz',
+      'Classical',
+      'Hip Hop',
+      'Electronic',
+      'R&B',
+      'Country',
+      'Metal',
+      'Blues',
+      'Folk',
+      'Reggae',
+      'Punk'
+    ];
 
     return Genre(
       id: id ?? faker.guid.guid(),

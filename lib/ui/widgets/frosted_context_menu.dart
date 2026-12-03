@@ -128,12 +128,10 @@ class _FrostedContextMenu<T> extends StatelessWidget {
                           child: ConstrainedBox(
                             constraints: const BoxConstraints(minWidth: 144),
                             child: Padding(
-                              padding:
-                                  const EdgeInsets.symmetric(vertical: 6),
+                              padding: const EdgeInsets.symmetric(vertical: 6),
                               child: Column(
                                 mainAxisSize: MainAxisSize.min,
-                                crossAxisAlignment:
-                                    CrossAxisAlignment.stretch,
+                                crossAxisAlignment: CrossAxisAlignment.stretch,
                                 children: items
                                     .map((item) => _FrostedMenuRow<T>(
                                           item: item,
@@ -169,8 +167,7 @@ class _FrostedMenuRow<T> extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final color =
-        item.destructive ? CupertinoColors.systemRed : Colors.white;
+    final color = item.destructive ? CupertinoColors.systemRed : Colors.white;
 
     return InkWell(
       onTap: onTap,

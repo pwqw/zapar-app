@@ -147,14 +147,14 @@ void main() {
 
   test('gives up once too many songs fail in a row', () async {
     final songs = List.generate(
-      KoelAudioHandler.MAX_ERROR_COUNT + 3,
+      KoelAudioHandler.maxErrorCount + 3,
       (_) => registerSong(),
     );
     when(player.setUrl(any)).thenThrow(Exception('404'));
 
     await handler.replaceQueue(songs);
 
-    verify(player.setUrl(any)).called(KoelAudioHandler.MAX_ERROR_COUNT);
+    verify(player.setUrl(any)).called(KoelAudioHandler.maxErrorCount);
     expect(currentProcessingState(), AudioProcessingState.error);
   });
 
@@ -203,8 +203,7 @@ void main() {
   test('play retries the current song after a failed load', () async {
     final song = registerSong();
     final firstAttempt = Completer<Duration?>();
-    when(player.setUrl(song.sourceUrl))
-        .thenAnswer((_) => firstAttempt.future);
+    when(player.setUrl(song.sourceUrl)).thenAnswer((_) => firstAttempt.future);
 
     await handler.replaceQueue([song]);
     expect(currentProcessingState(), AudioProcessingState.error);

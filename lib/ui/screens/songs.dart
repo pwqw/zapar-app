@@ -113,83 +113,89 @@ class _SongsScreenState extends State<SongsScreen> {
                   displayedSongs.$sort(_paginationConfig.sortConfig);
             }
 
-            final showScrollbar = AlphabetScrollbar.shouldShow(itemCount: displayedSongs.length, sortField: _paginationConfig.sortField, nameSortField: 'title');
+            final showScrollbar = AlphabetScrollbar.shouldShow(
+                itemCount: displayedSongs.length,
+                sortField: _paginationConfig.sortField,
+                nameSortField: 'title');
 
             return PrimaryScrollController(
               controller: _scrollController,
               child: Stack(
-              children: [
-              CustomScrollView(
-              controller: _scrollController,
-              slivers: [
-                AppBar(
-                  headingText: 'All songs',
-                  backgroundImage: _cachedBackground ??=
-                      backgroundImageFromPlayables(provider.playables),
-                  actions: [
-                    SortButton(
-                      fields: ['title', 'artist_name', 'created_at'],
-                      currentField: _paginationConfig.sortField,
-                      currentOrder: _paginationConfig.sortOrder,
-                      onMenuItemSelected: (sortConfig) {
-                        setState(() {
-                          _paginationConfig.sortField = sortConfig.field;
-                          _paginationConfig.sortOrder = sortConfig.order;
-                        });
+                children: [
+                  CustomScrollView(
+                    controller: _scrollController,
+                    slivers: [
+                      AppBar(
+                        headingText: 'All songs',
+                        backgroundImage: _cachedBackground ??=
+                            backgroundImageFromPlayables(provider.playables),
+                        actions: [
+                          SortButton(
+                            fields: ['title', 'artist_name', 'created_at'],
+                            currentField: _paginationConfig.sortField,
+                            currentOrder: _paginationConfig.sortOrder,
+                            onMenuItemSelected: (sortConfig) {
+                              setState(() {
+                                _paginationConfig.sortField = sortConfig.field;
+                                _paginationConfig.sortOrder = sortConfig.order;
+                              });
 
-                        if (_inSearchMode) return;
+                              if (_inSearchMode) return;
 
-                        // If we're not searching but displaying the full list,
-                        // every time we sort, we fetch a new list of songs,
-                        // since the sorting is done from the server.
-                        provider.playables.clear();
-                        makeRequest();
-                      },
-                    ),
-                  ],
-                ),
-                SliverToBoxAdapter(
-                  child: SongListHeader(
-                    sortField: _paginationConfig.sortField,
-                    sortOrder: _paginationConfig.sortOrder,
-                    scrollController: _scrollController,
-                    rightPadding: showScrollbar ? alphabetScrollbarWidth * 0.75 : 0,
-                    onSearchExpanded: () =>
-                        setState(() => _inSearchMode = true),
-                    onSearchCollapsed: () => setState(
-                      () => _inSearchMode = false,
-                    ),
-                    onSearchQueryChanged: (query) {
-                      setState(() => _searchQuery = query);
-                      makeRequest();
-                    },
-                  ),
-                ),
-                SliverPlayableList(
-                  playables: displayedSongs,
-                  listContext: PlayableListContext.allSongs,
-                  rightPadding: showScrollbar ? alphabetScrollbarWidth * 0.75 : 0,
-                ),
-                _loading
-                    ? SliverToBoxAdapter(
-                        child: Container(
-                          height: 72,
-                          child: const Center(child: const Spinner(size: 16)),
+                              // If we're not searching but displaying the full list,
+                              // every time we sort, we fetch a new list of songs,
+                              // since the sorting is done from the server.
+                              provider.playables.clear();
+                              makeRequest();
+                            },
+                          ),
+                        ],
+                      ),
+                      SliverToBoxAdapter(
+                        child: SongListHeader(
+                          sortField: _paginationConfig.sortField,
+                          sortOrder: _paginationConfig.sortOrder,
+                          scrollController: _scrollController,
+                          rightPadding:
+                              showScrollbar ? alphabetScrollbarWidth * 0.75 : 0,
+                          onSearchExpanded: () =>
+                              setState(() => _inSearchMode = true),
+                          onSearchCollapsed: () => setState(
+                            () => _inSearchMode = false,
+                          ),
+                          onSearchQueryChanged: (query) {
+                            setState(() => _searchQuery = query);
+                            makeRequest();
+                          },
                         ),
-                      )
-                    : const SliverToBoxAdapter(),
-                const BottomSpace(),
-              ],
-            ),
-            if (showScrollbar)
-              AlphabetScrollbar(
-                labels: displayedSongs.map((s) => s.title).toList(),
-                scrollController: _scrollController,
-                itemCount: displayedSongs.length,
-                scrollOffset: 250,
+                      ),
+                      SliverPlayableList(
+                        playables: displayedSongs,
+                        listContext: PlayableListContext.allSongs,
+                        rightPadding:
+                            showScrollbar ? alphabetScrollbarWidth * 0.75 : 0,
+                      ),
+                      _loading
+                          ? SliverToBoxAdapter(
+                              child: Container(
+                                height: 72,
+                                child: const Center(
+                                    child: const Spinner(size: 16)),
+                              ),
+                            )
+                          : const SliverToBoxAdapter(),
+                      const BottomSpace(),
+                    ],
+                  ),
+                  if (showScrollbar)
+                    AlphabetScrollbar(
+                      labels: displayedSongs.map((s) => s.title).toList(),
+                      scrollController: _scrollController,
+                      itemCount: displayedSongs.length,
+                      scrollOffset: 250,
+                    ),
+                ],
               ),
-            ],
-            ),
             );
           },
         ),

@@ -116,12 +116,15 @@ class _LyricsPaneState extends State<LyricsPane> {
       final viewportHeight = scrollController.position.viewportDimension;
       final currentScrollOffset = scrollController.offset;
 
-      final targetOffset =
-          currentScrollOffset + position.dy - (viewportHeight / 2) + (size.height / 2);
+      final targetOffset = currentScrollOffset +
+          position.dy -
+          (viewportHeight / 2) +
+          (size.height / 2);
 
       final minScrollExtent = scrollController.position.minScrollExtent;
       final maxScrollExtent = scrollController.position.maxScrollExtent;
-      final clampedOffset = targetOffset.clamp(minScrollExtent, maxScrollExtent);
+      final clampedOffset =
+          targetOffset.clamp(minScrollExtent, maxScrollExtent);
 
       scrollController.animateTo(
         clampedOffset,
@@ -178,9 +181,8 @@ class _LyricsPaneState extends State<LyricsPane> {
   }
 
   Widget _buildPlainLyrics() {
-    final normalizedLyrics = widget.song.lyrics
-        .replaceAll('\r\n', '\n')
-        .replaceAll('\r', '\n');
+    final normalizedLyrics =
+        widget.song.lyrics.replaceAll('\r\n', '\n').replaceAll('\r', '\n');
     final escapedLyrics =
         const HtmlEscape().convert(normalizedLyrics).replaceAll('\n', '<br>');
 
