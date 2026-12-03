@@ -207,5 +207,69 @@
   "visibilityUpdateFailed": "No pudimos actualizar la visibilidad. Intentá de nuevo.",
   "@visibilityUpdateFailed": {
     "description": "Error cuando falla publicar o privatizar una canción."
+  },
+  "mySongsTitle": "Mis canciones",
+  "@mySongsTitle": {
+    "description": "Título de la pantalla que lista las canciones del artista o manager autenticado."
+  },
+  "mySongsEmpty": "Todavía no subiste ninguna canción.",
+  "@mySongsEmpty": {
+    "description": "Estado vacío de la pantalla de mis canciones."
+  },
+  "mySongsEmptyCta": "Ir a la biblioteca",
+  "@mySongsEmptyCta": {
+    "description": "Botón que sale de la pantalla de mis canciones y vuelve a la biblioteca."
+  },
+  "mySongsError": "No pudimos cargar tus canciones.",
+  "@mySongsError": {
+    "description": "Estado de error de mis canciones cuando falla la primera página."
+  },
+  "mySongsRetry": "Reintentar",
+  "@mySongsRetry": {
+    "description": "Botón que reintenta la solicitud fallida de mis canciones."
+  },
+  "mySongsPlayAll": "Reproducir todo",
+  "@mySongsPlayAll": {
+    "description": "Acción que reemplaza la cola con todas las canciones y empieza a reproducir."
+  },
+  "mySongsQueueAll": "Encolar todo",
+  "@mySongsQueueAll": {
+    "description": "Acción que llena la cola con todas las canciones sin empezar a reproducir."
+  },
+  "mySongsSummary": "{count, plural, =1{1 canción · {duration}} other{{count} canciones · {duration}}}",
+  "@mySongsSummary": {
+    "description": "Resumen del encabezado de mis canciones: cantidad de canciones y duración total.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "mySongsDuration": "{hours, plural, =0{{minutes} min} =1{1 h {minutes} min} other{{hours} h {minutes} min}}",
+  "@mySongsDuration": {
+    "description": "Duración total de la lista de mis canciones, separada en horas y minutos.",
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "mySongsDenied": "Esta sección solo está disponible para cuentas que administran canciones.",
+  "@mySongsDenied": {
+    "description": "Estado defensivo cuando la cuenta no administra canciones o es anónima."
+  },
+  "mySongsQueueError": "No pudimos armar la cola de reproducción. Intentá de nuevo.",
+  "@mySongsQueueError": {
+    "description": "Error cuando falla armar la cola de reproducción de mis canciones."
+  },
+  "mySongsLoadingMore": "Cargando más canciones…",
+  "@mySongsLoadingMore": {
+    "description": "Pie mostrado mientras carga la página siguiente de mis canciones."
   }
 }

@@ -48,6 +48,7 @@ List<SingleChildWidget> buildKoelSingleChildProviders({
         playableProvider: context.read<PlayableProvider>(),
       ),
     ),
+    ChangeNotifierProvider(create: (_) => MySongsProvider()),
     ChangeNotifierProvider(
       create: (context) => InteractionProvider(
         playableProvider: context.read<PlayableProvider>(),
