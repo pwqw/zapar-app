@@ -21,6 +21,7 @@ class App extends StatelessWidget {
       child: GradientDecoratedContainer(
         child: MaterialApp(
           debugShowCheckedModeBanner: false,
+          navigatorKey: AppRouter.navigatorKey,
           title: context.watch<BrandingProvider>().displayName,
           theme: themeData(context),
           initialRoute: InitialScreen.routeName,

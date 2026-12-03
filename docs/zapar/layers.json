@@ -179,6 +179,49 @@
         ],
         "seam": []
       }
+    },
+    {
+      "index": 3,
+      "ref": "feat/legal-consent",
+      "counts": {
+        "paths": 21,
+        "added": 1284,
+        "deleted": 12
+      },
+      "conflictSurface": 640,
+      "deletedAtTip": 0,
+      "seamsTouched": [
+        "api-client",
+        "app-providers",
+        "l10n",
+        "router"
+      ],
+      "paths": {
+        "module": [
+          "lib/models/consent_config.dart",
+          "lib/models/consent_status.dart",
+          "lib/providers/consent_provider.dart",
+          "lib/ui/screens/consent_screen.dart",
+          "test/providers/consent_provider_test.dart",
+          "test/ui/screens/consent_screen_test.dart",
+          "docs/zapar/features/03-legal-consent.md"
+        ],
+        "central": [
+          "lib/main.dart",
+          "lib/app_providers.dart",
+          "lib/providers/providers.dart",
+          "lib/models/models.dart",
+          "lib/router.dart",
+          "lib/ui/app.dart",
+          "lib/ui/screens/initial.dart",
+          "lib/ui/screens/screens.dart",
+          "lib/utils/api_request.dart"
+        ],
+        "seam": [
+          "lib/l10n/app_en.arb",
+          "lib/l10n/app_es.arb"
+        ]
+      }
     }
   ]
 }
