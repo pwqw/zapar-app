@@ -451,6 +451,50 @@
           "lib/l10n/app_es.arb"
         ]
       }
+    },
+    {
+      "index": 9,
+      "ref": "feat/radio-direct",
+      "counts": {
+        "paths": 20,
+        "added": 786,
+        "deleted": 39
+      },
+      "conflictSurface": 760,
+      "deletedAtTip": 0,
+      "seamsTouched": [
+        "api-client",
+        "audio-engine",
+        "l10n"
+      ],
+      "paths": {
+        "module": [
+          "lib/models/radio_station.dart",
+          "lib/providers/radio_player_provider.dart",
+          "lib/exceptions/radio_stream_exception.dart",
+          "lib/ui/screens/edit_radio_station_sheet.dart",
+          "lib/ui/screens/radio_now_playing.dart",
+          "lib/ui/screens/radio_station_action_sheet.dart",
+          "lib/ui/screens/radio_stations.dart",
+          "lib/ui/widgets/radio_station_card.dart",
+          "test/models/radio_station_test.dart",
+          "test/providers/radio_player_provider_test.dart",
+          "test/ui/screens/edit_radio_station_sheet_test.dart",
+          "test/ui/screens/radio_station_action_sheet_test.dart",
+          "test/ui/widgets/radio_station_card_test.dart",
+          "docs/zapar/features/09-radio-direct.md"
+        ],
+        "central": [
+          "lib/exceptions/exceptions.dart",
+          "docs/zapar/README.md",
+          "docs/zapar/delivery.md",
+          "docs/zapar/mapping.md"
+        ],
+        "seam": [
+          "lib/l10n/app_en.arb",
+          "lib/l10n/app_es.arb"
+        ]
+      }
     }
   ]
 }

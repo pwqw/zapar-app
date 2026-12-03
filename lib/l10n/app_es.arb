@@ -275,5 +275,17 @@
   "welcomeMessageLabel": "Mensaje de bienvenida",
   "@welcomeMessageLabel": {
     "description": "Etiqueta de accesibilidad para el saludo que el servidor muestra en la pantalla de inicio de sesión."
+  },
+  "radioInvalidUrl": "Esta emisora no tiene una URL de reproducción válida.",
+  "@radioInvalidUrl": {
+    "description": "Se muestra cuando la URL de reproducción de una emisora falta o no es una URL http(s) absoluta."
+  },
+  "radioPublic": "Pública",
+  "@radioPublic": {
+    "description": "Marca una emisora visible para todas las cuentas y etiqueta el interruptor que la hace pública al editar."
+  },
+  "radioLive": "En vivo",
+  "@radioLive": {
+    "description": "Insignia que se muestra mientras una emisora se está reproduciendo."
   }
 }

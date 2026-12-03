@@ -186,6 +186,20 @@
         "theme-tokens"
       ],
       "note": "Saludo configurable en el login: fetch p\u00fablico sin token, sustituci\u00f3n de las variables declaradas con escape, links externos y de sitio validados tambi\u00e9n al abrir, y cach\u00e9 por proceso; un mensaje vac\u00edo o una falla no deja hueco ni bloquea el formulario."
+    },
+    {
+      "index": 9,
+      "ref": "feat/radio-direct",
+      "state": "delivered",
+      "pages": [
+        "docs/zapar/features/09-radio-direct.md"
+      ],
+      "requires": [
+        "api-client",
+        "audio-engine",
+        "l10n"
+      ],
+      "note": "Reproduce la emisora directo desde station.url, sin proxy ni token; sondea now-playing cada 15 s, tolera respuestas nulas sin cortar el audio y publica o marca las emisoras seg\u00fan permisos y verificaci\u00f3n, con copy ES/EN."
     }
   ]
 }
