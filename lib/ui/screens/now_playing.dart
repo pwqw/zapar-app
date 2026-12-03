@@ -1,5 +1,6 @@
 import 'dart:ui';
 
+import 'package:app/l10n/generated/app_localizations.dart';
 import 'package:app/main.dart';
 import 'package:app/mixins/stream_subscriber.dart';
 import 'package:app/models/models.dart';
@@ -102,6 +103,7 @@ class _NowPlayingScreenState extends State<NowPlayingScreen>
 
     if (playable == null || _state == null) return const SizedBox.shrink();
 
+    final l10n = AppLocalizations.of(context);
     final bottomIconColor = Colors.white54;
     final screenHeight = MediaQuery.of(context).size.height;
 
@@ -245,9 +247,9 @@ class _NowPlayingScreenState extends State<NowPlayingScreen>
                           child: Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
-                              const Text(
-                                'Queued',
-                                style: TextStyle(
+                              Text(
+                                l10n.commonQueued,
+                                style: const TextStyle(
                                   fontSize: 20,
                                   fontWeight: FontWeight.bold,
                                 ),
@@ -255,9 +257,9 @@ class _NowPlayingScreenState extends State<NowPlayingScreen>
                               TextButton(
                                 onPressed: () async =>
                                     await audioHandler.clearQueue(),
-                                child: const Text(
-                                  'Clear',
-                                  style: TextStyle(color: Colors.red),
+                                child: Text(
+                                  l10n.queueClear,
+                                  style: const TextStyle(color: Colors.red),
                                 ),
                               ),
                             ],

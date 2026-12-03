@@ -29,7 +29,7 @@ class LibraryScreen extends StatelessWidget {
       tiles: <Widget>[
         LibraryMenuItem(
           icon: CupertinoIcons.music_note,
-          label: 'Songs',
+          label: l10n.librarySongs,
           onTap: () => Navigator.of(context).push(CupertinoPageRoute(
             settings: const RouteSettings(name: SongsScreen.routeName),
             builder: (_) => const SongsScreen(),
@@ -46,7 +46,7 @@ class LibraryScreen extends StatelessWidget {
           ),
         LibraryMenuItem(
           icon: CupertinoIcons.star_fill,
-          label: 'Favorites',
+          label: l10n.libraryFavorites,
           onTap: () => Navigator.of(context).push(CupertinoPageRoute(
             settings: const RouteSettings(name: FavoritesScreen.routeName),
             builder: (_) => const FavoritesScreen(),
@@ -54,7 +54,7 @@ class LibraryScreen extends StatelessWidget {
         ),
         LibraryMenuItem(
           icon: CupertinoIcons.music_note_list,
-          label: 'Playlists',
+          label: l10n.libraryPlaylists,
           onTap: () => Navigator.of(context).push(CupertinoPageRoute(
             settings: const RouteSettings(name: PlaylistsScreen.routeName),
             builder: (_) => const PlaylistsScreen(),
@@ -62,7 +62,7 @@ class LibraryScreen extends StatelessWidget {
         ),
         LibraryMenuItem(
           icon: CupertinoIcons.music_mic,
-          label: 'Artists',
+          label: l10n.libraryArtists,
           onTap: () => Navigator.of(context).push(CupertinoPageRoute(
             settings: const RouteSettings(name: ArtistsScreen.routeName),
             builder: (_) => const ArtistsScreen(),
@@ -70,7 +70,7 @@ class LibraryScreen extends StatelessWidget {
         ),
         LibraryMenuItem(
           icon: CupertinoIcons.music_albums,
-          label: 'Albums',
+          label: l10n.libraryAlbums,
           onTap: () => Navigator.of(context).push(CupertinoPageRoute(
             settings: const RouteSettings(name: AlbumsScreen.routeName),
             builder: (_) => const AlbumsScreen(),
@@ -78,7 +78,7 @@ class LibraryScreen extends StatelessWidget {
         ),
         LibraryMenuItem(
           icon: CupertinoIcons.guitars,
-          label: 'Genres',
+          label: l10n.libraryGenres,
           onTap: () => Navigator.of(context).push(CupertinoPageRoute(
             settings: const RouteSettings(name: GenresScreen.routeName),
             builder: (_) => const GenresScreen(),
@@ -87,7 +87,7 @@ class LibraryScreen extends StatelessWidget {
         if (Feature.podcasts.isSupported())
           LibraryMenuItem(
             icon: LucideIcons.podcast,
-            label: 'Podcasts',
+            label: l10n.libraryPodcasts,
             onTap: () => Navigator.of(context).push(CupertinoPageRoute(
               settings: const RouteSettings(name: PodcastsScreen.routeName),
               builder: (_) => const PodcastsScreen(),
@@ -96,7 +96,7 @@ class LibraryScreen extends StatelessWidget {
         if (Feature.radioStations.isSupported())
           LibraryMenuItem(
             icon: CupertinoIcons.antenna_radiowaves_left_right,
-            label: 'Radio',
+            label: l10n.libraryRadio,
             onTap: () => Navigator.of(context).push(CupertinoPageRoute(
               settings:
                   const RouteSettings(name: RadioStationsScreen.routeName),
@@ -105,7 +105,7 @@ class LibraryScreen extends StatelessWidget {
           ),
         LibraryMenuItem(
           icon: CupertinoIcons.cloud_download_fill,
-          label: 'Downloaded',
+          label: l10n.libraryDownloaded,
           onTap: () => Navigator.of(context).push(CupertinoPageRoute(
             settings: const RouteSettings(name: DownloadedScreen.routeName),
             builder: (_) => DownloadedScreen(),
@@ -120,9 +120,9 @@ class LibraryScreen extends StatelessWidget {
         child: GradientDecoratedContainer(
           child: CustomScrollView(
             slivers: <Widget>[
-              const CupertinoSliverNavigationBar(
+              CupertinoSliverNavigationBar(
                 backgroundColor: AppColors.staticScreenHeaderBackground,
-                largeTitle: const LargeTitle(text: 'Library'),
+                largeTitle: LargeTitle(text: l10n.tabLibrary),
               ),
               SliverPadding(
                 padding: const EdgeInsets.symmetric(horizontal: 0.0),
@@ -138,7 +138,7 @@ class LibraryScreen extends StatelessWidget {
                   0,
                 ),
                 sliver: SliverToBoxAdapter(
-                  child: const Heading5(text: 'Recently added'),
+                  child: Heading5(text: l10n.libraryRecentlyAdded),
                 ),
               ),
               recentlyAddedSongs.isEmpty
@@ -152,7 +152,7 @@ class LibraryScreen extends StatelessWidget {
                   0,
                 ),
                 sliver: SliverToBoxAdapter(
-                  child: const Heading5(text: 'Most played'),
+                  child: Heading5(text: l10n.libraryMostPlayed),
                 ),
               ),
               mostPlayedSongs.isEmpty

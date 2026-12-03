@@ -1,3 +1,4 @@
+import 'package:app/l10n/generated/app_localizations.dart';
 import 'package:app/mixins/stream_subscriber.dart';
 import 'package:app/models/models.dart';
 import 'package:app/providers/providers.dart';
@@ -41,21 +42,23 @@ class _PlaylistRowState extends State<PlaylistRow> with StreamSubscriber {
 
     HapticFeedback.mediumImpact();
 
+    final l10n = AppLocalizations.of(context);
+
     final selected = await showFrostedContextMenu<String>(
       context: context,
       position: _lastTapPosition ?? Offset.zero,
       items: [
         if (canEdit)
-          const FrostedMenuItem(
+          FrostedMenuItem(
             value: 'edit',
             icon: CupertinoIcons.pencil,
-            label: 'Edit',
+            label: l10n.commonEdit,
           ),
         if (canDelete)
-          const FrostedMenuItem(
+          FrostedMenuItem(
             value: 'delete',
             icon: CupertinoIcons.trash,
-            label: 'Delete',
+            label: l10n.commonDelete,
             destructive: true,
           ),
       ],
@@ -82,6 +85,8 @@ class _PlaylistRowState extends State<PlaylistRow> with StreamSubscriber {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+
     return InkWell(
       onTap: widget.onTap ?? _defaultOnTap,
       onTapDown: (details) => _lastTapPosition = details.globalPosition,
@@ -91,7 +96,7 @@ class _PlaylistRowState extends State<PlaylistRow> with StreamSubscriber {
         leading: PlaylistThumbnail(playlist: _playlist),
         title: Text(_playlist.name, overflow: TextOverflow.ellipsis),
         subtitle: Text(
-          _playlist.isSmart ? 'Smart playlist' : 'Standard playlist',
+          _playlist.isSmart ? l10n.playlistsSmart : l10n.playlistsStandard,
         ),
       ),
     );
@@ -104,20 +109,22 @@ Future<bool> confirmDeletePlaylist(
   BuildContext context, {
   required Playlist playlist,
 }) async {
+  final l10n = AppLocalizations.of(context);
+
   final confirmed = await showCupertinoDialog<bool>(
     context: context,
     builder: (dialogContext) => CupertinoAlertDialog(
-      title: const Text('Delete playlist?'),
-      content: Text('Delete "${playlist.name}"? This cannot be undone.'),
+      title: Text(l10n.playlistsDeleteTitle),
+      content: Text(l10n.playlistsDeleteMessage(playlist.name)),
       actions: [
         CupertinoDialogAction(
           onPressed: () => Navigator.pop(dialogContext, false),
-          child: const Text('Cancel'),
+          child: Text(l10n.commonCancel),
         ),
         CupertinoDialogAction(
           isDestructiveAction: true,
           onPressed: () => Navigator.pop(dialogContext, true),
-          child: const Text('Delete'),
+          child: Text(l10n.commonDelete),
         ),
       ],
     ),
@@ -132,7 +139,7 @@ void deletePlaylistWithFeedback(
   required Playlist playlist,
 }) {
   context.read<PlaylistProvider>().remove(playlist);
-  showOverlay(context, caption: 'Playlist deleted');
+  showOverlay(context, caption: AppLocalizations.of(context).playlistsDeleted);
 }
 
 class PlaylistThumbnail extends StatelessWidget {

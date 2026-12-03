@@ -1,5 +1,6 @@
 import 'package:app/constants/constants.dart';
 import 'package:app/extensions/extensions.dart';
+import 'package:app/l10n/generated/app_localizations.dart';
 import 'package:app/providers/providers.dart';
 import 'package:app/ui/placeholders/placeholders.dart';
 import 'package:app/ui/widgets/widgets.dart';
@@ -61,6 +62,8 @@ class _RecentlyPlayedScreenState extends State<RecentlyPlayedScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+
     return Scaffold(
       body: GradientDecoratedContainer(
         child: Consumer<RecentlyPlayedProvider>(
@@ -84,7 +87,7 @@ class _RecentlyPlayedScreenState extends State<RecentlyPlayedScreen> {
                         size: 96.0,
                         color: Colors.white30,
                       ),
-                      const Text('You have not played any songs yet.'),
+                      Text(l10n.recentlyPlayedEmpty),
                     ],
                   ),
                 ),
@@ -97,7 +100,7 @@ class _RecentlyPlayedScreenState extends State<RecentlyPlayedScreen> {
               controller: _scrollController,
               slivers: <Widget>[
                 AppBar(
-                  headingText: 'Recently Played',
+                  headingText: l10n.recentlyPlayedTitle,
                   backgroundImage:
                       backgroundImageFromPlayables(provider.playables),
                 ),

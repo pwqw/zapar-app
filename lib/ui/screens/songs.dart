@@ -2,6 +2,7 @@ import 'package:app/app_state.dart';
 import 'package:app/constants/constants.dart';
 import 'package:app/enums.dart';
 import 'package:app/extensions/extensions.dart';
+import 'package:app/l10n/generated/app_localizations.dart';
 import 'package:app/main.dart';
 import 'package:app/providers/providers.dart';
 import 'package:app/ui/placeholders/placeholders.dart';
@@ -126,7 +127,7 @@ class _SongsScreenState extends State<SongsScreen> {
                     controller: _scrollController,
                     slivers: [
                       AppBar(
-                        headingText: 'All songs',
+                        headingText: AppLocalizations.of(context).songsTitle,
                         backgroundImage: _cachedBackground ??=
                             backgroundImageFromPlayables(provider.playables),
                         actions: [

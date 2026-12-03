@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:app/app_state.dart';
 import 'package:app/enums.dart';
+import 'package:app/l10n/generated/app_localizations.dart';
 import 'package:app/providers/providers.dart';
 import 'package:app/ui/screens/screens.dart';
 import 'package:app/ui/widgets/widgets.dart';
@@ -105,19 +106,21 @@ class _DataLoadingScreen extends State<DataLoadingScreen> {
           const Spinner(),
           if (_stillLoading) ...[
             const SizedBox(height: 28),
-            const Padding(
-              padding: EdgeInsets.symmetric(horizontal: 40),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 40),
               child: Text(
-                'This is taking longer than usual…',
+                AppLocalizations.of(context).loadingSlow,
                 textAlign: TextAlign.center,
-                style: TextStyle(color: Colors.white70, fontSize: 15),
+                style: const TextStyle(color: Colors.white70, fontSize: 15),
               ),
             ),
             if (_hasDownloads) ...[
               const SizedBox(height: 20),
               ElevatedButton(
                 onPressed: _viewDownloads,
-                child: const Text('View Downloads'),
+                child: Text(
+                  AppLocalizations.of(context).loadingViewDownloads,
+                ),
               ),
             ],
           ],

@@ -1,4 +1,5 @@
 import 'package:app/constants/constants.dart';
+import 'package:app/l10n/generated/app_localizations.dart';
 import 'package:app/main.dart';
 import 'package:app/models/models.dart';
 import 'package:app/providers/providers.dart';
@@ -59,6 +60,8 @@ class _PlaylistsScreenState extends State<PlaylistsScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+
     return Scaffold(
       body: CupertinoTheme(
         data: const CupertinoThemeData(primaryColor: Colors.white),
@@ -117,10 +120,10 @@ class _PlaylistsScreenState extends State<PlaylistsScreen> {
                             for (final song in songs) {
                               await audioHandler.queueToBottom(song);
                             }
-                            showOverlay(context, caption: 'Queued');
+                            showOverlay(context, caption: l10n.commonQueued);
                           } else {
                             showOverlay(context,
-                                caption: 'No songs found.',
+                                caption: l10n.commonNoSongsFound,
                                 icon: CupertinoIcons.nosign);
                           }
                           return false;
@@ -185,7 +188,7 @@ class _PlaylistsScreenState extends State<PlaylistsScreen> {
             },
             child: CupertinoSliverNavigationBar(
               backgroundColor: AppColors.staticScreenHeaderBackground,
-              largeTitle: const LargeTitle(text: 'Playlists'),
+              largeTitle: LargeTitle(text: l10n.libraryPlaylists),
               trailing: Builder(
                 builder: (buttonContext) => IconButton(
                   icon: const Icon(CupertinoIcons.add_circled),
@@ -199,16 +202,16 @@ class _PlaylistsScreenState extends State<PlaylistsScreen> {
                     final selected = await showFrostedContextMenu<String>(
                       context: buttonContext,
                       position: origin,
-                      items: const [
+                      items: [
                         FrostedMenuItem(
                           value: 'playlist',
                           icon: CupertinoIcons.music_note_list,
-                          label: 'New Playlist',
+                          label: l10n.playlistsNew,
                         ),
                         FrostedMenuItem(
                           value: 'folder',
                           icon: CupertinoIcons.folder,
-                          label: 'New Folder',
+                          label: l10n.playlistsNewFolder,
                         ),
                       ],
                     );
@@ -250,10 +253,10 @@ class _PlaylistsScreenState extends State<PlaylistsScreen> {
             for (final song in songs) {
               await audioHandler.queueToBottom(song);
             }
-            showOverlay(context, caption: 'Queued');
+            showOverlay(context, caption: l10n.commonQueued);
           } else {
             showOverlay(context,
-                caption: 'No songs found.', icon: CupertinoIcons.nosign);
+                caption: l10n.commonNoSongsFound, icon: CupertinoIcons.nosign);
           }
           return false;
         },
@@ -306,7 +309,7 @@ class _FolderRow extends StatelessWidget {
         ),
         title: Text(folder.name, overflow: TextOverflow.ellipsis),
         subtitle: Text(
-          '$playlistCount playlist${playlistCount == 1 ? '' : 's'}',
+          AppLocalizations.of(context).playlistsFolderCount(playlistCount),
           style: const TextStyle(color: Colors.white54),
         ),
         trailing: Icon(
@@ -328,6 +331,8 @@ class NoPlaylistsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+
     return Align(
       // Slightly above visual center to compensate for the mini-player +
       // tab bar at the bottom, which makes a true Center feel low.
@@ -344,20 +349,20 @@ class NoPlaylistsScreen extends StatelessWidget {
             ),
             const SizedBox(height: 16),
             Text(
-              'No playlists',
+              l10n.playlistsEmptyTitle,
               style: Theme.of(context).textTheme.headlineSmall,
             ),
             const SizedBox(height: 8),
-            const Text(
-              'Create a playlist to organize your favorite songs.',
+            Text(
+              l10n.playlistsEmptyHint,
               textAlign: TextAlign.center,
-              style: TextStyle(color: Colors.white54),
+              style: const TextStyle(color: Colors.white54),
             ),
             const SizedBox(height: 24),
             ElevatedButton.icon(
               onPressed: onTap,
               icon: const Icon(CupertinoIcons.add, size: 18),
-              label: const Text('Create Playlist'),
+              label: Text(l10n.playlistsCreate),
             ),
           ],
         ),

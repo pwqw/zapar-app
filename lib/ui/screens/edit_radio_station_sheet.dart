@@ -26,8 +26,8 @@ Future<void> showEditRadioStationDialog(
 
   await showFormSheet(
     context,
-    title: 'Edit Station',
-    submitLabel: 'Save',
+    title: l10n.radioEditTitle,
+    submitLabel: l10n.commonSave,
     canSubmit: () =>
         nameController.text.trim().isNotEmpty &&
         urlController.text.trim().isNotEmpty,
@@ -60,13 +60,13 @@ Future<void> showEditRadioStationDialog(
 
         if (!sheetContext.mounted) return;
         Navigator.pop(sheetContext);
-        showOverlay(sheetContext, caption: 'Station updated');
+        showOverlay(sheetContext, caption: l10n.radioUpdated);
       } catch (_) {
         if (!sheetContext.mounted) return;
         showOverlay(
           sheetContext,
-          caption: 'Error',
-          message: 'Could not update station.',
+          caption: l10n.commonError,
+          message: l10n.radioUpdateError,
           icon: Icons.error_outline,
         );
       }
@@ -76,20 +76,20 @@ Future<void> showEditRadioStationDialog(
         children: [
           FormTextField(
             controller: nameController,
-            placeholder: 'Station Name',
+            placeholder: l10n.radioNameField,
             autofocus: true,
             onChanged: (_) => setState(() {}),
           ),
           const SizedBox(height: 8),
           FormTextField(
             controller: urlController,
-            placeholder: 'Stream URL',
+            placeholder: l10n.radioUrlField,
             onChanged: (_) => setState(() {}),
           ),
           const SizedBox(height: 8),
           FormTextField(
             controller: descController,
-            placeholder: 'Description (optional)',
+            placeholder: l10n.playlistsDescriptionField,
             maxLines: 2,
           ),
           const SizedBox(height: 8),

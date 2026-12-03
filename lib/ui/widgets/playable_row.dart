@@ -73,9 +73,10 @@ class _PlayableRowState extends State<PlayableRow> {
         return (widget.playable as Song).albumName;
       case PlayableListContext.podcast:
         final createdAt = (widget.playable as Episode).createdAt;
+        final locale = Localizations.localeOf(context).toLanguageTag();
         return DateTime.now().difference(createdAt) > const Duration(days: 180)
-            ? DateFormat.yMMMd().format(createdAt)
-            : timeago.format(createdAt);
+            ? DateFormat.yMMMd(locale).format(createdAt)
+            : timeago.format(createdAt, locale: locale);
       default:
         if (widget.playable is Episode) {
           return (widget.playable as Episode).podcastTitle;

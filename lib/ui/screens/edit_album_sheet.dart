@@ -1,3 +1,4 @@
+import 'package:app/l10n/generated/app_localizations.dart';
 import 'package:app/models/models.dart';
 import 'package:app/providers/providers.dart';
 import 'package:app/ui/widgets/widgets.dart';
@@ -13,11 +14,12 @@ Future<void> showEditAlbumDialog(
   final yearController =
       TextEditingController(text: album.year?.toString() ?? '');
   final albumProvider = context.read<AlbumProvider>();
+  final l10n = AppLocalizations.of(context);
 
   await showFormSheet(
     context,
-    title: 'Edit Album',
-    submitLabel: 'Save',
+    title: l10n.editAlbumTitle,
+    submitLabel: l10n.commonSave,
     canSubmit: () => nameController.text.trim().isNotEmpty,
     onSubmit: (sheetContext) async {
       final name = nameController.text.trim();
@@ -30,13 +32,13 @@ Future<void> showEditAlbumDialog(
         await albumProvider.update(album, name: name, year: year);
         if (!sheetContext.mounted) return;
         Navigator.pop(sheetContext);
-        showOverlay(sheetContext, caption: 'Album updated');
+        showOverlay(sheetContext, caption: l10n.albumUpdated);
       } catch (_) {
         if (!sheetContext.mounted) return;
         showOverlay(
           sheetContext,
-          caption: 'Error',
-          message: 'Could not update album.',
+          caption: l10n.commonError,
+          message: l10n.albumUpdateError,
           icon: Icons.error_outline,
         );
       }
@@ -46,14 +48,14 @@ Future<void> showEditAlbumDialog(
         children: [
           FormTextField(
             controller: nameController,
-            placeholder: 'Album Name',
+            placeholder: l10n.albumNameField,
             autofocus: true,
             onChanged: (_) => setState(() {}),
           ),
           const SizedBox(height: 8),
           FormTextField(
             controller: yearController,
-            placeholder: 'Year (optional)',
+            placeholder: l10n.albumYearField,
             keyboardType: TextInputType.number,
             inputFormatters: [
               FilteringTextInputFormatter.digitsOnly,

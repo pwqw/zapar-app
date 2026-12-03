@@ -2,6 +2,7 @@ import 'package:app/app_state.dart';
 import 'package:app/constants/constants.dart';
 import 'package:app/enums.dart';
 import 'package:app/extensions/extensions.dart';
+import 'package:app/l10n/generated/app_localizations.dart';
 import 'package:app/models/models.dart';
 import 'package:app/providers/providers.dart';
 import 'package:app/router.dart';
@@ -65,6 +66,8 @@ class _PodcastScreenState extends State<PodcastsScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+
     return Scaffold(
       body: CupertinoTheme(
         data: const CupertinoThemeData(primaryColor: Colors.white),
@@ -130,7 +133,7 @@ class _PodcastScreenState extends State<PodcastsScreen> {
             },
             child: CupertinoSliverNavigationBar(
               backgroundColor: AppColors.staticScreenHeaderBackground,
-              largeTitle: const LargeTitle(text: 'Podcasts'),
+              largeTitle: LargeTitle(text: l10n.libraryPodcasts),
               trailing: PodcastSortButton(
                 currentField: _sortConfig.field,
                 currentOrder: _sortConfig.order,
@@ -183,6 +186,8 @@ class NoPodcastsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+
     return Align(
       // Slightly above visual center to compensate for the mini-player +
       // tab bar at the bottom, which makes a true Center feel low.
@@ -199,20 +204,20 @@ class NoPodcastsScreen extends StatelessWidget {
             ),
             const SizedBox(height: 16),
             Text(
-              'No podcasts',
+              l10n.podcastsEmptyTitle,
               style: Theme.of(context).textTheme.headlineSmall,
             ),
             const SizedBox(height: 8),
-            const Text(
-              "Subscribe to a podcast and it'll show up here.",
+            Text(
+              l10n.podcastsEmptyHint,
               textAlign: TextAlign.center,
-              style: TextStyle(color: Colors.white54),
+              style: const TextStyle(color: Colors.white54),
             ),
             const SizedBox(height: 24),
             ElevatedButton.icon(
               onPressed: () => const AppRouter().showAddPodcastSheet(context),
               icon: const Icon(CupertinoIcons.add, size: 18),
-              label: const Text('Add a Podcast'),
+              label: Text(l10n.podcastsAdd),
             ),
           ],
         ),
@@ -234,12 +239,12 @@ class PodcastSortButton extends StatelessWidget {
   final PodcastSortField currentField;
   final SortOrder currentOrder;
 
-  static const fields = <PodcastSortField, String>{
-    PodcastSortField.lastPlayedAt: 'Last played',
-    PodcastSortField.subscribedAt: 'Subscribed',
-    PodcastSortField.title: 'Title',
-    PodcastSortField.author: 'Author',
-  };
+  static Map<PodcastSortField, String> fields(AppLocalizations l10n) => {
+        PodcastSortField.lastPlayedAt: l10n.sortLastPlayed,
+        PodcastSortField.subscribedAt: l10n.sortSubscribed,
+        PodcastSortField.title: l10n.sortTitle,
+        PodcastSortField.author: l10n.sortAuthor,
+      };
 
   const PodcastSortButton({
     Key? key,
@@ -274,6 +279,8 @@ class PodcastSortButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final labels = fields(AppLocalizations.of(context));
+
     return PopupMenuButton<PodcastSortField>(
       offset: const Offset(-12, 48),
       icon: const Icon(
@@ -291,7 +298,7 @@ class PodcastSortButton extends StatelessWidget {
         ));
       },
       itemBuilder: (_) =>
-          fields.keys.map((key) => buildMenuItem(key, fields[key]!)).toList(),
+          labels.keys.map((key) => buildMenuItem(key, labels[key]!)).toList(),
     );
   }
 }

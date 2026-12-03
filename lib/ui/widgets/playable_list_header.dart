@@ -1,4 +1,5 @@
 import 'package:app/constants/constants.dart';
+import 'package:app/l10n/generated/app_localizations.dart';
 import 'package:app/main.dart';
 import 'package:app/models/models.dart';
 import 'package:flutter/cupertino.dart';
@@ -94,6 +95,7 @@ class _PlayableListHeaderState extends State<PlayableListHeader>
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final onPlayPressed = widget.onPlayPressed ??
         () => audioHandler.replaceQueue(widget.playables);
 
@@ -156,9 +158,9 @@ class _PlayableListHeaderState extends State<PlayableListHeader>
                                       style: const TextStyle(
                                           color: Colors.white, fontSize: 16),
                                       cursorColor: AppColors.highlight,
-                                      decoration: const InputDecoration(
-                                        hintText: 'Search',
-                                        hintStyle: TextStyle(
+                                      decoration: InputDecoration(
+                                        hintText: l10n.commonSearch,
+                                        hintStyle: const TextStyle(
                                             color: Colors.white30,
                                             fontSize: 16),
                                         border: InputBorder.none,
@@ -204,8 +206,9 @@ class _PlayableListHeaderState extends State<PlayableListHeader>
                                   Icon(CupertinoIcons.play_fill,
                                       size: 18, color: Colors.white70),
                                   const SizedBox(width: 8),
-                                  Text('Play',
-                                      style: TextStyle(color: Colors.white70)),
+                                  Text(l10n.commonPlay,
+                                      style: const TextStyle(
+                                          color: Colors.white70)),
                                 ],
                               ),
                             ),
@@ -229,8 +232,9 @@ class _PlayableListHeaderState extends State<PlayableListHeader>
                                   Icon(CupertinoIcons.shuffle,
                                       size: 18, color: Colors.white70),
                                   const SizedBox(width: 8),
-                                  Text('Shuffle',
-                                      style: TextStyle(color: Colors.white70)),
+                                  Text(l10n.commonShuffle,
+                                      style: const TextStyle(
+                                          color: Colors.white70)),
                                 ],
                               ),
                             ),

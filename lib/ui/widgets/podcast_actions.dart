@@ -1,3 +1,4 @@
+import 'package:app/l10n/generated/app_localizations.dart';
 import 'package:app/models/models.dart';
 import 'package:app/providers/providers.dart';
 import 'package:app/ui/widgets/widgets.dart';
@@ -10,20 +11,22 @@ Future<bool> confirmUnsubscribePodcast(
   BuildContext context, {
   required Podcast podcast,
 }) async {
+  final l10n = AppLocalizations.of(context);
+
   final confirmed = await showCupertinoDialog<bool>(
     context: context,
     builder: (dialogContext) => CupertinoAlertDialog(
-      title: const Text('Unsubscribe?'),
-      content: Text('Unsubscribe from "${podcast.title}"?'),
+      title: Text(l10n.podcastUnsubscribeTitle),
+      content: Text(l10n.podcastUnsubscribeMessage(podcast.title)),
       actions: [
         CupertinoDialogAction(
           onPressed: () => Navigator.pop(dialogContext, false),
-          child: const Text('Cancel'),
+          child: Text(l10n.commonCancel),
         ),
         CupertinoDialogAction(
           isDestructiveAction: true,
           onPressed: () => Navigator.pop(dialogContext, true),
-          child: const Text('Unsubscribe'),
+          child: Text(l10n.podcastUnsubscribe),
         ),
       ],
     ),
@@ -40,13 +43,19 @@ Future<void> unsubscribePodcastWithFeedback(
 }) async {
   try {
     await context.read<PodcastProvider>().unsubscribePodcast(podcast);
-    if (context.mounted) showOverlay(context, caption: 'Unsubscribed');
-  } catch (_) {
     if (context.mounted) {
       showOverlay(
         context,
-        caption: 'Error',
-        message: 'Could not unsubscribe.',
+        caption: AppLocalizations.of(context).podcastUnsubscribed,
+      );
+    }
+  } catch (_) {
+    if (context.mounted) {
+      final l10n = AppLocalizations.of(context);
+      showOverlay(
+        context,
+        caption: l10n.commonError,
+        message: l10n.podcastUnsubscribeError,
         icon: CupertinoIcons.exclamationmark_triangle,
       );
     }

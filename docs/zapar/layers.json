@@ -492,6 +492,106 @@
           "lib/l10n/app_es.arb"
         ]
       }
+    },
+    {
+      "index": 10,
+      "ref": "feat/i18n-coverage",
+      "counts": {
+        "paths": 77,
+        "added": 3050,
+        "deleted": 494
+      },
+      "conflictSurface": 1240,
+      "deletedAtTip": 0,
+      "seamsTouched": [
+        "app-providers",
+        "l10n"
+      ],
+      "paths": {
+        "module": [
+          "docs/zapar/features/10-i18n-coverage.md",
+          "lib/providers/locale_provider.dart",
+          "lib/ui/screens/add_podcast_sheet.dart",
+          "lib/ui/screens/add_to_playlist.dart",
+          "lib/ui/screens/album_action_sheet.dart",
+          "lib/ui/screens/albums.dart",
+          "lib/ui/screens/artist_action_sheet.dart",
+          "lib/ui/screens/artists.dart",
+          "lib/ui/screens/create_playlist_folder_sheet.dart",
+          "lib/ui/screens/create_playlist_sheet.dart",
+          "lib/ui/screens/data_loading.dart",
+          "lib/ui/screens/downloaded.dart",
+          "lib/ui/screens/edit_album_sheet.dart",
+          "lib/ui/screens/edit_artist_sheet.dart",
+          "lib/ui/screens/edit_playlist_sheet.dart",
+          "lib/ui/screens/edit_radio_station_sheet.dart",
+          "lib/ui/screens/favorites.dart",
+          "lib/ui/screens/genre_details.dart",
+          "lib/ui/screens/genres.dart",
+          "lib/ui/screens/home.dart",
+          "lib/ui/screens/info_sheet/album_info_pane.dart",
+          "lib/ui/screens/info_sheet/artist_info_pane.dart",
+          "lib/ui/screens/info_sheet/info_sheet.dart",
+          "lib/ui/screens/info_sheet/lyrics_pane.dart",
+          "lib/ui/screens/library.dart",
+          "lib/ui/screens/login.dart",
+          "lib/ui/screens/main.dart",
+          "lib/ui/screens/no_connection.dart",
+          "lib/ui/screens/now_playing.dart",
+          "lib/ui/screens/playable_action_sheet.dart",
+          "lib/ui/screens/playlist_details.dart",
+          "lib/ui/screens/playlists.dart",
+          "lib/ui/screens/podcast_action_sheet.dart",
+          "lib/ui/screens/podcasts.dart",
+          "lib/ui/screens/radio_now_playing.dart",
+          "lib/ui/screens/radio_station_action_sheet.dart",
+          "lib/ui/screens/radio_stations.dart",
+          "lib/ui/screens/recently_played.dart",
+          "lib/ui/screens/search.dart",
+          "lib/ui/screens/songs.dart",
+          "lib/ui/screens/two_factor_challenge.dart",
+          "lib/ui/widgets/form_sheet.dart",
+          "lib/ui/widgets/language_button.dart",
+          "lib/ui/widgets/mini_player.dart",
+          "lib/ui/widgets/oops_box.dart",
+          "lib/ui/widgets/playable_list_header.dart",
+          "lib/ui/widgets/playable_list_sort_button.dart",
+          "lib/ui/widgets/playable_row.dart",
+          "lib/ui/widgets/playlist_row.dart",
+          "lib/ui/widgets/podcast_actions.dart",
+          "lib/ui/widgets/profile_avatar.dart",
+          "lib/ui/widgets/radio_station_actions.dart",
+          "lib/ui/widgets/sliver_playable_list.dart",
+          "lib/ui/widgets/swipe_to_queue_dismissible.dart",
+          "test/l10n/arb_parity_test.dart",
+          "test/l10n/date_format_test.dart",
+          "test/providers/locale_provider_test.dart",
+          "test/ui/app_test.dart",
+          "test/ui/screens/create_playlist_folder_test.dart",
+          "test/ui/screens/create_playlist_sheet_test.dart",
+          "test/ui/screens/genres_screen_test.dart",
+          "test/ui/screens/podcast_action_sheet_test.dart",
+          "test/ui/widgets/form_sheet_test.dart",
+          "test/ui/widgets/language_button_test.dart",
+          "test/ui/widgets/swipe_to_queue_dismissible_test.dart"
+        ],
+        "central": [
+          "docs/zapar/README.md",
+          "docs/zapar/delivery.md",
+          "docs/zapar/mapping.md",
+          "lib/app_providers.dart",
+          "lib/main.dart",
+          "lib/providers/providers.dart",
+          "lib/ui/app.dart",
+          "lib/ui/widgets/widgets.dart",
+          "lib/utils/preferences.dart",
+          "lib/utils/quick_actions.dart"
+        ],
+        "seam": [
+          "lib/l10n/app_en.arb",
+          "lib/l10n/app_es.arb"
+        ]
+      }
     }
   ]
 }

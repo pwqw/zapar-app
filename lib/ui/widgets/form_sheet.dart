@@ -1,4 +1,5 @@
 import 'package:app/constants/constants.dart';
+import 'package:app/l10n/generated/app_localizations.dart';
 import 'package:app/ui/widgets/widgets.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -110,7 +111,7 @@ class _FormSheetState extends State<_FormSheet> {
                         onPressed:
                             _submitting ? null : () => Navigator.pop(context),
                         child: Text(
-                          'Cancel',
+                          AppLocalizations.of(context).commonCancel,
                           style: TextStyle(
                             color:
                                 _submitting ? Colors.white24 : Colors.white54,
@@ -251,7 +252,7 @@ class FormDropdown<T> extends StatelessWidget {
   final T? value;
   final List<T> items;
   final String Function(T) labelBuilder;
-  final String placeholder;
+  final String? placeholder;
   final ValueChanged<T?> onChanged;
   final IconData icon;
 
@@ -261,12 +262,15 @@ class FormDropdown<T> extends StatelessWidget {
     required this.items,
     required this.labelBuilder,
     required this.onChanged,
-    this.placeholder = 'Select',
+    this.placeholder,
     this.icon = CupertinoIcons.chevron_down,
   }) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
+    final effectivePlaceholder =
+        placeholder ?? AppLocalizations.of(context).commonSelect;
+
     return Container(
       decoration: BoxDecoration(
         color: CupertinoColors.tertiarySystemFill,
@@ -281,7 +285,7 @@ class FormDropdown<T> extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 12),
           icon: Icon(icon, size: 12, color: CupertinoColors.systemGrey),
           hint: Text(
-            placeholder,
+            effectivePlaceholder,
             style: const TextStyle(
               fontSize: 14,
               color: CupertinoColors.placeholderText,

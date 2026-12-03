@@ -13,6 +13,7 @@ export 'gradient_decorated_container.dart';
 export 'google_consent_dialog.dart';
 export 'google_sign_in_button.dart';
 export 'horizontal_card_scroller.dart';
+export 'language_button.dart';
 export 'marquee_text.dart';
 export 'message_overlay.dart';
 export 'mini_player.dart';

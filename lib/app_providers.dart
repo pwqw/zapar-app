@@ -5,6 +5,7 @@ import 'package:provider/single_child_widget.dart';
 List<SingleChildWidget> buildKoelSingleChildProviders({
   AuthProvider? authProvider,
   ConsentProvider? consentProvider,
+  LocaleProvider? localeProvider,
 }) {
   return [
     authProvider == null
@@ -18,6 +19,12 @@ List<SingleChildWidget> buildKoelSingleChildProviders({
         : ChangeNotifierProvider.value(
             value: consentProvider,
           ),
+    localeProvider == null
+        ? ChangeNotifierProvider(
+            create: (_) => LocaleProvider(),
+            lazy: false,
+          )
+        : ChangeNotifierProvider.value(value: localeProvider),
     ChangeNotifierProvider(create: (_) => BrandingProvider()),
     ChangeNotifierProvider(create: (_) => WelcomeMessageProvider()),
     ChangeNotifierProvider(create: (_) => ArtistProvider()),
