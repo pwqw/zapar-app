@@ -1,3 +1,4 @@
+import 'package:app/constants/constants.dart';
 import 'package:flutter/material.dart';
 
 class GradientDecoratedContainer extends StatelessWidget {
@@ -11,15 +12,18 @@ class GradientDecoratedContainer extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      child: child,
       padding: padding,
       decoration: const BoxDecoration(
-        image: DecorationImage(
-          image: AssetImage('assets/images/background.webp'),
-          fit: BoxFit.cover,
-          alignment: Alignment.bottomLeft,
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [
+            AppColors.gradientStart,
+            AppColors.gradientEnd,
+          ],
         ),
       ),
+      child: child,
     );
   }
 }

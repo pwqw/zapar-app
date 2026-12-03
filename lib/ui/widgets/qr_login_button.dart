@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:app/constants/constants.dart';
 import 'package:flutter/material.dart';
 import 'package:native_qr/native_qr.dart';
 
@@ -11,10 +12,11 @@ class QrLoginButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ElevatedButton(
-      child: Icon(Icons.qr_code, size: 32),
+      child: const Icon(Icons.qr_code, size: 32),
       style: ElevatedButton.styleFrom(
         backgroundColor: Colors.transparent,
-        shape: CircleBorder(),
+        foregroundColor: AppColors.highlight,
+        shape: const CircleBorder(),
       ),
       onPressed: () async {
         try {

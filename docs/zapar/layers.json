@@ -124,6 +124,58 @@
           "docs/zapar/"
         ]
       }
+    },
+    {
+      "index": 2,
+      "ref": "feat/branding",
+      "counts": {
+        "paths": 73,
+        "added": 686,
+        "deleted": 78
+      },
+      "conflictSurface": 860,
+      "deletedAtTip": 0,
+      "seamsTouched": [
+        "theme-tokens",
+        "identity",
+        "branding-core",
+        "web-dev"
+      ],
+      "paths": {
+        "module": [
+          "lib/models/branding_identity.dart",
+          "lib/providers/branding_provider.dart",
+          "test/models/branding_identity_test.dart",
+          "test/providers/branding_provider_test.dart",
+          "test/ui/theme_test.dart",
+          "docs/zapar/features/02-branding.md",
+          "assets/images/",
+          "android/app/src/main/res/mipmap-*/",
+          "android/app/src/main/res/drawable*/",
+          "ios/Runner/Assets.xcassets/AppIcon.appiconset/",
+          "ios/Runner/Assets.xcassets/LaunchImage.imageset/"
+        ],
+        "central": [
+          "lib/constants/colors.dart",
+          "lib/constants/strings.dart",
+          "lib/ui/theme_data.dart",
+          "lib/ui/app.dart",
+          "lib/ui/screens/login.dart",
+          "lib/ui/screens/initial.dart",
+          "lib/ui/screens/playable_action_sheet.dart",
+          "lib/ui/widgets/",
+          "lib/app_providers.dart",
+          "lib/providers/providers.dart",
+          "lib/models/models.dart",
+          "android/app/src/main/AndroidManifest.xml",
+          "ios/Runner/Info.plist",
+          "ios/Runner.xcodeproj/project.pbxproj",
+          "ios/Runner/Base.lproj/LaunchScreen.storyboard",
+          "pubspec.yaml",
+          "web/index.html"
+        ],
+        "seam": []
+      }
     }
   ]
 }
