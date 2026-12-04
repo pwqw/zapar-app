@@ -147,15 +147,16 @@ later change does not reintroduce age by inertia. See [`backend-gaps.md`](backen
 **Date:** 2026-12-03.
 
 **Context.** Reports, explicit content and moderation have no backend API in `web main`. Implementing
-them in the app would mean inventing endpoints and dead UI. The release-1 scope is already the twelve
-product layers.
+them in the app would mean inventing endpoints and dead UI. The release-1 scope is already the eleven
+product layers through layer 11.
 
-**Decision.** C3 (reports), C4 (explicit) and C5 (moderation), and app layer 12
+**Decision.** C3 (reports), C4 (explicit) and C5 (moderation), and the planned app layer 13
 (`feat/trust-safety`), are **release 2 / post-release**. Release 1 closes at layer 11.
 
-**Consequences.** Release 1 has no report button, no explicit label and no moderation state. Layer 12
-is written only after C3–C5 are merged and, for the release, deployed. Layer 12 waits for its backend;
-it never blocks layer 11 or the release 1 tag, and it does not fake the capability.
+**Consequences.** Release 1 has no report button, no explicit label and no moderation state. Layer 13
+is written only after C3–C5 are merged and, for the release, deployed. Layer 13 has no anchor yet and
+waits for its backend; it never blocks layer 11, layer 12 or the release 1 tag, and it does not fake the
+capability.
 
 ## ADR 11 — No host toolchain; gates in CI or the development container
 

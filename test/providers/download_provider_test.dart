@@ -2,6 +2,7 @@ import 'package:app/models/song.dart';
 import 'package:app/providers/download_provider.dart';
 import 'package:app/providers/playable_provider.dart';
 import 'package:app/services/log_service.dart';
+import 'package:app/utils/preferences.dart' as preferences;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get_storage/get_storage.dart';
 
@@ -50,6 +51,21 @@ void main() {
     expect(
       LogService.instance.entries.single.message,
       contains('anonymous sessions'),
+    );
+  });
+
+  test('records nothing when the transfer fails', () async {
+    preferences.host = 'http://127.0.0.1:1';
+    final provider = buildProvider();
+    final song = Song.fake();
+
+    await provider.download(playable: song);
+
+    expect(provider.has(playable: song), isFalse);
+    expect(provider.playables, isEmpty);
+    expect(
+      LogService.instance.entries.single.message,
+      contains('Download failed for ${song.id}'),
     );
   });
 }

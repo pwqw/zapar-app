@@ -1,9 +1,13 @@
+import 'package:app/app_state.dart';
 import 'package:app/enums.dart';
 import 'package:app/models/artist.dart';
 import 'package:app/models/album.dart';
 import 'package:app/models/song.dart';
+import 'package:app/utils/preferences.dart' as preferences;
 import 'package:app/values/playable_sort_config.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+import '../helpers/api_test_setup.dart';
 
 void main() {
   group('Song.fromJson', () {
@@ -339,6 +343,46 @@ void main() {
       final songs = Song.fakeMany(3);
       final ids = songs.map((s) => s.id).toSet();
       expect(ids.length, 3);
+    });
+  });
+
+  group('Song.sourceUrl', () {
+    setUpAll(initApiTestEnvironment);
+    setUp(() {
+      AppState.clear();
+      setUpApiTest();
+      preferences.audioToken = 'audio-token';
+    });
+    tearDown(() {
+      preferences.audioToken = null;
+      preferences.storage.remove('transcoding');
+      tearDownApiTest();
+    });
+
+    test('always points at the stored file', () {
+      final song = Song.fake(id: 'song-1');
+
+      expect(song.sourceUrl, matches(RegExp(r'^.*/play/song-1\?t=.*$')));
+      expect(song.sourceUrl, isNot(contains('/transcode')));
+      expect(song.sourceUrl, isNot(contains('/1/128')));
+    });
+
+    test('ignores a stored transcoding preference', () {
+      preferences.storage.write('transcoding', true);
+      final song = Song.fake(id: 'song-2');
+
+      expect(song.sourceUrl, contains('/play/song-2?t='));
+      expect(song.sourceUrl, isNot(contains('/1/128')));
+    });
+
+    test('does not cache the audio token', () {
+      final song = Song.fake(id: 'song-3');
+
+      expect(song.sourceUrl, contains('t=audio-token'));
+
+      preferences.audioToken = 'refreshed';
+
+      expect(song.sourceUrl, contains('t=refreshed'));
     });
   });
 }

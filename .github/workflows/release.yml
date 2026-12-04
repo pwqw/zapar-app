@@ -168,21 +168,40 @@ jobs:
             --dart-define=KOEL_HOST="$KOEL_HOST" \
             --dart-define=GOOGLE_SERVER_CLIENT_ID="$GOOGLE_SERVER_CLIENT_ID"
 
-      - name: Verify artifacts
+      # AGP writes output-metadata.json for APK outputs, never for an AAB, so the
+      # bundle is verified from its own manifest and the version contract from the APK.
+      - name: Verify signed artifacts
         env:
           VERSION_NAME: ${{ needs.validate.outputs.version_name }}
           VERSION_CODE: ${{ needs.validate.outputs.version_code }}
         run: |
-          test -f build/app/outputs/bundle/release/app-release.aab
-          test -f build/app/outputs/flutter-apk/app-release.apk
-          for metadata in build/app/outputs/bundle/release/output-metadata.json \
-                          build/app/outputs/apk/release/output-metadata.json; do
-            test -f "$metadata" || { echo "::error::missing $metadata"; exit 1; }
-            code="$(jq -r '.elements[0].versionCode' "$metadata")"
-            name="$(jq -r '.elements[0].versionName' "$metadata")"
-            [ "$code" = "$VERSION_CODE" ] || { echo "::error::$metadata versionCode $code != $VERSION_CODE"; exit 1; }
-            [ "$name" = "$VERSION_NAME" ] || { echo "::error::$metadata versionName $name != $VERSION_NAME"; exit 1; }
-          done
+          AAB=build/app/outputs/bundle/release/app-release.aab
+          APK=build/app/outputs/flutter-apk/app-release.apk
+          APK_METADATA=build/app/outputs/apk/release/output-metadata.json
+
+          test -f "$AAB" || { echo "::error::missing $AAB"; exit 1; }
+          test -f "$APK" || { echo "::error::missing $APK"; exit 1; }
+          test -s "$AAB" || { echo "::error::empty $AAB"; exit 1; }
+          test -s "$APK" || { echo "::error::empty $APK"; exit 1; }
+
+          if [ -f "$APK_METADATA" ]; then
+            BUILT_CODE="$(jq -r '.elements[0].versionCode' "$APK_METADATA")"
+            BUILT_NAME="$(jq -r '.elements[0].versionName' "$APK_METADATA")"
+          else
+            SDK="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-}}"
+            AAPT2="$(find "$SDK/build-tools" -maxdepth 2 -name aapt2 -type f 2>/dev/null | sort -V | tail -1)"
+            [ -n "$AAPT2" ] || { echo "::error::no APK metadata and no aapt2 under '$SDK/build-tools'"; exit 1; }
+            BADGING="$("$AAPT2" dump badging "$APK" | head -1)"
+            BUILT_CODE="$(printf '%s' "$BADGING" | sed -n "s/.*versionCode='\([0-9]*\)'.*/\1/p")"
+            BUILT_NAME="$(printf '%s' "$BADGING" | sed -n "s/.*versionName='\([^']*\)'.*/\1/p")"
+          fi
+
+          [ "$BUILT_CODE" = "$VERSION_CODE" ] || { echo "::error::APK versionCode $BUILT_CODE != $VERSION_CODE"; exit 1; }
+          [ "$BUILT_NAME" = "$VERSION_NAME" ] || { echo "::error::APK versionName $BUILT_NAME != $VERSION_NAME"; exit 1; }
+
+          unzip -l "$AAB" | grep -q 'base/manifest/AndroidManifest.xml' || { echo "::error::$AAB has no base manifest"; exit 1; }
+          unzip -l "$AAB" | grep -q 'BundleConfig.pb' || { echo "::error::$AAB is not an app bundle"; exit 1; }
+          unzip -p "$AAB" base/manifest/AndroidManifest.xml | grep -qaF "$VERSION_NAME" || { echo "::error::$AAB does not carry versionName $VERSION_NAME"; exit 1; }
 
       - uses: actions/upload-artifact@v7
         with:
@@ -232,12 +251,19 @@ jobs:
         with:
           name: release-apk
           path: release-assets
+      - name: Name the assets after the tag
+        env:
+          TAG: ${{ needs.validate.outputs.tag }}
+        run: |
+          for extension in aab apk; do
+            mv "release-assets/app-release.$extension" "release-assets/$TAG.$extension"
+          done
       - uses: softprops/action-gh-release@v3
         with:
           tag_name: ${{ needs.validate.outputs.tag }}
           name: Zapar ${{ needs.validate.outputs.version_name }}
           target_commitish: ${{ github.sha }}
           files: |
-            release-assets/app-release.aab
-            release-assets/app-release.apk
+            release-assets/*.aab
+            release-assets/*.apk
           fail_on_unmatched_files: true

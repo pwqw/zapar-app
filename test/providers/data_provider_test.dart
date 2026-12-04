@@ -82,39 +82,45 @@ void main() {
     expect(provider.assignableRoles, isEmpty);
   });
 
-  test(
-    'prefers uses_last_fm and supports_transcoding over the legacy keys',
-    () async {
-      CapturingClient()
-        ..willReturn(
-          json: {
-            ...basePayload(),
-            'uses_last_fm': true,
-            'use_last_fm': false,
-            'supports_transcoding': true,
-            'transcoding': false,
-          },
-        )
-        ..install();
-
-      await buildProvider().init();
-
-      expect(AppState.get(['app', 'useLastFm']), isTrue);
-      expect(AppState.get(['app', 'transcoding']), isTrue);
-    },
-  );
-
-  test('still reads the legacy use_last_fm and transcoding keys', () async {
+  test('prefers uses_last_fm over the legacy key', () async {
     CapturingClient()
       ..willReturn(
-        json: {...basePayload(), 'use_last_fm': true, 'transcoding': true},
+        json: {...basePayload(), 'uses_last_fm': true, 'use_last_fm': false},
       )
       ..install();
 
     await buildProvider().init();
 
     expect(AppState.get(['app', 'useLastFm']), isTrue);
-    expect(AppState.get(['app', 'transcoding']), isTrue);
+  });
+
+  test('still reads the legacy use_last_fm key', () async {
+    CapturingClient()
+      ..willReturn(json: {...basePayload(), 'use_last_fm': true})
+      ..install();
+
+    await buildProvider().init();
+
+    expect(AppState.get(['app', 'useLastFm']), isTrue);
+  });
+
+  test('never records a transcoding preference', () async {
+    final payloads = [
+      {...basePayload(), 'supports_transcoding': true},
+      {...basePayload(), 'supports_transcoding': false},
+      {...basePayload(), 'transcoding': true},
+    ];
+
+    for (final payload in payloads) {
+      AppState.clear();
+      CapturingClient()
+        ..willReturn(json: payload)
+        ..install();
+
+      await buildProvider().init();
+
+      expect(AppState.get(['app', 'transcoding']), isNull);
+    }
   });
 
   test(

@@ -70,10 +70,8 @@ class DataProvider with ChangeNotifier {
     ], _flag(data, 'uses_last_fm', 'use_last_fm'));
     AppState.set(['app', 'songCount'], data['song_count']);
     AppState.set(['app', 'cdnUrl'], data['cdn_url']);
-    AppState.set([
-      'app',
-      'transcoding',
-    ], _flag(data, 'supports_transcoding', 'transcoding'));
+    // Zapar divergence from upstream: `supports_transcoding` is intentionally
+    // not read. Playback always requests the stored file (see `Song.sourceUrl`).
 
     _allowsDownload = data['allows_download'] == true;
 

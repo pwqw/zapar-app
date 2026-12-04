@@ -1,8 +1,8 @@
 ---
-description: Runbook for the six backend items the app may need - C1 Google mobile SSO, C2 age (closed), C3-C5 trust and safety, C6 legal/account - with contracts, tests, gates and human doors.
+description: Runbook for the seven backend items the app may need - C1 Google mobile SSO, C2 age (closed), C3-C5 trust and safety, C6 legal/account, C7 raw playback and public http radio - with contracts, tests, gates and human doors.
 ---
 
-# Backend runbook: C1–C6
+# Backend runbook: C1–C7
 
 Each item below is implemented in `/proyectos/zapar/web`, from this session, under the rules in
 [`cross-repo.md`](cross-repo.md) and `web/AGENTS.md`. A normal item is a new layer at the tip of the
@@ -151,6 +151,54 @@ it. A moderation queue, approve/reject actions, notification and a publication g
 Not a blocker for the app. If the product asks for it: 30-day account deletion, a contact channel and
 a creator dashboard. It is planned and implemented in `web` as its own layer, with its own page and
 tests. The app does not depend on it.
+
+## C7 — Raw playback and public http radio
+
+**Why.** The app stops asking the server to transcode and is Android-only: it can open a legacy
+`http://` station directly. Two server rules still stand in the way. The raw `play` route can fall back
+to ffmpeg, which changes the bytes the app expects to store and play as-is. And
+`app/Rules/SafeRadioStreamUrl.php` rejects every `http://` station while the request is secure, which
+is always the case against `https://zap.ar`, so a public `http://` station cannot be created at all.
+
+**`web` layer.** New layer at the tip.
+
+**Contract.**
+
+```text
+GET /play/{songId}?t=<token>          # no transcode segment
+  -> 200 stored bytes, byte for byte
+     Content-Type: audio/flac | audio/ogg | audio/mp4 | audio/mpeg
+     Accept-Ranges: bytes
+     Range: bytes=<start>-<end> -> 206 with the same bytes and Content-Range
+  -> no ffmpeg invocation and no transcoded body
+
+POST/PUT /api/radio/stations
+  { name, url: "http://host:8000/stream", is_public? }
+  -> 201/200 resource          # accepted over https
+  -> 422 validation            # SSRF and origin checks still apply
+
+GET /api/data
+  supports_transcoding: true|false    # may keep being advertised; the client ignores it
+```
+
+**Implementation.**
+
+- Serve the stored file on the raw path: real `Content-Type`, `Accept-Ranges: bytes`, `Range` support
+  and `206`/`Content-Range`; never invoke ffmpeg and never change the stored format or quality.
+- Inspect how the bytes leave PHP-FPM. If PHP relays the file, propose `X-Accel-Redirect` (or the
+  existing equivalent) and report the infrastructure change before touching nginx.
+- Remove the mixed-content rejection from `SafeRadioStreamUrl.php` while keeping `SafeUrl` and
+  `RadioStationOriginResolver` untouched: SSRF, redirect hops and public-IP validation stay.
+- Update the tests that pin the old rejection and add the public `http` station created over an
+  `https` request.
+- Keep `supports_transcoding` in `/api/data`; it is informational and the app does not read it.
+- Tests: raw bytes and `Content-Type` per format, `Range` request and `206`, no ffmpeg on the raw path,
+  `https` request creating an `http` station, SSRF rejection still active, redirect hops still capped.
+- The browser build remains unable to play `http` radio because of mixed content. That is expected:
+  the web build is a development stub and is not distributed.
+
+**App return.** Layer 12 `feat/serverless-playback` consumes this contract; when the `/web` layer is
+deployed, record the new `web main` SHA in `api-contract.md`.
 
 ## Checklist for every item
 

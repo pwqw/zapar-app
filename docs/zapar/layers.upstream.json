@@ -226,6 +226,22 @@
         "release-version"
       ],
       "note": "Recorridos de captura solo en CI con flutter drive: login, consentimiento, home, biblioteca, radio y reproductor en phone, tablet7 y tablet10; driver que escribe PNG con el form factor real, claves estables en las pantallas, release/version.json listo y el workflow de layer 0 consumido sin tocarlo."
+    },
+    {
+      "index": 12,
+      "ref": "feat/serverless-playback",
+      "state": "delivered",
+      "pages": [
+        "docs/zapar/features/12-serverless-playback.md"
+      ],
+      "requires": [
+        "audio-engine",
+        "feature-flags",
+        "guards",
+        "identity",
+        "docs"
+      ],
+      "note": "Saca al servidor del camino del audio: canciones y descargas piden el archivo almacenado sin segmento de transcode, la radio http pasa por un relé loopback que normaliza la línea ICY, Android usa Network Security Config para hosts dinámicos y `supports_transcoding` queda ignorado a propósito."
     }
   ]
 }

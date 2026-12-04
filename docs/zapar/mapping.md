@@ -24,17 +24,20 @@ area, and where an upstream conflict belongs.
 | 9 | `feat/radio-direct` | Radio URL, stream origins, now-playing, buffering/error. | `09-radio-direct.md` |
 | 10 | `feat/i18n-coverage` | ARB audit, ES/EN, dates/numbers, errors, language selector. | layer page |
 | 11 | `feat/screenshots` | `integration_test/`, `test_driver/`, journeys, keys, matrix, artifacts. | `11-screenshots.md` |
-| 12 | `feat/trust-safety` | Report sheet, explicit label/filter, moderation state. | layer page |
+| 12 | `feat/serverless-playback` | Raw file playback/downloads, ICY relay, Android network security config, transcode-flag removal. | `12-serverless-playback.md` |
+| 13 | `feat/trust-safety` | Report sheet, explicit label/filter, moderation state. **Backlog, not built.** | layer page |
 
 Layer pages live in `docs/zapar/features/` and are added with their layer. The folder has the base,
 logging, branding, consent, anonymous-session, Google Sign-In, roles/visibility, my-songs,
-welcome-message, radio-direct, i18n and screenshots pages; each later layer adds `NN-<slug>.md`.
+welcome-message, radio-direct, i18n, screenshots and serverless-playback pages; each later layer adds
+`NN-<slug>.md`. Layer 13 has no commit and no page yet, so today the stack is 13 commits (layers
+0–12).
 
 ## 2. Platform files
 
 | Area | Files | Owner |
 |---|---|---|
-| Identity | `android/app/build.gradle`, `android/build.gradle`, `AndroidManifest.xml`, `MainActivity.kt`, `ios/Runner.xcodeproj/project.pbxproj`, `ios/Runner/Info.plist` | `base/zapar` |
+| Identity | `android/app/build.gradle`, `android/build.gradle`, `AndroidManifest.xml`, `MainActivity.kt`, `ios/Runner.xcodeproj/project.pbxproj`, `ios/Runner/Info.plist` | `base/zapar`; layer 12 adds the network security config reference |
 | Host and strings | `lib/constants/strings.dart`, `lib/constants/constants.dart` | `base/zapar`; branding edits the display name |
 | API client | `lib/utils/api_request.dart` | `base/zapar`; logging adds its hook, consent adds the 403 gate, anonymous sessions add the 401 expiry hook, Google SSO the `authenticated` flag, roles/visibility the empty-2xx rule; every layer calls through it |
 | Platform | `lib/utils/platform_compat.dart` | `base/zapar` |
@@ -76,7 +79,7 @@ resolves the conflict and the later layers inherit the result.
 |---|---|---|
 | `pubspec.yaml`, `pubspec.lock` | Flutter/dependency bump | `base/zapar`, then replay all layers |
 | `android/app/build.gradle`, `android/build.gradle` | AGP, Kotlin, targetSdk, version code | `base/zapar` |
-| `android/app/src/main/AndroidManifest.xml`, `MainActivity.kt` | Package, permissions, activity | `base/zapar` |
+| `android/app/src/main/AndroidManifest.xml`, `MainActivity.kt` | Package, permissions, activity, cleartext policy | `base/zapar`; layer 12 owns the network security config |
 | `ios/Runner.xcodeproj/project.pbxproj` | Bundle id, deployment target, Podfile | `base/zapar` |
 | `lib/main.dart` | Provider and audio bootstrap | `base/zapar`; a layer that registers a provider |
 | `lib/router.dart` | Route table | `base/zapar`; the layer that adds the screen |

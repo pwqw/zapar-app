@@ -81,7 +81,8 @@ guards: ## Run repository guards with Node in Docker
 	$(DOCKER_RUN) bash -c 'node --test scripts/guards/*.test.mjs \
 		&& node scripts/guards/agentic-docs-guard.mjs \
 		&& node scripts/guards/package-identity-guard.mjs \
-		&& node scripts/guards/release-version-guard.mjs'
+		&& node scripts/guards/release-version-guard.mjs \
+		&& node scripts/guards/android-network-guard.mjs'
 
 clean: ## Remove build output and per-project container caches
 	$(DOCKER_RUN) flutter clean

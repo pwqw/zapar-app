@@ -124,9 +124,13 @@ or the session log.
 - The AAB and the universal APK are signed with the same keystore and share the same versionCode.
   The old `versionCode * 10 + ABI` multiplication is gone.
 - The AAB is the Play artifact. The APK exists for the GitHub Release and for manual re-upload.
-- Both artifacts are attached to the release, so a Play outage does not destroy the build.
-- The versionCode and versionName in the AGP output metadata (`output-metadata.json` for both the AAB
-  and the APK) must equal the workflow's computed values; a mismatch aborts.
+- Both artifacts are attached to the release under the tag name (`<tag>.aab` and `<tag>.apk`), so a
+  Play outage does not destroy the build.
+- The APK versionCode and versionName must equal the workflow's computed values. They come from the
+  AGP APK metadata (`build/app/outputs/apk/release/output-metadata.json`) and fall back to `aapt2`
+  when that file is absent. AGP writes no such metadata for a bundle, so the AAB is verified from its
+  own manifest: `base/manifest/AndroidManifest.xml`, `BundleConfig.pb` and the versionName must be
+  present. A mismatch aborts.
 
 ## 7. Promotion and rollback
 

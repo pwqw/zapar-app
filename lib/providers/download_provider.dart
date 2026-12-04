@@ -83,10 +83,9 @@ class DownloadProvider with StreamSubscriber {
 
       serializedPlayables.forEach((json) {
         var playable = Playable.fromJson(json);
-        final path = downloadFilePath(directory, playable.cacheKey);
+        final path = findDownloadPath(directory, playable.cacheKey);
 
-        if (downloadFileExists(path) &&
-            !_downloads.any((d) => d.playable == playable)) {
+        if (path != null && !_downloads.any((d) => d.playable == playable)) {
           _downloads.add(Download(playable: playable, path: path));
         }
       });
@@ -116,9 +115,24 @@ class DownloadProvider with StreamSubscriber {
     }
 
     final directory = await downloadsDir;
-    final path = downloadFilePath(directory, playable.cacheKey);
+    final String path;
 
-    await saveDownload(playable.sourceUrl, path);
+    try {
+      path = await saveDownload(
+        playable.sourceUrl,
+        directory,
+        playable.cacheKey,
+      );
+    } catch (error, stackTrace) {
+      LogService.instance.error(
+        'Download failed for ${playable.id}.',
+        error: error,
+        stackTrace: stackTrace,
+      );
+
+      return;
+    }
+
     final download = Download(playable: playable, path: path);
     _playableStorage.write(
       serializedPlayableKey,

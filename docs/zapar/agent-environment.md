@@ -59,9 +59,10 @@ conflicts with `AGENTS.md`, the skill is wrong.
 
 ## 6. Layers
 
-The stack is `base/zapar` plus one commit per layer. Layer 12 `feat/trust-safety` is declared in the
-backlog but not built: it has no `features/12-trust-safety.md` and no anchor commit yet. A change
-enters the layer that owns it; a fix rewrites that layer instead of adding a commit.
+The stack is `base/zapar` plus one commit per layer. Layer 12 `feat/serverless-playback` is built. The
+planned layer 13 `feat/trust-safety` is declared in the backlog but not built: it has no
+`features/13-trust-safety.md` and no anchor commit yet. A change enters the layer that owns it; a fix
+rewrites that layer instead of adding a commit.
 
 ## 7. Platform
 

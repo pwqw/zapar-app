@@ -26,7 +26,7 @@ tree before implementing a layer and update this page with the new SHA and the e
 | `uses_radio` | Radio is enabled; when `false` every `/api/radio/*` route answers `404`. |
 | `uses_podcasts` | Show podcast surfaces if upstream renders them. |
 | `uses_last_fm` | Last.fm is configured on the server. |
-| `supports_transcoding` | The server can transcode; the app still plays the URL it is given. |
+| `supports_transcoding` | Informational; the app ignores it and never requests a transcode segment. |
 | `supports_presigned_uploads` | The storage driver issues presigned upload URLs. |
 | `koel_plus.active` | A Plus license is active. With the role it decides whether upload is possible. |
 | `koel_plus.forced` | Plus is forced by license; there is no paid upsell. |
@@ -128,6 +128,13 @@ missing button that pretends the action succeeded.
 
 ## 8. Content and radio
 
+Song playback uses `GET /play/{songId}?t=<audio-token>` with no transcode segment. The response is the
+stored file byte for byte, with its real `Content-Type`, `Accept-Ranges: bytes` and `Range` support.
+The app never builds `/play/{id}/1/128` or any other transcode path, and `supports_transcoding` in
+`/api/data` is ignored even while the server keeps advertising it. The server side of this contract is
+C7 in [`backend-gaps.md`](backend-gaps.md).
+
+
 | Resource | Visibility fields |
 |---|---|
 | Song | `is_public`, `owner_id`. No `permissions` and no `is_shareable`. |
@@ -151,6 +158,9 @@ missing button that pretends the action succeeded.
 
 - The app streams directly from `station.url`. There is no proxy: `/api/radio/stream/{id}` and
   `stream-url` are not registered and answer `404`.
+- `station.url` may be `http` or `https`. The app opens `https` directly and sends `http` through a
+  loopback relay that only normalizes the legacy `ICY <code>` status line. Creating an `http` station
+  over an `https` request still needs C7 in [`backend-gaps.md`](backend-gaps.md).
 - `GET /api/radio/stations/{id}/now-playing` returns `{ stream_title, updated_at }`, with both `null`
   while the station reports no ICY metadata. The server caches it for 15 s: poll at most every 15 s
   and only while the station is playing.
@@ -182,8 +192,10 @@ missing button that pretends the action succeeded.
 - `allows_download` is an installation setting, not a per-user right. When it is off the server does
   not register `GET /api/songs/{song}/download-url` at all, so the route answers `404`.
 - An anonymous session gets `403` even when the flag is on.
-- There is no batch endpoint: the app requests one signed URL per song and downloads it itself. `/api/data`
-  still reports `supports_batch_downloading` (the `zip` extension), but no batch route is registered.
+- Downloads use the same raw URL as playback, `GET /play/{songId}?t=<audio-token>`: the app streams the
+  body to disk, keeps the real extension from `Content-Type` and never asks for a transcode segment.
+  `/api/data` still reports `supports_batch_downloading` (the `zip` extension), but no batch route is
+  registered and the app does not call one.
 
 ## 11. Plus
 

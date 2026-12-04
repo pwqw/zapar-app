@@ -637,6 +637,68 @@
           "release/version.json"
         ]
       }
+    },
+    {
+      "index": 12,
+      "ref": "feat/serverless-playback",
+      "counts": {
+        "paths": 39,
+        "added": 2280,
+        "deleted": 132
+      },
+      "conflictSurface": 420,
+      "deletedAtTip": 0,
+      "seamsTouched": [
+        "audio-engine",
+        "feature-flags",
+        "guards",
+        "identity",
+        "docs"
+      ],
+      "paths": {
+        "module": [
+          "android/app/src/main/res/xml/network_security_config.xml",
+          "docs/zapar/features/12-serverless-playback.md",
+          "lib/exceptions/download_exception.dart",
+          "lib/services/icy_relay.dart",
+          "lib/services/icy_relay_io.dart",
+          "lib/services/icy_relay_stub.dart",
+          "scripts/guards/android-network-guard.mjs",
+          "scripts/guards/android-network-guard.test.mjs",
+          "test/models/song_test.dart",
+          "test/providers/data_provider_test.dart",
+          "test/providers/download_provider_test.dart",
+          "test/providers/radio_player_provider_test.dart",
+          "test/services/download_storage_test.dart",
+          "test/services/icy_relay_test.dart"
+        ],
+        "central": [
+          "AGENTS.md",
+          "Makefile",
+          "android/app/src/main/AndroidManifest.xml",
+          "docs/zapar/README.md",
+          "docs/zapar/agent-environment.md",
+          "docs/zapar/api-contract.md",
+          "docs/zapar/backend-gaps.md",
+          "docs/zapar/decisions.md",
+          "docs/zapar/delivery.md",
+          "docs/zapar/feature-modules.md",
+          "docs/zapar/features/06-roles-visibility.md",
+          "docs/zapar/features/09-radio-direct.md",
+          "docs/zapar/mapping.md",
+          "docs/zapar/workflow.md",
+          "lib/exceptions/exceptions.dart",
+          "lib/models/song.dart",
+          "lib/providers/data_provider.dart",
+          "lib/providers/download_provider.dart",
+          "lib/providers/radio_player_provider.dart",
+          "lib/services/download_storage_io.dart",
+          "lib/services/download_storage_web.dart",
+          "lib/utils/preferences.dart",
+          "package.json"
+        ],
+        "seam": []
+      }
     }
   ]
 }
