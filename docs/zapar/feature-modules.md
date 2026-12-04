@@ -109,7 +109,8 @@ because it creates the seams, but it is not a complete product. Only the tip is.
 | `feat/radio-direct` | radio provider and now-playing | `radio_station_provider`, `router`, `api_request` |
 | `feat/i18n-coverage` | ARB audit and language selector | all screens with literal copy, `l10n` |
 | `feat/screenshots` | `integration_test/`, workflows | `.github/workflows/screenshots.yml` |
-| `feat/trust-safety` | report sheet, explicit badge, moderation state | content widgets, `api_request`, `l10n` |
+| `feat/serverless-playback` | ICY relay, raw playback and download, Android network security config | `radio_player_provider`, `song`, `data_provider`, `download_provider`, `android/` |
+| `feat/trust-safety` | report sheet, explicit badge, moderation state (backlog, not built) | content widgets, `api_request`, `l10n` |
 
 The table is a map, not a permission list: the layer page names the exact files and the reason.
 

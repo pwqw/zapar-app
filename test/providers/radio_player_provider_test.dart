@@ -1,9 +1,17 @@
+import 'package:app/audio_handler.dart';
 import 'package:app/exceptions/radio_stream_exception.dart';
+import 'package:app/main.dart';
 import 'package:app/models/radio_station.dart';
 import 'package:app/providers/radio_player_provider.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
+  setUpAll(() {
+    audioHandler = KoelAudioHandler();
+  });
+
   RadioStation stationWithUrl(String url) =>
       RadioStation(id: 's1', name: 'Jazz FM', url: url);
 
@@ -60,6 +68,36 @@ void main() {
         );
         expect(RadioPlayerProvider.isPlayableUrl(url), isFalse, reason: url);
       }
+    });
+  });
+
+  group('playback URL', () {
+    test('keeps an https station URL unchanged', () async {
+      final provider = RadioPlayerProvider();
+      addTearDown(provider.dispose);
+
+      final resolved = await provider.resolvePlaybackUrl(
+        stationWithUrl('https://stream.example.com/live.mp3'),
+      );
+
+      expect(resolved, 'https://stream.example.com/live.mp3');
+    });
+
+    test('routes a plain http station through the loopback relay', () async {
+      final provider = RadioPlayerProvider();
+      addTearDown(provider.dispose);
+
+      final resolved = await provider.resolvePlaybackUrl(
+        stationWithUrl('http://stream.example.com/live.mp3'),
+      );
+
+      expect(resolved, startsWith('http://127.0.0.1:'));
+      expect(resolved, contains('/s/'));
+      expect(
+        Uri.parse(resolved).path,
+        matches(RegExp(r'^/s/[0-9a-f]{32}/stream$')),
+      );
+      expect(resolved, isNot(contains('stream.example.com')));
     });
   });
 

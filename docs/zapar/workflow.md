@@ -5,7 +5,8 @@ description: How the Zapar app stack is organized, reviewed, rebuilt, synced wit
 # Workflow: the 13-commit stack
 
 `main` is a linear stack of 13 commits over `upstream/master`: layer 0 (`base/zapar`) plus twelve
-product layers. Each tip is a local review anchor, a change enters its owning layer, and only a
+product layers, through layer 12. Layer 13 `feat/trust-safety` is planned and has no commit, so it is
+not part of those 13. Each tip is a local review anchor, a change enters its owning layer, and only a
 validated tag releases.
 
 ## 1. The stack
@@ -24,7 +25,8 @@ validated tag releases.
 | 9 | `feat/radio-direct` | Radio from the station host, now-playing, no proxy. | Existing fields |
 | 10 | `feat/i18n-coverage` | Complete ES/EN coverage and a language selector. | None |
 | 11 | `feat/screenshots` | CI journeys for login, home, library, player, radio and consent. | None |
-| 12 | `feat/trust-safety` | Report, explicit label and moderation state. | **C3–C5** |
+| 12 | `feat/serverless-playback` | Raw file playback, loopback ICY relay and cleartext radio on Android. | **C7** |
+| 13 | `feat/trust-safety` | Report, explicit label and moderation state. **Backlog, not built.** | **C3–C5** |
 
 The order is the dependency order. A layer builds only on the layers below it. `base/zapar` is the
 single declared exception: it creates seams that every later layer touches, and it is not a complete
@@ -151,8 +153,8 @@ git push origin zapar_v2.2.10-1
 | Play | Internal track, `status: completed`; production promotion is manual. |
 | Owner | The agent creates and pushes the app tag when the gates are green and the remote is reachable; if credentials are unavailable, it leaves the validated tag local and reports the block. `web` tags/deploys and Play promotion are human. |
 
-Layer 11 sets `ready: true` for release 1. Layer 12 is the release 2 cap and never blocks release 1.
-See [`release-playstore.md`](release-playstore.md).
+Layer 11 sets `ready: true` for release 1. The planned layer 13 `feat/trust-safety` is the release 2
+cap and stays unbuilt; it never blocks release 1. See [`release-playstore.md`](release-playstore.md).
 
 ## 9. References
 

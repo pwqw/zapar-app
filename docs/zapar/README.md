@@ -28,7 +28,8 @@ upstream/master f617f2f3
        +--  9   feat/radio-direct        radio from the station host
        +-- 10   feat/i18n-coverage       complete ES/EN
        +-- 11   feat/screenshots         CI visual journeys
-       +-- 12   feat/trust-safety        reports, explicit label, moderation state
+       +-- 12   feat/serverless-playback raw playback, ICY relay, cleartext radio
+       +-- 13   feat/trust-safety        reports, explicit label, moderation state (backlog)
        |
       main   <- tip of the stack: the product tree
 ```
@@ -39,8 +40,9 @@ release tags.
 
 Releases are tags `zapar_v2.2.10-Y`, cut from `main` by the agent when the gates are green (if the
 remote is unreachable, the validated tag stays local and the block is reported). Play
-promotion is human. Layer 11 closes release 1; layer 12 is release 2 and needs the trust-and-safety
-backend. `versionName` stays `2.2.10`; rebuilds increment `Y`.
+promotion is human. Layer 11 closes release 1; the planned layer 13 is release 2 and needs the
+trust-and-safety backend, so it is backlog and has no anchor yet. `versionName` stays `2.2.10`;
+rebuilds increment `Y`.
 
 ## Pages
 
@@ -58,10 +60,11 @@ backend. `versionName` stays `2.2.10`; rebuilds increment `Y`.
 | [`features/09-radio-direct.md`](features/09-radio-direct.md) | Direct radio playback, now-playing polling, publishing permissions and the public label. |
 | [`features/10-i18n-coverage.md`](features/10-i18n-coverage.md) | Complete ES/EN strings, the language selector, locale-aware dates and numbers, and the English fallback. |
 | [`features/11-screenshots.md`](features/11-screenshots.md) | The CI-only `flutter drive` journeys, the three-form-factor matrix, the defines and the PNG artifacts. |
+| [`features/12-serverless-playback.md`](features/12-serverless-playback.md) | Raw playback, the loopback ICY relay, the Android network security config and the transcode-flag removal. |
 | [`workflow.md`](workflow.md) | Layer model, anchors, where a change enters, rebuild, upstream sync and release. |
-| [`delivery.md`](delivery.md) | The ordered backlog of the app layers and the backend items C1–C6, with dependencies and gates. |
+| [`delivery.md`](delivery.md) | The ordered backlog of the app layers and the backend items C1–C7, with dependencies and gates. |
 | [`cross-repo.md`](cross-repo.md) | How to work in `../web`: access, rules, backups, gates, push and return. |
-| [`backend-gaps.md`](backend-gaps.md) | The backend runbook: C1–C6, exact contracts, tests, gates and human doors. |
+| [`backend-gaps.md`](backend-gaps.md) | The backend runbook: C1–C7, exact contracts, tests, gates and human doors. |
 | [`feature-modules.md`](feature-modules.md) | Flutter layer layout, the declared seams and the delta rule. |
 | [`mapping.md`](mapping.md) | Which layer owns which area, and where upstream conflicts fall. |
 | [`testing.md`](testing.md) | Gates, mocks, the CI-only screenshot matrix and what does not run locally. |
@@ -88,7 +91,8 @@ backend. `versionName` stays `2.2.10`; rebuilds increment `Y`.
 - **Bilingual.** Spanish and English are complete and selectable; dates and counts follow the active
   language and any other language falls back to English.
 - **A layer per capability.** Branding, consent, anonymous sessions, SSO, roles, my songs, welcome,
-  radio, i18n, screenshots and trust and safety each have an owning anchor.
+  radio, i18n, screenshots and serverless playback each have an owning anchor. Trust and safety is
+  planned as layer 13 and has no anchor yet.
 - **Screenshots in CI.** A `flutter drive` journey signs in and captures login, home, library, radio,
   player and consent on `phone`, `tablet7` and `tablet10`; the PNGs are workflow artifacts and the
   host never runs an emulator. See [`features/11-screenshots.md`](features/11-screenshots.md).

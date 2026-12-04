@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:app/exceptions/exceptions.dart';
 import 'package:app/main.dart';
 import 'package:app/models/models.dart';
+import 'package:app/services/icy_relay.dart';
 import 'package:app/services/log_service.dart';
 import 'package:app/utils/api_request.dart' as api;
 import 'package:audio_service/audio_service.dart';
@@ -15,6 +16,7 @@ class RadioPlayerProvider with ChangeNotifier {
   static const nowPlayingPollInterval = Duration(seconds: 15);
 
   final _player = AudioPlayer();
+  final _relay = IcyRelay();
   RadioStation? _currentStation;
   var _playing = false;
   var _loading = false;
@@ -91,6 +93,17 @@ class RadioPlayerProvider with ChangeNotifier {
     return station.url;
   }
 
+  /// Returns the URL the player should open: the station URL itself for `https`
+  /// streams, or a loopback relay URL for plain `http` ones. Falls back to the
+  /// direct URL when the relay cannot start.
+  Future<String> resolvePlaybackUrl(RadioStation station) async {
+    final url = resolveStreamUrl(station);
+    if (Uri.parse(url).scheme != 'http') return url;
+
+    final relayUrl = await _relay.start(Uri.parse(url));
+    return relayUrl?.toString() ?? url;
+  }
+
   /// Parses a `GET /api/radio/stations/{id}/now-playing` payload. A missing,
   /// null or blank `stream_title` means "no title" and clears the previous one.
   static String? streamTitleFromResponse(Object? response) {
@@ -118,7 +131,7 @@ class RadioPlayerProvider with ChangeNotifier {
   Future<void> play(RadioStation station) async {
     // Resolve before touching the queue or the radio state so an unusable URL
     // leaves both exactly as they were.
-    final streamUrl = resolveStreamUrl(station);
+    final streamUrl = await resolvePlaybackUrl(station);
 
     // Drop the previous station's poll so a failed start does not leave a
     // timer fetching metadata for a station that is no longer on air.
@@ -161,6 +174,7 @@ class RadioPlayerProvider with ChangeNotifier {
   Future<void> stop() async {
     _stopNowPlayingPolling();
     await _player.stop();
+    await _relay.stop();
     _currentStation = null;
     _playing = false;
     _loading = false;
@@ -236,6 +250,7 @@ class RadioPlayerProvider with ChangeNotifier {
   @override
   void dispose() {
     _stopNowPlayingPolling();
+    unawaited(_relay.stop());
     _playingSubscription?.cancel();
     _processingSubscription?.cancel();
     _queuePlaybackSubscription?.cancel();

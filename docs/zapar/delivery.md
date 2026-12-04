@@ -1,5 +1,5 @@
 ---
-description: The ordered delivery backlog of the Zapar app and backend - twelve app layers, backend items C1-C6, dependencies, gates and current status.
+description: The ordered delivery backlog of the Zapar app and backend - the app layers, backend items C1-C7, dependencies, gates and current status.
 ---
 
 # Delivery backlog
@@ -10,8 +10,8 @@ it are merged and its backend item (if any) is available.
 
 ## 1. Status
 
-Status as of 2026-12-03, in this checkout (`main` = the screenshots layer, anchored at
-`feat/screenshots`):
+Status as of 2026-12-04, in this checkout (`main` = the serverless-playback layer, anchored at
+`feat/serverless-playback`):
 
 | Item | Repo | Status |
 |---|---|---|
@@ -28,7 +28,8 @@ Status as of 2026-12-03, in this checkout (`main` = the screenshots layer, ancho
 | Layer 9 `feat/radio-direct` | `app` | Done: direct stream URL, now-playing polling and publish permissions. |
 | Layer 10 `feat/i18n-coverage` | `app` | Done: complete ES/EN, locale provider, language selector, regional dates and English fallback. |
 | Layer 11 `feat/screenshots` | `app` | Done: CI-only screenshot journeys, driver, stable keys and `ready: true`. |
-| Layer 12 `feat/trust-safety` | `app` | Pending; release 2. |
+| Layer 12 `feat/serverless-playback` | `app` | Done: raw playback and downloads, ICY relay, Android network security config and no transcode flag. |
+| Layer 13 `feat/trust-safety` | `app` | Pending; backlog, release 2. |
 | Release 1 `zapar_v2.2.10-1` | `app` | Ready to tag: `release/version.json` has `ready: true`; the agent creates the tag when the remote is reachable. |
 | C1 Google mobile SSO | `web` | Done: `POST /api/me/google` and `/consent` in `web main` @ `88e0cf300`. |
 | C2 Age 13+ | `web` | **Discarded.** No age verification, no `web` rewrite; the app uses `{terms, privacy}` only. |
@@ -36,8 +37,10 @@ Status as of 2026-12-03, in this checkout (`main` = the screenshots layer, ancho
 | C4 Explicit content | `web` | Release 2 / post-release. |
 | C5 Moderation | `web` | Release 2 / post-release. |
 | C6 Legal/account | `web` | Optional, web-only; does not block the app. |
+| C7 Raw playback, public http radio | `web` | After release 1; closes the server path for layer 12. |
 
-Release 1 closes at layer 11 and ships without trust and safety. Release 2 covers C3–C5 and layer 12
+Release 1 closes at layer 11 and ships without trust and safety. Layer 12 consumes C7 and sits above
+the layer 11 tip without moving the release 1 tag. Release 2 covers C3–C5 and the planned layer 13
 after release 1; it never blocks release 1 or the layer 11 tag. C2 is discarded, not pending: there is
 no age verification, no `web` rewrite, and the app carries two consent documents.
 
@@ -56,8 +59,9 @@ no age verification, no `web` rewrite, and the app carries two consent documents
 | 8 | Layer 5 `feat/google-sso` | `app` | 7 | Layer gates against the merged C1 contract. |
 | 9 | Layers 8–11 | `app` | 8 | Each layer's gates; stack complete through 11. |
 | 10 | Release 1 `zapar_v2.2.10-1` | `app` | 9 | Agent tag when gates are green (or local validated tag and reported block); Play internal and GitHub Release green. |
-| 11 | C3–C5 + layer 12 | `web` + `app` | 10 | Release 2 after release 1; never blocks layer 11 or release 1. |
-| 12 | C6 (optional) | `web` | — | Web-only; planned in `web`, never blocks the app. |
+| 11 | C7 + layer 12 `feat/serverless-playback` | `web` + `app` | 10 | Raw playback and public `http` radio merged in `web main`; layer gates; no transcode segment in the app. |
+| 12 | C3–C5 + layer 13 | `web` + `app` | 11 | Release 2 after release 1; never blocks layer 11, layer 12 or release 1. |
+| 13 | C6 (optional) | `web` | — | Web-only; planned in `web`, never blocks the app. |
 
 If C1 blocks, the stack stops at layer 4. Do not write layer 5 with an invented endpoint and do not
 skip ahead to layer 6. If C1 is merged but the `web` tag that deploys it is not in production, layer 5
@@ -79,7 +83,8 @@ stays out of the release; the human decides the deployment.
 | 9 | `feat/radio-direct` | Play radio directly from its host | Base | Existing fields | Done |
 | 10 | `feat/i18n-coverage` | Full ES/EN coverage | 1–9 | None | Done |
 | 11 | `feat/screenshots` | Repeatable visual verification in CI | 1–10 | None | Done |
-| 12 | `feat/trust-safety` | Report, label explicit content, show moderation | 1–11, C3–C5 | **C3–C5** | Release 2 |
+| 12 | `feat/serverless-playback` | Play the stored file and http radio without a server proxy | 9, 11 | **C7** | Done |
+| 13 | `feat/trust-safety` | Report, label explicit content, show moderation | 1–12, C3–C5 | **C3–C5** | Release 2 (backlog) |
 
 ### Layer gates
 
@@ -94,6 +99,7 @@ node --test scripts/guards/*.test.mjs
 node scripts/guards/agentic-docs-guard.mjs
 node scripts/guards/package-identity-guard.mjs
 node scripts/guards/release-version-guard.mjs
+node scripts/guards/android-network-guard.mjs
 ```
 
 Plus, where the layer has one: the Android build and the screenshot workflow in CI. The layer page in
@@ -110,6 +116,7 @@ shared file it touches. `layers.json` and `layers.upstream.json` are updated in 
 | C4 | Explicit content flag and filter | New layer at the tip | Release 2 | Deferred |
 | C5 | Moderation status and queue | New layer at the tip | Release 2 | Deferred |
 | C6 | Account deletion, contact, creator dashboard | New layer at the tip | Optional | Not planned |
+| C7 | Raw playback and public `http` radio | New layer at the tip | Critical for layer 12 | In progress |
 
 Each item is implemented completely — layer, page, tests, gates, push — before the app layer that
 consumes it is written. The runbook is [`backend-gaps.md`](backend-gaps.md); the cross-repo procedure
@@ -120,7 +127,7 @@ is [`cross-repo.md`](cross-repo.md).
 | Release | Scope | Preconditions | Tag |
 |---|---|---|---|
 | 1 | Layers 0–11 | All layer gates; `release/version.json` with `versionName: 2.2.10`, `ready: true`, `versionCodeBase: 2020600001`; C1 deployed if layer 5 is included | `zapar_v2.2.10-1` |
-| 2 | Layer 12 | Release 1 shipped; C3–C5 merged and deployed; layer 12 gates | Next `zapar_v2.2.10-Y` with a raised base |
+| 2 | Layer 13 `feat/trust-safety` | Release 1 shipped; C3–C5 merged and deployed; layer 13 gates | Next `zapar_v2.2.10-Y` with a raised base |
 
 The agent creates and pushes the app release tag when the gates are green and the remote is reachable;
 if credentials are unavailable, it leaves the validated tag local and reports the block. The human
@@ -129,7 +136,7 @@ promotes in Play and owns `web` tags/deploys.
 ## 6. What is explicitly out of scope
 
 - Age verification in any form. C2 is discarded; the app uses only terms and privacy.
-- Trust and safety in release 1. C3–C5 and layer 12 are release 2.
+- Trust and safety in release 1. C3–C5 and the planned layer 13 are release 2.
 - Copying code from `dev-web`, the `patches` branch or `feat/google-sso-app-android`.
 - Server logic in Dart: ACL, moderation, consent, branding settings and share metadata stay in `web`.
 - A web product target. The web build is a development surface with a stub audio handler.

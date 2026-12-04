@@ -24,13 +24,9 @@ set apiToken(String? token) =>
 set audioToken(String? token) =>
     token == null ? _delete('audioToken') : _set('audioToken', token);
 
-set transcoding(bool t) => _set('transcoding', t);
-
 String? get apiToken => _get<String>('apiToken');
 
 String? get audioToken => _get<String>('audioToken');
-
-bool get transcoding => _get<bool>('transcoding') ?? false;
 
 set userEmail(String? email) => _set('email', email);
 

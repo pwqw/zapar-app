@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <!-- Radio stations are user-supplied hosts, so cleartext cannot be
+         allowlisted per domain. The API host is denied below. -->
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+    <domain-config cleartextTrafficPermitted="false">
+        <domain includeSubdomains="true">zap.ar</domain>
+    </domain-config>
+</network-security-config>

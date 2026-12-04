@@ -1,9 +1,13 @@
 Future<String> downloadsDirectory(String hash) async => '';
 
-String downloadFilePath(String directory, String cacheKey) => '';
+String? findDownloadPath(String directory, String cacheKey) => null;
 
 bool downloadFileExists(String path) => false;
 
 Future<void> deleteDownloadFile(String path) async {}
 
-Future<void> saveDownload(String sourceUrl, String path) async {}
+Future<String> saveDownload(
+  String sourceUrl,
+  String directory,
+  String cacheKey,
+) async => throw UnsupportedError('Downloads are not supported on the web.');

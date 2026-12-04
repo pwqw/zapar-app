@@ -157,7 +157,8 @@ fix branches.
 | 9 | `feat/radio-direct` | Radio straight from the station host. |
 | 10 | `feat/i18n-coverage` | Full ES/EN coverage. |
 | 11 | `feat/screenshots` | CI screenshot journeys. |
-| 12 | `feat/trust-safety` | Reports, explicit label and moderation state. |
+| 12 | `feat/serverless-playback` | Raw playback, ICY relay and cleartext radio on Android. |
+| 13 | `feat/trust-safety` | Reports, explicit label and moderation state. Backlog, not built. |
 
 Rules:
 

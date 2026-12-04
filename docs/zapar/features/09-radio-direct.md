@@ -1,5 +1,5 @@
 ---
-description: Layer 9 of the app stack - radio stations play straight from the URL the server sends, with now-playing metadata polled at the server's 15-second cache window, permission-gated edit and publish, and no audio proxy.
+description: Layer 9 of the app stack - radio stations play straight from the URL the server sends, now-playing metadata polled at the server's 15-second cache window, permission-gated edit and publish, and no server-side audio proxy.
 ---
 
 # Layer 9 — Radio from the station host (`feat/radio-direct`)
@@ -26,6 +26,11 @@ ignores them for playback but must not drop them when it parses, re-emits or mer
 Publishing (`is_public`) is a verified-only action; station editing and deletion follow the
 per-resource `permissions` object.
 
+This layer sends `station.url` to the player. A plain `http://` station is completed by layer 12: an
+`ICY <code>` status line is normalized through a loopback relay and Android allows cleartext through a
+Network Security Config. There is still no server-side proxy and no mixed-content workaround; the app
+is Android-only.
+
 ## 2. Contract
 
 `RadioStationResource` from `web main` @ `88e0cf300`, recorded in
@@ -44,7 +49,10 @@ per-resource `permissions` object.
 
 - There is **no proxy**. `/api/radio/stream/{id}` and
   `/api/radio/stations/{id}/stream-url` are not registered and answer `404`.
-- `station.url` is absolute `http(s)` and is fetched by the player without the API token.
+- `station.url` is absolute `http(s)` and is fetched by the player without the API token. An `https`
+  URL is opened verbatim; an `http` URL is served through the loopback relay of layer 12.
+- Creating an `http://` station over an `https` API request depends on backend item C7; the mixed-content
+  rejection in `web` still blocks it until that layer is deployed.
 - `now-playing` may answer `{ null, null }`. The first request triggers an ICY probe on the server
   that can take up to 5 seconds; the payload is cached for 15 seconds.
 - Changing `is_public` requires a verified account. `permissions.edit` and `permissions.delete`
@@ -72,13 +80,24 @@ radio mode:
 1. `resolveStreamUrl(station)` rejects anything that is not an absolute `http(s)` URL with a host by
    throwing `RadioStreamException`.
 2. Otherwise it returns `station.url` verbatim: no host rewrite, no `/radio/stream/`, no `?t=`.
-3. `setUrl` receives exactly that string.
+3. `setUrl` receives that string, or the loopback URL that layer 12 derives from it for `http`.
+
+Layer 12 wraps step 3 in `resolvePlaybackUrl(station)`: `https` keeps the station URL, `http` starts
+the loopback relay and hands `just_audio` a `127.0.0.1` URL, and a relay that cannot start falls back
+to the direct URL. The relay rewrites only the legacy `ICY <code>` status line and forwards headers
+and body untouched; it is local RAM and not a server proxy. It never handles `https`, never speaks
+TLS and never accepts a destination from the request path.
 
 An invalid URL leaves the current queue and the radio state untouched. The card and the action
 sheet check `isPlayableUrl` before starting a station and show `radioInvalidUrl` while the sheet is
 still open; the radio list catches `RadioStreamException` from `play` and shows the same copy. The
 buffering/loading/error handling, `enterRadioMode`, `exitRadioMode`, `stop()` and the media session
 (`mediaItemForStation`) are unchanged.
+
+Android permits cleartext for station hosts through
+`android/app/src/main/res/xml/network_security_config.xml`: `base-config` allows HTTP and the
+`zap.ar` `domain-config` denies it, so the API host never degrades. `usesCleartextTraffic` is not used.
+The app is Android-only: there is no web or iOS distribution and no browser mixed-content promise.
 
 ## 5. Now-playing
 
@@ -135,8 +154,9 @@ upstream radio copy is completed by layer 10.
 1. `RadioStation.fromJson` reads `homepage_url`, `stream_origins` and `created_at`; `null` or a
    malformed `stream_origins` yields `[]`.
 2. `toJson` round-trips every field and `merge` replaces the local station with the remote one.
-3. Playing a station calls `setUrl` with exactly `station.url`; the string contains neither
-   `/radio/stream/` nor `t=`.
+3. Playing an `https` station calls `setUrl` with exactly `station.url`; playing an `http` station
+   calls it with a `127.0.0.1` relay URL that contains `/s/` and a token. Neither string contains
+   `/radio/stream/` or `t=`.
 4. A station whose URL is not absolute `http(s)` throws `RadioStreamException` before any player
    call, and the card, action sheet and radio list show `radioInvalidUrl` instead.
 5. Buffering, loading, stop and media-session behavior are unchanged; switching to queue playback
@@ -148,6 +168,9 @@ upstream radio copy is completed by layer 10.
    published station sends `is_public: true`.
 9. A public station shows `radioPublic` on its card and in the action sheet.
 10. Radio offers no download and never appears in Downloaded.
+11. A legacy `http` station plays through the loopback relay even when the upstream sends
+    `ICY 200 OK`; the manifest declares the network security config, `base-config` allows cleartext and
+    `zap.ar` does not.
 
 ## 11. Central files
 
@@ -158,7 +181,10 @@ upstream radio copy is completed by layer 10.
 | Stations | `lib/providers/radio_station_provider.dart`, `lib/ui/screens/radio_stations.dart` |
 | Actions | `lib/ui/screens/radio_station_action_sheet.dart`, `lib/ui/screens/edit_radio_station_sheet.dart`, `lib/ui/widgets/radio_station_card.dart`, `lib/ui/screens/radio_now_playing.dart` |
 | Copy | `lib/l10n/app_en.arb`, `lib/l10n/app_es.arb` |
-| Tests | `test/models/radio_station_test.dart`, `test/providers/radio_player_provider_test.dart`, `test/ui/screens/edit_radio_station_sheet_test.dart`, `test/ui/screens/radio_station_action_sheet_test.dart`, `test/ui/widgets/radio_station_card_test.dart` |
+| Playback follow-up (layer 12) | `lib/services/icy_relay.dart`, `lib/services/icy_relay_io.dart`, `lib/services/icy_relay_stub.dart`, `lib/providers/radio_player_provider.dart` |
+| Android cleartext (layer 12) | `android/app/src/main/AndroidManifest.xml`, `android/app/src/main/res/xml/network_security_config.xml` |
+| Tests | `test/models/radio_station_test.dart`, `test/providers/radio_player_provider_test.dart`, `test/services/icy_relay_test.dart`, `test/ui/screens/edit_radio_station_sheet_test.dart`, `test/ui/screens/radio_station_action_sheet_test.dart`, `test/ui/widgets/radio_station_card_test.dart` |
 
 The layer consumes `web main` @ `88e0cf300` as recorded in
-[`../api-contract.md`](../api-contract.md) §8. It adds no backend item and no `web` change.
+[`../api-contract.md`](../api-contract.md) §8. It adds no backend item and no `web` change. Public
+`http` stations over an `https` request are backend item C7, consumed by layer 12.

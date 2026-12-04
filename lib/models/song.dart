@@ -1,4 +1,3 @@
-import 'package:app/app_state.dart';
 import 'package:app/constants/constants.dart';
 import 'package:app/models/models.dart';
 import 'package:app/utils/preferences.dart' as preferences;
@@ -34,8 +33,6 @@ class Song extends Playable<Song> {
   DateTime createdAt;
 
   ImageProvider? _cachedImage;
-
-  var _cachedSourceUrl;
 
   Song({
     required this.id,
@@ -93,17 +90,11 @@ class Song extends Playable<Song> {
 
   @override
   String get sourceUrl {
-    var src = _cachedSourceUrl;
-
-    if (src == null) {
-      String rawUrl = AppState.get(['app', 'transcoding'], false)!
-          ? '$host/play/$id/1/128?t=${preferences.audioToken}'
-          : '$host/play/$id?t=${preferences.audioToken}';
-
-      _cachedSourceUrl = src = Uri.encodeFull(rawUrl);
-    }
-
-    return src;
+    // Zapar divergence from upstream: the stored file is served as-is and the
+    // app never requests a transcode. Reintroducing `supports_transcoding`
+    // requires the same change in `DownloadProvider` and in the download
+    // extension logic.
+    return Uri.encodeFull('$host/play/$id?t=${preferences.audioToken}');
   }
 
   @override

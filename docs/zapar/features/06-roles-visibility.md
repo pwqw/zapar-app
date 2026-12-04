@@ -57,7 +57,6 @@ malformed list becomes empty. The helpers are `isVerified`, `isAdmin`, `isManage
 | `ui.plus_*` | `DataProvider.showsPlusSurface`; true when any Plus surface is enabled. |
 | `assignable_roles` | `DataProvider.assignableRoles` (`id`, `label`); empty when the user cannot manage users. |
 | `uses_last_fm` | `AppState['app','useLastFm']`, with `use_last_fm` as a legacy fallback. |
-| `supports_transcoding` | `AppState['app','transcoding']`, with `transcoding` as a legacy fallback. |
 
 A malformed `koel_plus`, `ui` or `assignable_roles` value falls back to the safe default instead of
 throwing.
@@ -135,8 +134,7 @@ Measurable closure criteria:
 2. `/api/data` with `allows_download: true`, an active `koel_plus`, `ui.plus_edition: true` and two
    assignable roles yields `allowsDownload`, `isPlusActive`, `showsPlusSurface` and typed roles; a
    payload without those fields yields `false`/empty.
-3. `uses_last_fm` and `supports_transcoding` populate `AppState`; the legacy `use_last_fm` and
-   `transcoding` keys still do.
+3. `uses_last_fm` populates `AppState`, with the legacy `use_last_fm` key as fallback.
 4. The Download action and the cache icon are absent when `allows_download` is false or the session is
    anonymous; a downloaded file still shows its cached indicator.
 5. `DownloadProvider.download()` performs no network call and logs a warning under either denied
